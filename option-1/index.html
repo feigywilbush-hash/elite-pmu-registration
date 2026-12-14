@@ -28,7 +28,7 @@ h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:650;line-height:.92;text-wrap:balance}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}.wrap:not(.hero-top){padding-inline:max(var(--pad),calc(var(--pad) + (100vw - 1440px)*.3))}
 .gd{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dim{color:var(--gold-hi)}
 .light .dim{color:var(--flag)}
@@ -146,7 +146,7 @@ img{display:block;max-width:100%}
 .lab:hover .ic>*{animation:icDraw 1.2s var(--ease)}
 @keyframes icDraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
 .lab h3{font-size:max(28px,2.2vw);line-height:1.05;margin-top:20px;color:#fff}
-.lab p{color:#fff;font-size:max(14px,1.08vw);margin-top:12px}
+.lab p{color:#fff;font-size:clamp(14px,1.08vw,19px);margin-top:12px}
 @media (min-width:1280px){.lab p .ln{display:block;white-space:nowrap}}
 .mq{overflow:hidden;margin-top:max(50px,5vw);border-block:1px solid var(--line-dk);padding-block:22px}
 .mq-track{display:flex;gap:48px;width:max-content;animation:mq 42s linear infinite}
