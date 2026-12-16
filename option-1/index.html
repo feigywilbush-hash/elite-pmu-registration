@@ -693,6 +693,7 @@ img{display:block;max-width:100%}
 @media (max-width:760px){#cat-t{text-align:center}#cat-t+.side{text-align:center;margin-inline:auto}#cat-t{margin-inline:auto}}
 @media (max-width:760px){.cs-row{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-block:22px 28px}.cs-row .thumb{width:100%;aspect-ratio:16/10;height:auto;grid-row:auto;border-radius:4px;margin-bottom:6px}.cs-more{justify-content:center;width:100%}.cs-txt{max-width:320px;text-wrap:balance}}
 .foot-cta p{color:#fff}
+@media (max-width:760px){.foot .hero-scene.tlv{top:0;bottom:var(--fb,0px);height:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%)}}
 </style>
 </head>
 <body>
@@ -942,5 +943,6 @@ col.rgb*=raysColor*1.9;gl_FragColor=vec4(col.rgb,clamp(max(col.r,max(col.g,col.b
 }
 </script>
 <script>(function(){return;document.querySelectorAll('.tlv-fx').forEach(function(f){for(var i=0;i<110;i++){var e=document.createElement('i');var x=Math.random()*100;if(x>36&&x<64&&Math.random()<.6)x=Math.random()<.5?x-22:x+22;e.style.left=x+'%';e.style.top=(52+Math.random()*28)+'%';e.style.setProperty('--d',(Math.random()*4).toFixed(2)+'s');e.style.setProperty('--t',(1.4+Math.random()*2).toFixed(2)+'s');e.style.setProperty('--o',(.75+Math.random()*.25).toFixed(2));if(Math.random()<.3){e.style.width=e.style.height='3px'}f.appendChild(e)}})})();</script>
+<script>(()=>{const f=document.getElementById('foot'),b=f&&f.querySelector('.foot-bar');if(!b)return;const set=()=>f.style.setProperty('--fb',(f.offsetHeight-b.offsetTop)+'px');set();addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set)})();</script>
 </body>
 </html>
