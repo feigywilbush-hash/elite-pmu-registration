@@ -750,6 +750,16 @@ img{display:block;max-width:100%}
 @media (min-width:761px){.st-steps h3{margin-top:-.95em}}
 @media (min-width:761px){.faq .qa p{font-size:19px;line-height:1.6}}
 @media (min-width:761px){.foot{padding-top:max(130px,10vw)}}
+
+@media (min-width:761px){
+.hdr{position:absolute}
+.hdr.solid{background:none;backdrop-filter:none;box-shadow:none}
+.m-cta{display:inline-flex;position:fixed;left:var(--cx,40px);top:var(--cy,26px);bottom:auto;z-index:60;height:46px;padding-inline:22px;font-size:15px;font-weight:700;box-shadow:0 18px 36px -12px rgba(0,0,0,.75);transform:translateY(-160px);transition:transform .5s var(--ease)}
+.m-cta.show{transform:none}
+.foot-bar,.foot-bar a{color:#fff}
+.foot-bar{font-size:17px}
+}
+@media (min-width:761px){.m-cta>svg{display:none}}
 </style>
 </head>
 <body>
@@ -1002,5 +1012,6 @@ col.rgb*=raysColor*1.9;gl_FragColor=vec4(col.rgb,clamp(max(col.r,max(col.g,col.b
 <script>(()=>{const f=document.getElementById('foot'),b=f&&f.querySelector('.foot-bar');if(!b)return;const set=()=>f.style.setProperty('--fb',(f.offsetHeight-b.offsetTop)+'px');set();addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set)})();</script>
 <a class="btn btn-gold star m-cta" id="mcta" href="#pricing">השתתפות בתחרות <svg><use href="#arrow"/></svg></a>
 <script>(()=>{const b=document.getElementById('mcta'),h=document.getElementById('top'),f=document.getElementById('foot');let fv=false;new IntersectionObserver(e=>{fv=e[0].isIntersecting;u()},{threshold:.05}).observe(f);const u=()=>b.classList.toggle('show',scrollY>h.offsetHeight-120&&!fv);addEventListener('scroll',u,{passive:true});u()})();</script>
+<script>(()=>{const b=document.getElementById('mcta'),hb=document.querySelector('.hdr .hdr-cta>.btn');if(!b||!hb)return;const set=()=>{if(!matchMedia('(min-width:761px)').matches)return;const r=hb.getBoundingClientRect();b.style.setProperty('--cx',r.left+'px');b.style.setProperty('--cy',(r.top+scrollY)+'px')};set();addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set)})();</script>
 </body>
 </html>
