@@ -700,6 +700,7 @@ img{display:block;max-width:100%}
 @media (max-width:760px){.halls .levels-wrap{padding-top:64px}}
 @media (max-width:760px){.st-steps{border-top:0}}
 @media (max-width:760px){.foot .hero-scene.tlv{top:56px;bottom:calc(var(--fb,0px) - 56px)}}
+@media (max-width:760px){#rays{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%);filter:brightness(1.35)}}
 </style>
 </head>
 <body>
@@ -919,7 +920,7 @@ col.rgb*=raysColor*1.9;gl_FragColor=vec4(col.rgb,clamp(max(col.r,max(col.g,col.b
     new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)},{threshold:.01}).observe(host);
     if(still)requestAnimationFrame(loop);
   };
-  const rayOpt={color:'#F6E2AE',speed:.9,spread:1.05,length:2.3,fade:1.6,sat:.9,mouse:.12,noise:.06,dist:.05};
+  const rayOpt={color:'#F6E2AE',speed:.9,spread:1.05,length:2.3,fade:1.6,sat:.9,mouse:.12,noise:.06,dist:.05};if(matchMedia('(max-width:760px)').matches)Object.assign(rayOpt,{spread:1.9,length:3.6,fade:2.6});
   lightRays(document.getElementById('rays'),rayOpt);
   {const r2=document.getElementById('rays2'),hh=()=>{r2.style.bottom='auto';r2.style.height=document.getElementById('top').offsetHeight+'px'};hh();addEventListener('resize',hh);lightRays(r2,rayOpt);}
 
