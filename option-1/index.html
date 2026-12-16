@@ -144,8 +144,8 @@ img{display:block;max-width:100%}
 .lab .ic{width:30px;height:30px;transition:transform .6s var(--ease)}
 .lab .ic>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) calc(var(--d,0s) + .35s)}
 .lab.in .ic>*{stroke-dashoffset:0}
-.lab:hover .ic{transform:translateY(-4px) rotate(-6deg)}
-.lab:hover .ic>*{animation:icDraw 1.2s var(--ease)}
+.lab.in .ic{animation:icFloat 3.6s ease-in-out infinite}.lab.in .ic>*{animation:icLoop 5s 2.2s ease-in-out infinite}.lab.in:nth-child(2) .ic{animation-delay:.6s}.lab.in:nth-child(2) .ic>*{animation-delay:2.8s}.lab.in:nth-child(3) .ic{animation-delay:1.2s}.lab.in:nth-child(3) .ic>*{animation-delay:3.4s}.lab.in:nth-child(4) .ic{animation-delay:1.8s}.lab.in:nth-child(4) .ic>*{animation-delay:4s}@keyframes icFloat{0%,100%{transform:none}50%{transform:translateY(-5px) rotate(-6deg)}}@keyframes icLoop{0%{stroke-dashoffset:0}30%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+
 @keyframes icDraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
 .lab h3{font-size:max(28px,2.2vw);line-height:1.05;margin-top:20px;color:#fff}
 .lab p{color:#fff;font-size:clamp(14px,1.08vw,19px);margin-top:12px}
