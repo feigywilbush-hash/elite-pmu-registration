@@ -646,7 +646,7 @@ img{display:block;max-width:100%}
 
 @media (max-width:760px){.of-grid{grid-template-columns:minmax(0,1fr);gap:26px;max-width:none}.of,.of:nth-child(2){display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:end;gap:14px;margin-top:0}.of .pic{grid-column:1;grid-row:1}.of .cap{grid-column:2;grid-row:1;margin-top:0;padding-top:14px}.of:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.28fr)}.of:nth-child(2) .pic{grid-column:2}.of:nth-child(2) .cap{grid-column:1}.of h3{font-size:21px}.of p{font-size:13.5px;white-space:nowrap}}
 
-@media (max-width:760px){.hero .hero-scene.tlv{top:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 42%);mask-image:linear-gradient(180deg,transparent 22%,#000 42%)}.hero .hero-scene.tlv img{position:absolute;left:0;bottom:0;height:150%;object-position:50% 100%;transform-origin:50% 100%;opacity:.42;animation:tlvInM 2.4s var(--ease) both,tlvDrift 9s 2.4s ease-in-out infinite alternate,tlvGlow 4s 2.4s ease-in-out infinite alternate}@keyframes tlvInM{from{opacity:0}to{opacity:.42}}}
+@media (max-width:760px){.hero .hero-scene.tlv{top:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 42%);mask-image:linear-gradient(180deg,transparent 22%,#000 42%)}.hero .hero-scene.tlv img{position:absolute;left:0;bottom:0;width:100%;height:120%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;opacity:.42;animation:tlvInM 2.4s var(--ease) both,tlvDrift 9s 2.4s ease-in-out infinite alternate,tlvGlow 4s 2.4s ease-in-out infinite alternate}@keyframes tlvInM{from{opacity:0}to{opacity:.42}}}
 
 @media (max-width:760px){.hero .hero-actions .btn{flex:0 0 auto;width:auto;min-width:0;padding-inline:34px}}
 
@@ -656,7 +656,7 @@ img{display:block;max-width:100%}
 
 @media (max-width:760px){.cs-row{grid-template-columns:136px minmax(0,1fr);column-gap:18px;padding-block:18px}.cs-row .thumb{width:136px;border-radius:4px}}
 
-@media (max-width:760px){.foot .hero-scene.tlv{top:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}.foot .hero-scene.tlv img{position:absolute;left:0;bottom:0;height:100%;object-position:50% 100%;transform-origin:50% 100%;opacity:.42;animation:tlvInM 2.4s var(--ease) both,tlvDrift 9s 2.4s ease-in-out infinite alternate,tlvGlow 4s 2.4s ease-in-out infinite alternate}}
+@media (max-width:760px){.foot .hero-scene.tlv{top:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}.foot .hero-scene.tlv img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;opacity:.42;animation:tlvInM 2.4s var(--ease) both,tlvDrift 9s 2.4s ease-in-out infinite alternate,tlvGlow 4s 2.4s ease-in-out infinite alternate}}
 
 @media (max-width:760px){.login{box-shadow:none;width:34px}.login svg{width:24px;height:24px}.login:hover{background:none;color:var(--gold-hi)}}
 
@@ -670,6 +670,8 @@ img{display:block;max-width:100%}
 
 .foot-bar nav{flex-wrap:wrap}
 @media (max-width:760px){.foot-bar .credit{flex-basis:100%}}
+
+@media (max-width:760px){.labels{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -692,7 +694,7 @@ img{display:block;max-width:100%}
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-scene tlv" aria-hidden="true"><img src="img/hero-tlv.webp?v=2" alt=""><div class="tlv-fx" id="tlvfx"></div></div>
+  <div class="hero-scene tlv" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="img/hero-tlv-m.webp?v=1"><img src="img/hero-tlv.webp?v=2" alt=""></picture><div class="tlv-fx" id="tlvfx"></div></div>
   <div class="rays" id="rays" aria-hidden="true"></div>
   <div class="wrap hero-top">
     <div class="hero-title"><h1 id="h1"><span class="h-en"><span class="row"><span lang="en" dir="ltr"><span class="m-l1">Elite</span> <span class="m-l2">pmu</span></span></span><img class="hero-cup" src="img/hero-cup.webp?v=8" alt="" width="466" height="608"></span><span class="row h-he"><span class="shiny">תחרות בינלאומית<span class="mbr"> </span>באיפור קבוע</span></span></h1></div>
@@ -838,7 +840,7 @@ img{display:block;max-width:100%}
 </main>
 
 <footer class="foot" id="foot">
-  <div class="hero-scene tlv" aria-hidden="true"><img src="img/hero-tlv.webp?v=2" alt="" loading="lazy"><div class="tlv-fx"></div></div>
+  <div class="hero-scene tlv" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="img/hero-tlv-m.webp?v=1"><img src="img/hero-tlv.webp?v=2" alt="" loading="lazy"></picture><div class="tlv-fx"></div></div>
   <div class="rays" id="rays2" aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot-cta">
