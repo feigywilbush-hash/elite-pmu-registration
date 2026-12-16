@@ -1016,5 +1016,17 @@ col.rgb*=raysColor*1.9;gl_FragColor=vec4(col.rgb,clamp(max(col.r,max(col.g,col.b
 <a class="btn btn-gold star m-cta" id="mcta" href="#pricing">השתתפות בתחרות <svg><use href="#arrow"/></svg></a>
 <script>(()=>{const b=document.getElementById('mcta'),h=document.getElementById('top'),f=document.getElementById('foot');let fv=false;new IntersectionObserver(e=>{fv=e[0].isIntersecting;u()},{threshold:.05}).observe(f);const u=()=>b.classList.toggle('show',scrollY>h.offsetHeight-120&&!fv);addEventListener('scroll',u,{passive:true});u()})();</script>
 <script>(()=>{const b=document.getElementById('mcta'),hb=document.querySelector('.hdr .hdr-cta>.btn');if(!b||!hb)return;const set=()=>{if(!matchMedia('(min-width:761px)').matches)return;const r=hb.getBoundingClientRect();b.style.setProperty('--cx',r.left+'px');b.style.setProperty('--cy',(r.top+scrollY)+'px')};set();addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set)})();</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const de=document.documentElement;let cur=scrollY,tgt=scrollY,run=false,anim=null;
+const max=()=>de.scrollHeight-innerHeight;
+const go=y=>{de.style.scrollBehavior='auto';scrollTo(0,y)};
+const loop=()=>{if(anim){const t=Math.min(1,(performance.now()-anim.s)/anim.d),e=1-Math.pow(1-t,4);cur=anim.f+(anim.t-anim.f)*e;tgt=cur;go(cur);if(t<1)return requestAnimationFrame(loop);anim=null;run=false;de.style.scrollBehavior='';return}
+cur+=(tgt-cur)*.09;if(Math.abs(tgt-cur)<.5){cur=tgt;go(cur);run=false;de.style.scrollBehavior='';return}go(cur);requestAnimationFrame(loop)};
+const start=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+const scrollable=el=>{for(;el&&el!==document.body;el=el.parentElement){const o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight)return true}return false};
+addEventListener('wheel',e=>{if(e.ctrlKey||scrollable(e.target))return;e.preventDefault();if(!run){cur=scrollY;tgt=scrollY}anim=null;let d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);tgt=Math.max(0,Math.min(max(),tgt+d));start()},{passive:false});
+addEventListener('scroll',()=>{if(!run){cur=tgt=scrollY}},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const y=Math.max(0,Math.min(max(),el.getBoundingClientRect().top+scrollY-(innerWidth>760?84:0)));const f=scrollY;anim={f,t:y,s:performance.now(),d:Math.min(1800,Math.max(700,Math.abs(y-f)*.45))};cur=f;start();history.replaceState(null,'',id)});
+})();</script>
 </body>
 </html>
