@@ -919,6 +919,16 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 @keyframes bgDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.hv-fog,.hv-mist,.hv-cup,.hv-bg img,.hv-fog img{animation:none!important}}
 @media (max-width:760px){.about2 .ab-panel{display:none!important}.about2 .ab-pic{box-shadow:none;background:none;overflow:visible}.about2 .ab-pic img{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}}
+
+/* mobile: compact benefits (2x2) */
+@media (max-width:760px){
+.labels{padding-block:28px 40px!important}
+.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important;column-gap:14px}
+.lab,.lab:nth-child(n){padding:0!important;border:0!important}
+.lab .ic{width:28px;height:28px}
+.lab h3{font-size:18px!important;margin-top:10px;line-height:1.15}
+.lab p{font-size:13.5px;line-height:1.5;margin-top:6px}
+}
 </style>
 </head>
 <body>
