@@ -949,6 +949,22 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 #steps .st-steps p{font-size:13.5px;line-height:1.5;margin-top:6px}
 #steps .st-steps p .ln{display:inline;white-space:normal}
 }
+
+/* mobile: compact gold plans, all three in one screen */
+@media (max-width:760px){
+.plans{gap:12px!important}
+#pricing .plan,#pricing .plan.best{display:grid;grid-template-columns:1fr auto;align-items:center;color:#0A1433;
+ background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),linear-gradient(135deg,#F6E2A6 0%,#D9B062 38%,#B8893F 62%,#EED08A 100%)!important;
+ box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,236,180,.5) inset!important}
+#pricing .plan.best{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 1px,transparent 1px 5px),linear-gradient(135deg,#FFE9A8 0%,#F0B94A 40%,#C98A23 65%,#FFD877 100%)!important;box-shadow:0 0 40px -6px rgba(255,190,70,.65),0 0 0 1px rgba(255,240,190,.7) inset!important}
+#pricing .plan .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h amt" "was amt";align-items:center;column-gap:10px;text-align:start;padding:16px 18px 12px;grid-column:1/-1}
+#pricing .plan h3{grid-area:h;margin:0;font-size:21px!important;color:#0A1433!important}
+#pricing .plan .amt{grid-area:amt;margin:0;font-size:46px!important;color:#0A1433!important;justify-content:flex-end}
+#pricing .plan .was,#pricing .plan .was s{grid-area:was;margin-top:4px;font-size:12.5px;color:#2A2410!important}
+#pricing .plan .bot{grid-column:1/-1;border-top:1.5px dashed rgba(10,20,51,.3)!important;padding:10px 18px 14px}
+#pricing .plan .btn{min-height:42px;height:42px;font-size:15px;background:#0A1433!important;color:#fff!important;box-shadow:none!important}
+#pricing .plan:hover{transform:none}
+}
 </style>
 </head>
 <body>
