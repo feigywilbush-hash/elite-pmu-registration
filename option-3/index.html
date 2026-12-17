@@ -802,55 +802,35 @@ body{background:var(--wall)}
 .plan.best{background:radial-gradient(90% 60% at 50% 30%,rgba(46,123,255,.55) 0%,transparent 70%),linear-gradient(180deg,#1238A8 0%,#0A1A60 60%,#06103A 100%);box-shadow:inset 0 0 0 1.5px rgba(255,205,110,.8),0 0 50px -8px rgba(46,123,255,.7)}
 .foot{background:radial-gradient(70% 60% at 50% 30%,rgba(46,123,255,.35),transparent 70%),linear-gradient(180deg,var(--wall),var(--deep))}
 
-/* ===== option 3: hero v2 (stage + serif wordmark) ===== */
+/* ===== option 3: hero v2 (layered: plate + trophy + serif wordmark) ===== */
 @font-face{font-family:"Playfair";src:url("fonts/PlayfairDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
-.hero.hero-v2{padding:0;min-height:0;display:block;background:#050C2E;overflow:hidden}
+.hero.hero-v2{--cup-h:min(48svh,36vw);position:relative;padding:max(84px,10svh) 0 max(48px,5svh);min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:#040A28;overflow:hidden}
 .hero.hero-v2::before,.hero.hero-v2::after{display:none}
-.hv-bg{position:absolute;inset:0 0 auto;z-index:0}
-.hv-bg img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%);animation:sceneIn 2.2s var(--ease) both}
-.hero-v2 .rays{opacity:.55}
-.hv-in{position:relative;z-index:2;text-align:center;padding-top:calc(56.5vw * .66);padding-bottom:max(70px,6vw)}
-.hv-title{display:flex;flex-direction:column;align-items:center;font-weight:400;line-height:1}
-.hv-en{font-family:"Playfair",Georgia,serif;font-weight:500;font-size:max(64px,7.4vw);line-height:1;letter-spacing:-.005em;background:linear-gradient(180deg,#FFFFFF 0%,#FFF4D6 45%,#F2C977 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,190,80,.25));animation:hvUp 1.4s .2s var(--ease) both}
-.hv-rule{position:relative;display:block;width:min(560px,46vw);height:1px;margin:max(18px,1.6vw) auto max(20px,1.8vw);background:linear-gradient(90deg,transparent,rgba(255,205,110,.95) 50%,transparent);animation:hvRule 1.6s .5s var(--ease) both}
+.hv-bg{position:absolute;inset:0;z-index:0}
+.hv-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;animation:sceneIn 2.2s var(--ease) both}
+.hv-bg::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,transparent,#06103A)}
+.hero-v2 .rays{opacity:.5}
+.hv-in{position:relative;z-index:2;text-align:center}
+.hv-cup{display:block;height:var(--cup-h);width:auto;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(255,190,70,.28));animation:cupUp 1.6s .2s var(--ease) both}
+@keyframes cupUp{from{opacity:0;transform:translateY(8%)}to{opacity:1;transform:none}}
+.hv-title{display:flex;flex-direction:column;align-items:center;font-weight:400;line-height:1;margin-top:max(14px,2svh)}
+.hv-en{font-family:"Playfair",Georgia,serif;font-weight:500;font-size:max(54px,min(5.6vw,9.4svh));line-height:1;background:linear-gradient(180deg,#FFFFFF 0%,#FFF4D6 45%,#F2C977 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,190,80,.25));animation:hvUp 1.4s .3s var(--ease) both}
+.hv-rule{position:relative;display:block;width:min(560px,46vw);height:1px;margin:max(10px,1.4svh) auto max(12px,1.6svh);background:linear-gradient(90deg,transparent,rgba(255,205,110,.95) 50%,transparent);animation:hvRule 1.6s .5s var(--ease) both}
 .hv-rule i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 10px 3px rgba(255,190,70,.9),0 0 30px 8px rgba(255,170,40,.45)}
-.hv-he{display:flex;flex-direction:column;align-items:center;font-family:var(--body);font-weight:700;font-size:max(34px,3.6vw);line-height:1.12;animation:hvUp 1.4s .45s var(--ease) both}
+.hv-he{display:flex;flex-direction:column;align-items:center;font-family:var(--body);font-weight:700;font-size:max(26px,min(2.7vw,4.6svh));line-height:1.12;animation:hvUp 1.4s .45s var(--ease) both}
 .hv-he .l1{background:linear-gradient(180deg,#FFE6A6 0%,#FFC24D 55%,#E59A22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,170,40,.35))}
 .hv-he .l2{color:#fff;font-weight:400}
-.hero-v2 .hero-actions{margin-top:max(30px,2.6vw)}
-.hero-v2 .hero-actions .btn{height:64px;padding-inline:44px;font-size:18px}
+.hero-v2 .hero-actions{margin-top:max(22px,3svh)}
+.hero-v2 .hero-actions .btn{height:62px;padding-inline:44px;font-size:18px}
 @keyframes hvUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes hvRule{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
 @media (max-width:760px){
-  .hero.hero-v2{min-height:0}
-  .hv-in{padding-top:calc(177vw * .5);padding-bottom:56px}
+  .hero.hero-v2{--cup-h:min(78vw,44svh);min-height:0;padding:96px 0 56px;justify-content:flex-start}
+  .hv-bg img{object-position:50% 0}
   .hv-en{font-size:15.5vw}
   .hv-rule{width:72vw}
   .hv-he{font-size:8.6vw}
   .hero-v2 .hero-actions .btn{height:56px;padding-inline:32px;font-size:17px}
-}
-@media (min-width:761px) and (max-aspect-ratio:4/3){.hv-in{padding-top:calc(56.5vw * .6)}}
-.hero.hero-v2{background:linear-gradient(180deg,#040A28 0%,#06103A 100%)}
-.hv-bg{top:-3.5vw}
-.hv-in{padding-top:calc(56.5vw * .66 - 3.5vw);padding-bottom:max(60px,5vw)}
-.hv-en{font-size:max(60px,6.2vw)}
-.hv-he{font-size:max(30px,3vw)}
-.hv-rule{margin:max(14px,1.2vw) auto max(16px,1.4vw)}
-@media (max-width:760px){.hv-bg{top:0}.hv-in{padding-top:calc(177vw * .5)}.hv-en{font-size:15.5vw}.hv-he{font-size:8.6vw}}
-@media (min-width:761px){
-.hero-v2{--hh:min(56.5vw,84svh)}
-.hv-bg{top:0}
-.hv-bg img{height:var(--hh);object-fit:cover;object-position:50% 45%}
-.hv-in{padding-top:calc(var(--hh) * .6)}
-.hv-en{font-size:max(56px,min(6.2vw,10.5svh))}
-.hv-he{font-size:max(28px,min(3vw,5.2svh))}
-}
-@media (min-width:761px){
-.hv-in{padding-top:calc(var(--hh) * .71)}
-.hv-en{font-size:max(54px,min(5.6vw,9.4svh))}
-.hv-he{font-size:max(26px,min(2.7vw,4.6svh))}
-.hv-rule{margin:max(10px,1.4svh) auto max(12px,1.6svh)}
-.hero-v2 .hero-actions{margin-top:max(22px,3svh)}
 }
 </style>
 </head>
@@ -874,9 +854,10 @@ body{background:var(--wall)}
 <main id="main">
 <!-- HERO -->
 <section class="hero hero-v2" id="top">
-  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-stage-m.webp?v=2"><img src="img/hero-stage.webp?v=2" alt=""></picture>
+  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=1"><img src="img/hero-plate.webp?v=1" alt=""></picture>
   <div class="rays" id="rays" aria-hidden="true"></div>
   <div class="wrap hero-top hv-in">
+    <img class="hv-cup" src="img/hero-trophy.webp?v=1" alt="גביע התחרות על במה" width="345" height="360">
     <h1 id="h1" class="hv-title"><span class="hv-en" lang="en" dir="ltr">Elite PMU</span><span class="hv-rule" aria-hidden="true"><i></i></span><span class="hv-he"><span class="l1">תחרות בינלאומית</span><span class="l2">באיפור קבוע</span></span></h1>
     <div class="hero-actions rv in" style="--d:.5s">
       <a class="btn btn-gold star" href="#pricing">השתתפות בתחרות <svg><use href="#arrow"/></svg></a>
