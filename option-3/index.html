@@ -914,20 +914,11 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 .hv-he .l2{font-weight:300!important}
 @media (min-width:761px){.hv-he{gap:.3em}}
 
-/* hero: soft white haze over the skyline, drifting (strong/weak) */
-.hv-fogwrap{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 33%,#000 56%,transparent 70%);mask-image:linear-gradient(180deg,transparent 20%,#000 33%,#000 56%,transparent 70%)}
-.hv-fog,.hv-mist{position:absolute;inset:0;-webkit-mask-image:radial-gradient(26% 70% at 15% 50%,#000,transparent 72%),radial-gradient(18% 55% at 40% 50%,rgba(0,0,0,.35),transparent 70%),radial-gradient(26% 70% at 65% 50%,#000,transparent 72%),radial-gradient(18% 55% at 90% 50%,rgba(0,0,0,.45),transparent 70%);mask-image:radial-gradient(26% 70% at 15% 50%,#000,transparent 72%),radial-gradient(18% 55% at 40% 50%,rgba(0,0,0,.35),transparent 70%),radial-gradient(26% 70% at 65% 50%,#000,transparent 72%),radial-gradient(18% 55% at 90% 50%,rgba(0,0,0,.45),transparent 70%);-webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;animation:fogDrift 26s linear infinite}
-.hv-fog img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;filter:blur(7px) brightness(1.55) saturate(.55) contrast(.8)}
-.hv-mist{background:rgba(228,238,255,.42);animation-duration:34s;animation-direction:reverse}
-@keyframes fogDrift{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-200% 0;mask-position:-200% 0}}
-@media (max-width:760px){.hv-fogwrap{-webkit-mask-image:linear-gradient(180deg,transparent 17%,#000 25%,#000 39%,transparent 47%);mask-image:linear-gradient(180deg,transparent 17%,#000 25%,#000 39%,transparent 47%)}}
-
 /* hero: constant gentle motion */
 .hv-cup{animation:cupUp 1.6s .2s var(--ease) both,cupBreathe 8s 1.8s ease-in-out infinite}
 @keyframes cupBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.4%) scale(1.045)}}
 .hv-bg img{animation:sceneIn 2.2s var(--ease) both,bgDrift 24s 2.2s ease-in-out infinite alternate}
 @keyframes bgDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
-.hv-fog img{animation:bgDrift 24s 2.2s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.hv-fog,.hv-mist,.hv-cup,.hv-bg img,.hv-fog img{animation:none!important}}
 </style>
 </head>
@@ -978,7 +969,7 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
 <main id="main">
 <!-- HERO -->
 <section class="hero hero-v2" id="top">
-  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture><div class="hv-fogwrap" aria-hidden="true"><picture class="hv-fog"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture><div class="hv-mist"></div></div>
+  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture>
   <div class="rays" id="rays" aria-hidden="true"></div>
   <div class="wrap hero-top hv-in">
     <img class="hv-cup" src="img/hero-trophy.webp?v=7" alt="גביע התחרות על במה" width="1300" height="1431">
@@ -1222,5 +1213,22 @@ addEventListener('wheel',e=>{if(e.ctrlKey||scrollable(e.target))return;e.prevent
 addEventListener('scroll',()=>{if(!run){cur=tgt=scrollY}},{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const y=Math.max(0,Math.min(max(),el.getBoundingClientRect().top+scrollY-(innerWidth>760?84:0)));const f=scrollY;anim={f,t:y,s:performance.now(),d:Math.min(1800,Math.max(700,Math.abs(y-f)*.45))};cur=f;start();history.replaceState(null,'',id)});
 })();</script>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var img=document.querySelector('img.hv-cup');if(!img)return;
+var base=new Image(),flag=new Image(),n=0;function ok(){if(++n<2)return;start()}
+base.onload=flag.onload=ok;base.src='img/hero-trophy-base.webp?v=1';flag.src='img/hero-flag.webp?v=1';
+function start(){var W=1300,H=1431,FX=708,FY=527,fw=flag.naturalWidth,fh=flag.naturalHeight,A=14;
+var c=document.createElement('canvas');c.width=W;c.height=H;c.className='hv-cup';c.setAttribute('role','img');c.setAttribute('aria-label',img.alt);
+var x=c.getContext('2d'),o=document.createElement('canvas');o.width=fw;o.height=fh+2*A;var ox=o.getContext('2d');
+img.parentNode.insertBefore(c,img);img.style.display='none';
+var last=0,t0=performance.now();
+function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<33)return;last=now;var T=(now-t0)/1000;
+x.clearRect(0,0,W,H);x.drawImage(base,0,0);ox.clearRect(0,0,o.width,o.height);ox.globalCompositeOperation='source-over';
+var S=2,k=[];for(var i=0;i<fw;i+=S){var u=i/fw,amp=A*Math.pow(u,1.25),ph=6.2832*(1.15*u)-T*2.6,dy=amp*Math.sin(ph);k.push(Math.cos(ph)*u);ox.drawImage(flag,i,0,S,fh,i,A+dy,S,fh)}
+ox.globalCompositeOperation='source-atop';for(var j=0,i2=0;i2<fw;i2+=S,j++){var v=k[j];ox.fillStyle=v>0?'rgba(255,255,255,'+(v*.16)+')':'rgba(0,10,40,'+(-v*.22)+')';ox.fillRect(i2,0,S,o.height)}
+x.drawImage(o,FX,FY-A)}
+requestAnimationFrame(frame)}})();
+</script>
 </body>
 </html>
