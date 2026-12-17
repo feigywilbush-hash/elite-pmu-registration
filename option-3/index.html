@@ -905,6 +905,30 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 .of h3{font-size:18px!important}
 .of p{font-size:13px!important}
 }
+
+/* hero subtitle font: Lia Diplomat (bold + light) */
+@font-face{font-family:"Lia Diplomat";src:url("fonts/LiaDiplomat-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Lia Diplomat";src:url("fonts/LiaDiplomat-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+.hv-he{font-family:"Lia Diplomat","Polin",sans-serif!important;letter-spacing:0!important}
+.hv-he .l1{font-weight:800}
+.hv-he .l2{font-weight:300!important}
+@media (min-width:761px){.hv-he{gap:.3em}}
+
+/* hero: soft white haze over the skyline, drifting (strong/weak) */
+.hv-fogwrap{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 33%,#000 56%,transparent 70%);mask-image:linear-gradient(180deg,transparent 20%,#000 33%,#000 56%,transparent 70%)}
+.hv-fog,.hv-mist{position:absolute;inset:0;-webkit-mask-image:radial-gradient(26% 70% at 15% 50%,#000,transparent 72%),radial-gradient(18% 55% at 40% 50%,rgba(0,0,0,.35),transparent 70%),radial-gradient(26% 70% at 65% 50%,#000,transparent 72%),radial-gradient(18% 55% at 90% 50%,rgba(0,0,0,.45),transparent 70%);mask-image:radial-gradient(26% 70% at 15% 50%,#000,transparent 72%),radial-gradient(18% 55% at 40% 50%,rgba(0,0,0,.35),transparent 70%),radial-gradient(26% 70% at 65% 50%,#000,transparent 72%),radial-gradient(18% 55% at 90% 50%,rgba(0,0,0,.45),transparent 70%);-webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;animation:fogDrift 26s linear infinite}
+.hv-fog img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;filter:blur(7px) brightness(1.55) saturate(.55) contrast(.8)}
+.hv-mist{background:rgba(228,238,255,.42);animation-duration:34s;animation-direction:reverse}
+@keyframes fogDrift{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-200% 0;mask-position:-200% 0}}
+@media (max-width:760px){.hv-fogwrap{-webkit-mask-image:linear-gradient(180deg,transparent 17%,#000 25%,#000 39%,transparent 47%);mask-image:linear-gradient(180deg,transparent 17%,#000 25%,#000 39%,transparent 47%)}}
+
+/* hero: constant gentle motion */
+.hv-cup{animation:cupUp 1.6s .2s var(--ease) both,cupBreathe 8s 1.8s ease-in-out infinite}
+@keyframes cupBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.4%) scale(1.045)}}
+.hv-bg img{animation:sceneIn 2.2s var(--ease) both,bgDrift 24s 2.2s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hv-fog img{animation:bgDrift 24s 2.2s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.hv-fog,.hv-mist,.hv-cup,.hv-bg img,.hv-fog img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -954,7 +978,7 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
 <main id="main">
 <!-- HERO -->
 <section class="hero hero-v2" id="top">
-  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture>
+  <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture><div class="hv-fogwrap" aria-hidden="true"><picture class="hv-fog"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture><div class="hv-mist"></div></div>
   <div class="rays" id="rays" aria-hidden="true"></div>
   <div class="wrap hero-top hv-in">
     <img class="hv-cup" src="img/hero-trophy.webp?v=7" alt="גביע התחרות על במה" width="1300" height="1431">
