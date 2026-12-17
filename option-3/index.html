@@ -929,6 +929,26 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 .lab h3{font-size:18px!important;margin-top:10px;line-height:1.15}
 .lab p{font-size:13.5px;line-height:1.5;margin-top:6px}
 }
+
+/* levels: icons shown on mobile only */
+.lv-ic{display:none}
+@media (max-width:760px){
+.about2 .ab-pic{display:none!important}
+.halls .lv-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:8px}
+.halls .lv-i{border-top:0;padding:22px 14px 20px;text-align:center;background:linear-gradient(180deg,rgba(46,123,255,.16),rgba(46,123,255,.04));position:relative}
+.halls .lv-i::before{width:40%!important;inset-inline-start:30%;top:0;background:var(--gold)}
+.lv-ic{display:flex;justify-content:center;color:var(--elec-hi);filter:drop-shadow(0 0 8px rgba(46,123,255,.9))}
+.lv-ic svg{width:34px;height:34px}
+.halls .lv-i h3{font-size:26px!important;margin-top:12px}
+.halls .lv-i p{font-size:13.5px!important;line-height:1.5;margin-top:8px;text-wrap:balance}
+/* steps: compact 2x2 */
+.st-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px;grid-auto-rows:auto}
+.st-steps li,.st-steps li:nth-child(even){padding:14px 0!important;border:0!important}
+#steps .st-steps .no{font-size:72px}
+#steps .st-steps h3{font-size:19px;margin-top:-.8em}
+#steps .st-steps p{font-size:13.5px;line-height:1.5;margin-top:6px}
+#steps .st-steps p .ln{display:inline;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -1059,8 +1079,8 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
   </div>
   <div class="wrap levels-wrap">
     <div class="lv-strip">
-      <div class="lv-i rv" style="--d:.06s"><h3>ג'וניור</h3><p>למי שנמצאת בתחילת הדרך, עם ניסיון של עד 3 שנים.</p></div>
-      <div class="lv-i rv" style="--d:.12s"><h3>מאסטר</h3><p>למי שכבר צברה ניסיון ומציגה עבודות ברמה מתקדמת, עם ניסיון של מעל 3 שנים.</p></div>
+      <div class="lv-i rv" style="--d:.06s"><span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28V15"/><path d="M16 17c0-5-3.5-8-9-8 0 5 3.5 8 9 8z"/><path d="M16 14c0-5 3.5-8 9-8 0 5-3.5 8-9 8z"/></svg></span><h3>ג'וניור</h3><p>למי שנמצאת בתחילת הדרך, עם ניסיון של עד 3 שנים.</p></div>
+      <div class="lv-i rv" style="--d:.12s"><span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h22"/><path d="M6 20l-2-11 7 5 5-8 5 8 7-5-2 11z"/></svg></span><h3>מאסטר</h3><p>למי שכבר צברה ניסיון ומציגה עבודות ברמה מתקדמת, עם ניסיון של מעל 3 שנים.</p></div>
     </div>
   </div>
 </section>
