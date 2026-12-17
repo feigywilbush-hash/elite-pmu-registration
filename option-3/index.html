@@ -835,6 +835,16 @@ body{background:var(--wall)}
 .hv-he{font-family:"Manhattan","Polin",sans-serif;font-weight:650;font-size:max(40px,min(4.3vw,7.4svh));line-height:1;letter-spacing:.005em}
 .hv-he .l2{font-weight:650}
 @media (max-width:760px){.hv-he{font-size:12.5vw}}
+.hero.hero-v2{--cup-h:min(64svh,46vw)}
+.hv-cup{position:relative;z-index:1}
+.hv-title{position:relative;z-index:2;margin-top:calc(var(--cup-h) * -0.2)}
+.hv-en{font-size:max(64px,min(8.2vw,15svh))}
+@media (max-width:760px){.hero.hero-v2{--cup-h:min(112vw,58svh)}.hv-title{margin-top:calc(var(--cup-h) * -0.2)}.hv-en{font-size:19vw}}
+.hero.hero-v2{--cup-h:min(58svh,44vw);padding-top:max(70px,8svh)}
+.hero h1.hv-title{margin-top:calc(var(--cup-h) * -0.3)}
+.hv-en{font-size:max(64px,min(8vw,14svh));text-shadow:none}
+.hero-v2 .hero-actions{margin-top:max(18px,2.4svh)}
+@media (max-width:760px){.hero.hero-v2{--cup-h:min(104vw,54svh);padding-top:90px}.hero h1.hv-title{margin-top:calc(var(--cup-h) * -0.26)}.hv-en{font-size:19vw}}
 </style>
 </head>
 <body>
@@ -860,7 +870,7 @@ body{background:var(--wall)}
   <picture class="hv-bg" aria-hidden="true"><source media="(max-width:760px)" srcset="img/hero-plate-m.webp?v=3"><img src="img/hero-plate.webp?v=3" alt=""></picture>
   <div class="rays" id="rays" aria-hidden="true"></div>
   <div class="wrap hero-top hv-in">
-    <img class="hv-cup" src="img/hero-trophy.webp?v=3" alt="גביע התחרות על במה" width="1100" height="1145">
+    <img class="hv-cup" src="img/hero-trophy.webp?v=4" alt="גביע התחרות על במה" width="600" height="1520">
     <h1 id="h1" class="hv-title"><span class="hv-en" lang="en" dir="ltr">Elite PMU</span><span class="hv-rule" aria-hidden="true"><i></i></span><span class="hv-he"><span class="l1">תחרות בינלאומית</span><span class="l2">באיפור קבוע</span></span></h1>
     <div class="hero-actions rv in" style="--d:.5s">
       <a class="btn btn-gold star" href="#pricing">השתתפות בתחרות <svg><use href="#arrow"/></svg></a>
