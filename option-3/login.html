@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כניסה לאזור האישי | Elite PMU</title>
+<link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=1">
+<style>
+.auth{min-height:calc(100vh - 84px - 80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:max(30px,5vw);padding-block:max(50px,5vw)}
+.auth-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:520px}
+.auth-art::before{content:"";position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,91,224,.45),rgba(42,91,224,.12) 55%,transparent 75%);filter:blur(10px)}
+.auth-art img{position:relative;width:min(520px,92%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 70px rgba(243,223,168,.18));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.auth-art .cap{position:absolute;bottom:4%;inset-inline:0;text-align:center;font-size:14px;letter-spacing:.2em;color:var(--gold-hi)}
+.card{max-width:520px;width:100%;justify-self:center}
+.card h1{font-size:max(40px,3.4vw)}
+.card .sub{color:var(--mute-dk);margin-top:12px}
+.card form{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.card .row.between a{font-size:14px;color:var(--gold-hi)}
+.code{display:flex;gap:10px;direction:ltr;justify-content:center}
+.code input{width:56px;height:64px;text-align:center;font-size:26px;font-weight:700;padding:0}
+.alt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk);font-size:15px;color:var(--mute-dk);text-align:center}
+.alt a{color:var(--gold-hi);font-weight:700}
+.roles{margin-top:30px}
+.roles p{font-size:13px;color:var(--mute-dk);margin-bottom:10px;text-align:center}
+.roles .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roles .opt .in{padding:12px;align-items:center;text-align:center}
+.roles .opt .t{font-size:15px}
+@media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth-art{display:none}}
+</style>
+</head>
+<body data-role="public" data-page="login.html">
+<main id="main" class="wrap">
+  <div class="auth">
+    <div class="panel gold card rv">
+      <span class="kicker">אזור אישי</span>
+      <h1 style="margin-top:14px">ברוכה הבאה.</h1>
+      <p class="sub">נכנסים עם המייל שאיתו נרשמת. נשלח אלייך קוד חד פעמי, בלי סיסמאות.</p>
+
+      <form id="f1" onsubmit="return false">
+        <div class="field"><label for="em">אימייל</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" placeholder="name@email.com"></div>
+        <button class="btn btn-gold btn-block" id="send">שליחת קוד כניסה <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+
+      <form id="f2" onsubmit="return false" hidden>
+        <div class="field"><span class="lab" id="codeL">הקוד שקיבלת במייל</span>
+          <div class="code" role="group" aria-labelledby="codeL"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 1"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 2"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 3"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 4"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 5"><input class="input" maxlength="1" inputmode="numeric" aria-label="ספרה 6"></div>
+        </div>
+        <a class="btn btn-gold btn-block" id="enter" href="account.html">כניסה</a>
+        <div class="row between"><button type="button" class="btn-ghost" style="padding:0;height:auto" id="back">שינוי מייל</button><a href="#" data-toast="שלחנו קוד חדש">שליחה מחדש</a></div>
+      </form>
+
+      <div class="roles">
+        <p>אותה כניסה לכולן. המערכת מזהה אם את מתמודדת, שופטת או מנהלת. לתצוגה:</p>
+        <div class="opts" id="roles">
+          <label class="opt"><input type="radio" name="r" value="account.html" checked><span class="in"><span class="t">מתמודדת</span></span></label>
+          <label class="opt"><input type="radio" name="r" value="judge.html"><span class="in"><span class="t">שופטת</span></span></label>
+          <label class="opt"><input type="radio" name="r" value="admin.html"><span class="in"><span class="t">מנהלת</span></span></label>
+        </div>
+      </div>
+
+      <div class="alt">עוד לא נרשמת? <a href="register.html">להרשמה לתחרות</a></div>
+    </div>
+    <div class="auth-art" aria-hidden="true"><img src="img/hero-trophy-base.webp" alt=""><span class="cap">ELITE PMU · 2027</span></div>
+  </div>
+</main>
+<script src="assets/app.js?v=1"></script>
+<script>
+(function(){var f1=document.getElementById('f1'),f2=document.getElementById('f2'),en=document.getElementById('enter');
+document.getElementById('send').addEventListener('click',function(){f1.hidden=true;f2.hidden=false;f2.querySelector('input').focus()});
+document.getElementById('back').addEventListener('click',function(){f2.hidden=true;f1.hidden=false});
+var ins=f2.querySelectorAll('.code input');ins.forEach(function(i,k){i.addEventListener('input',function(){if(i.value&&ins[k+1])ins[k+1].focus()});i.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!i.value&&ins[k-1])ins[k-1].focus()})});
+document.getElementById('roles').addEventListener('change',function(e){en.href=e.target.value});})();
+</script>
+</body>
+</html>

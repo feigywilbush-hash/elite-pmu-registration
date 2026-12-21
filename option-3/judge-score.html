@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיפוט עבודה | Elite PMU</title>
+<link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=1">
+<style>
+.js-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px 22px}
+.js-top .crumb{display:flex;align-items:center;gap:14px}
+.js-top .crumb a{color:var(--mute-dk);font-size:15px}
+.js-top .crumb a:hover{color:#fff}
+.js-top h1{font-size:max(34px,2.8vw);direction:ltr;unicode-bidi:isolate}
+.js-top .pager{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute-dk)}
+.round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-dk);transition:.25s}
+.round:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold-hi)}
+.round svg{width:18px;height:18px}
+.viewer{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-dk);opacity:.55;transition:.25s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button span{position:absolute;inset:auto 0 0;font-size:11px;background:rgba(6,11,26,.8);padding:3px 0;text-align:center}
+.thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--gold)}
+.stagebox{position:relative}
+.stagebox .frame{height:min(72vh,760px)}
+.stagebox .frame .mat{height:100%;overflow:hidden;cursor:zoom-in}
+.stagebox .frame .mat img{transition:transform .5s var(--ease)}
+.stagebox .frame .mat.z{cursor:zoom-out}
+.stagebox .frame .mat.z img{transform:scale(2.2)}
+.stagebox .lbl{position:absolute;top:22px;inset-inline-end:22px;z-index:2;padding:6px 14px;border-radius:var(--pill);background:rgba(6,11,26,.75);font-size:13px;backdrop-filter:blur(6px)}
+.stagebox .hint{position:absolute;bottom:22px;inset-inline-end:22px;z-index:2;padding:6px 14px;border-radius:var(--pill);background:rgba(6,11,26,.75);font-size:13px;color:var(--mute-dk)}
+.crit{display:flex;flex-direction:column;gap:18px}
+.cr .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.cr .top b{font-size:15.5px}
+.cr .top small{font-size:12.5px;color:var(--mute-dk);display:block;font-weight:400}
+.cr .top output{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--gold-hi);min-width:34px;text-align:end}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale button{height:34px;border-radius:7px;font-size:13px;font-weight:700;color:var(--mute-dk);background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk);transition:.2s}
+.scale button:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.scale button.on{background:var(--gold-grad);color:var(--ink);box-shadow:none}
+.scale button.in{background:rgba(217,182,110,.22);color:#fff;box-shadow:none}
+.total{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:12px;background:radial-gradient(80% 120% at 50% 0%,rgba(42,91,224,.3),transparent 70%),rgba(6,11,26,.5);box-shadow:inset 0 0 0 1px var(--line-gd)}
+.total b{font-family:var(--display);font-size:56px;line-height:1}
+.total small{font-size:15px;color:var(--mute-dk)}
+@media (max-width:980px){.viewer{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;order:2}.thumbs button{width:70px;flex:none}.stagebox .frame{height:auto;aspect-ratio:4/5}}
+</style>
+</head>
+<body data-role="judge" data-page="judge-score.html">
+<main id="main" class="wrap sec-gap">
+  <div class="js-top">
+    <div class="crumb"><a class="round" href="judge.html" aria-label="חזרה לרשימת העבודות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div><span class="small muted">אייליינר · ג'וניור</span><h1 id="wid">#1024</h1></div></div>
+    <div class="pager"><span>עבודה 19 מתוך 42</span><a class="round" href="#" aria-label="העבודה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="round" href="#" aria-label="העבודה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+
+  <div class="grid-side">
+    <div class="viewer">
+      <div class="thumbs" id="thumbs">
+        <button aria-pressed="false" data-l="לפני" data-t=""><img src="img/real-liner.webp?v=21" alt="" style="filter:saturate(.5) brightness(.95)"><span>לפני</span></button>
+        <button aria-pressed="true" data-l="אחרי · חזית" data-t=""><img src="img/real-liner.webp?v=21" alt=""><span>חזית</span></button>
+        <button aria-pressed="false" data-l="אחרי · תקריב" data-t="scale(1.6)"><img src="img/real-liner.webp?v=21" alt="" style="transform:scale(1.6)"><span>תקריב</span></button>
+        <button aria-pressed="false" data-l="אחרי · זווית צד" data-t="scaleX(-1)"><img src="img/real-liner.webp?v=21" alt="" style="transform:scaleX(-1)"><span>צד</span></button>
+      </div>
+      <div class="stagebox">
+        <div class="frame"><div class="mat" id="mat"><img id="big" src="img/real-liner.webp?v=21" alt="העבודה בתצוגה מוגדלת"></div></div>
+        <span class="lbl" id="lbl">אחרי · חזית</span><span class="hint">לחיצה להגדלה</span>
+      </div>
+    </div>
+
+    <form class="panel gold sticky" onsubmit="return false" aria-label="טופס ניקוד">
+      <div class="panel-hd" style="margin-bottom:18px"><div><h2 style="font-size:26px">ניקוד</h2><p>1 עד 10 לכל קריטריון <span class="ph">[לאשר קריטריונים]</span></p></div></div>
+      <div class="crit" id="crit"></div>
+      <div class="field" style="margin-top:20px"><label for="cm">הערה למנהלות <span class="muted" style="font-weight:400">(לא נשלחת למתמודדת)</span></label><textarea class="input" id="cm" style="min-height:90px"></textarea></div>
+      <div class="total" style="margin-top:18px"><div><small>ציון כולל</small><br><b id="tot">0</b><small> / 100</small></div><span class="badge idle" id="state">טיוטה</span></div>
+      <div class="row" style="margin-top:18px"><button class="btn btn-line" data-toast="הטיוטה נשמרה" style="flex:1">שמירה</button><a class="btn btn-gold" href="judge.html" id="saveNext" style="flex:1.4">שמירה והבאה</a></div>
+    </form>
+  </div>
+</main>
+<script src="assets/app.js?v=1"></script>
+<script>
+(function(){var CR=[['סימטריה','התאמה בין שתי העיניים'],['ניקיון הקו','קו חד, בלי פיזור פיגמנט'],['עובי וזנב','עובי אחיד וזנב שמחמיא לעין'],['רוויית צבע','פיגמנט אחיד לכל האורך'],['התאמה לעין','צורה שמתאימה למבנה העין'],['עדינות לעור','בלי טראומה ונפיחות מיותרת'],['רושם כללי','איכות העבודה כמכלול'],['צילום והגשה','עמידה בהנחיות ההגשה'],['מורכבות','רמת הקושי הטכני'],['גימור','פרטים קטנים וסיומים']];
+var V=[8,7,0,0,0,0,0,0,0,0],box=document.getElementById('crit');
+box.innerHTML=CR.map(function(c,i){var b='';for(var n=1;n<=10;n++)b+='<button type="button" data-n="'+n+'" aria-label="'+c[0]+' '+n+'">'+n+'</button>';return '<div class="cr" data-i="'+i+'"><div class="top"><b>'+c[0]+'<small>'+c[1]+'</small></b><output>–</output></div><div class="scale" role="group" aria-label="'+c[0]+'">'+b+'</div></div>'}).join('');
+function paint(){var t=0,k=0;box.querySelectorAll('.cr').forEach(function(r,i){var v=V[i];r.querySelector('output').textContent=v||'–';r.querySelectorAll('button').forEach(function(b){var n=+b.dataset.n;b.className=n===v?'on':n<v?'in':'';b.setAttribute('aria-pressed',n===v)});if(v){t+=v;k++}});
+ document.getElementById('tot').textContent=t;var s=document.getElementById('state');s.className='badge '+(k===10?'ok':'idle');s.textContent=k===10?'מוכן לשליחה':k+'/10 קריטריונים'}
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;V[+b.closest('.cr').dataset.i]=+b.dataset.n;paint()});paint();
+document.getElementById('saveNext').addEventListener('click',function(e){if(V.some(function(v){return !v})){e.preventDefault();toast('צריך לנקד את כל הקריטריונים')}});
+var big=document.getElementById('big'),mat=document.getElementById('mat');
+document.getElementById('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});big.style.cssText=b.querySelector('img').getAttribute('style')||'';document.getElementById('lbl').textContent=b.dataset.l;mat.classList.remove('z')});
+mat.addEventListener('click',function(){mat.classList.toggle('z')});
+var w=new URLSearchParams(location.search).get('w');if(w)document.getElementById('wid').textContent=w;})();
+</script>
+</body>
+</html>

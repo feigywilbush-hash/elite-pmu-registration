@@ -1,0 +1,85 @@
+/* Elite PMU — inner pages shared script */
+(function(){var d=document.documentElement;d.classList.add('fl');var show=function(){d.classList.remove('fl')};
+if(document.fonts&&document.fonts.load){Promise.race([Promise.all([document.fonts.load('400 1em Leon'),document.fonts.load('700 1em Leon')]),new Promise(function(r){setTimeout(r,1500)})]).then(function(){requestAnimationFrame(show)})}else{addEventListener('load',show)}})();
+
+var IC={
+ arrow:'<svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+var NAV={
+ public:[['index.html','דף הבית'],['results.html','תוצאות'],['login.html','כניסה']],
+ contestant:[['account.html','האזור שלי'],['upload.html','הגשת עבודה'],['certificate.html','תעודת השתתפות'],['account.html#details','הפרטים שלי']],
+ judge:[['judge.html','עבודות לשיפוט'],['judge-score.html','מסך שיפוט']],
+ admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']]
+};
+var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש','שופטת 03','שופטת'],admin:['י','יוכי אשל','מנהלת']};
+
+(function header(){
+ var b=document.body,role=b.dataset.role||'public',cur=b.dataset.page||'';
+ var h=document.createElement('header');h.className='hdr';h.id='hdr';
+ var links=(NAV[role]||[]).map(function(n){return '<a href="'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
+ var end='';
+ if(role==='public'){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
+ else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="יציאה"><span><small>מחוברת</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal">'+w[0]+'</i></a>'}
+ h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, לדף הבית"><img src="img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="ניווט ראשי">'+links+'</nav><div class="hdr-end">'+end+'<button class="burger" aria-label="תפריט" aria-expanded="false">'+IC.menu+'</button></div></div>';
+ b.insertBefore(h,b.firstChild);
+ var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='דילוג לתוכן';b.insertBefore(sk,b.firstChild);
+ var bg=h.querySelector('.burger');bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · תחרות בינלאומית באיפור קבוע</span><nav aria-label="קישורים משפטיים"><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="pages.html">מפת העמודים</a></nav></div>';b.appendChild(f)}
+ var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
+})();
+
+/* reveal */
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})})();
+
+/* toast */
+function toast(msg){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* drawers & modals: [data-open="#id"], [data-close] */
+(function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
+function closeAll(){document.querySelectorAll('.drawer.on,.modal.on').forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on')}
+document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();var t=document.querySelector(o.dataset.open);if(t){t.classList.add('on');scrim.classList.add('on');t.dispatchEvent(new CustomEvent('opened',{detail:o}));var f=t.querySelector('button,a,input');if(f)setTimeout(function(){f.focus()},60)}return}
+ if(e.target.closest('[data-close]')||e.target===scrim||e.target.classList.contains('modal'))closeAll();
+ var tt=e.target.closest('[data-toast]');if(tt)toast(tt.dataset.toast)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});window.closeAll=closeAll})();
+
+/* dropzones */
+document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('input[type=file]');if(!inp)return;
+ var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','הסרת הקובץ');x.textContent='×';z.appendChild(x);
+ x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();inp.value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.remove('has');z.dispatchEvent(new Event('change',{bubbles:true}))});
+ ['dragenter','dragover'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.add('over')})});['dragleave','drop'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.remove('over')})});
+ inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
+
+/* tabs: .tabs[data-tabs] buttons[aria-controls] */
+document.querySelectorAll('.tabs[data-tabs]').forEach(function(t){var bs=t.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.setAttribute('aria-selected','false');var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=true});b.setAttribute('aria-selected','true');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=false;t.dispatchEvent(new CustomEvent('tab',{detail:b}))})})});
+
+/* silk background (same shader as the landing page, a touch dimmer) */
+(function(){var c=document.getElementById('silk');var gl=c.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false});if(!gl){c.remove();return}
+var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var fs='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec2 r;uniform float t;uniform float sy;uniform float k;uniform float b;'+
+'mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}'+
+'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*2.-1.;p.x*=r.x/r.y;p*=.9;p.y+=sy*.00025;float T=t*.42;vec2 f=p;'+
+'for(int j=1;j<4;j++){float i=float(j);f=R(T*.09)*f;f.x+=.52*sin(f.y*1.9*i+T);f.y+=.48*cos(f.x*1.45*i-T*.85);}'+
+'float v=.5+.5*sin(f.x*2.1+f.y*2.9);'+
+'vec3 dk=vec3(.01,.028,.11),md=vec3(.06,.2,.66),br=vec3(.16,.4,.85);'+
+'vec3 col=mix(dk,md,smoothstep(.22,.62,v));col=mix(col,br,smoothstep(.72,1.,v));'+
+'vec2 cu=fract(gl_FragCoord.xy/k)-.5;float rad=v*.47;float dm=smoothstep(rad,rad-.14,length(cu));'+
+'vec3 o=dk*.55+col*dm*b+col*.03;'+
+'o*=1.-.35*pow(length(uv-.5)*1.3,2.);gl_FragColor=vec4(o,1.);}';
+function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.remove();return}
+gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+var ub=gl.getUniformLocation(pr,'b'),uk=gl.getUniformLocation(pr,'k'),ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),us=gl.getUniformLocation(pr,'sy');
+var K=Math.min(1,devicePixelRatio||1)*(innerWidth<760?.75:.6);
+function size(){var w=Math.max(2,Math.round(innerWidth*K)),hh=Math.max(2,Math.round(innerHeight*K));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;gl.viewport(0,0,w,hh)}gl.uniform2f(ur,c.width,c.height);var m=innerWidth<760;gl.uniform1f(uk,Math.max(2.,(m?5.:7.)*K));gl.uniform1f(ub,m?.15:.12)}
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),last=0;
+function draw(now){gl.uniform1f(ut,red?20.:((now-t0)/1000)%3600.+20.);gl.uniform1f(us,scrollY);gl.drawArrays(gl.TRIANGLES,0,3)}
+function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<33)return;last=now;draw(now)}
+size();addEventListener('resize',function(){size();draw(performance.now())});
+if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}else requestAnimationFrame(loop);
+})();

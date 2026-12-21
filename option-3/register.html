@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרשמה לתחרות | Elite PMU</title>
+<link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=1">
+<style>
+.reg{padding-bottom:max(80px,7vw)}
+.reg .stepper{margin:0 auto max(34px,3vw);max-width:760px}
+.pane[hidden]{display:none}
+.pane h2{font-size:var(--t-h2)}
+.pane .sub{color:var(--mute-dk);margin-top:8px;font-size:15px}
+.blk+.blk{margin-top:34px}
+.blk-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.blk-hd h3{font-size:20px}
+.blk-hd span{font-size:14px;color:var(--mute-dk)}
+.cat .pic{aspect-ratio:1/1}
+.cat .t{font-size:16px}
+.nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line-dk)}
+.sum h3{font-size:22px}
+.sum .ln{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-dk);font-size:15px}
+.sum .ln span:first-child{color:var(--mute-dk)}
+.sum .cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sum .tot{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px}
+.sum .tot b{font-family:var(--display);font-size:56px;line-height:1}
+.sum .tot b small{font-size:.4em}
+.sum .was{font-size:14px;color:var(--mute-dk);text-align:end}
+.sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
+.sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.nick[hidden]{display:none}
+.pay-box{border-radius:12px;padding:20px;background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.pay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--mute-dk)}
+.pay-head .lock{display:flex;gap:8px;align-items:center;color:var(--ok)}
+.done-wrap{text-align:center;max-width:680px;margin-inline:auto;padding-block:20px}
+.done-wrap .trophy{width:140px;margin:0 auto 10px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.done-wrap h2{font-size:max(40px,3.6vw)}
+.done-wrap .placard{max-width:360px;margin:30px auto 0;text-align:center}
+.done-wrap .placard .big{text-align:center}
+.done-wrap .row{justify-content:center;margin-top:30px}
+.limit{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px}
+@media (max-width:760px){.sum .tot b{font-size:46px}.nav-btns .btn{flex:1}}
+</style>
+</head>
+<body data-role="public" data-page="register.html">
+<main id="main">
+<section class="ph-sec center wrap">
+  <span class="kicker">הרשמה · Elite PMU 2027</span>
+  <h1 class="rv">הבמה שלך <span class="gd">מתחילה כאן.</span></h1>
+  <p class="lead rv" style="--d:.08s">שלושה שלבים קצרים: בוחרים קטגוריות ורמה, ממלאים פרטים ומשלמים. מיד אחרי התשלום נפתח לך אזור אישי עם מספר סידורי.</p>
+</section>
+
+<section class="reg wrap">
+  <ol class="stepper" id="stepper" aria-label="שלבי ההרשמה">
+    <li class="now">מסלול</li><li>פרטים</li><li>תשלום</li><li>אישור</li>
+  </ol>
+
+  <div class="grid-side" id="layout">
+    <form class="panel" id="regForm" novalidate>
+      <!-- STEP 1 -->
+      <div class="pane" data-step="1">
+        <h2>במה תתחרי?</h2>
+        <p class="sub">אפשר לבחור עד שלוש קטגוריות. המחיר נקבע לפי מספר הקטגוריות.</p>
+        <div class="blk" style="margin-top:26px">
+          <div class="blk-hd"><h3>קטגוריות</h3><span id="catCount">0 נבחרו</span></div>
+          <div class="opts c5" id="cats">
+            <label class="opt cat"><input type="checkbox" name="cat" value="שפתיים"><span class="in"><span class="pic"><img src="img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">שפתיים</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="אייליינר"><span class="in"><span class="pic"><img src="img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">אייליינר</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="גבות פודרה"><span class="in"><span class="pic"><img src="img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">גבות פודרה</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="מיקרובליידינג"><span class="in"><span class="pic"><img src="img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">מיקרובליידינג</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="היפראליזם"><span class="in"><span class="pic"><img src="img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">היפראליזם</span><span class="tick"></span></span></label>
+          </div>
+          <p class="limit" id="limit" aria-live="polite"></p>
+        </div>
+        <div class="blk">
+          <div class="blk-hd"><h3>רמה</h3><span>רמה אחת לכל הקטגוריות</span></div>
+          <div class="opts c2">
+            <label class="opt"><input type="radio" name="level" value="ג'וניור" checked><span class="in"><span class="t">ג'וניור</span><span class="d">ניסיון של עד 3 שנים</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="level" value="מאסטר"><span class="in"><span class="t">מאסטר</span><span class="d">ניסיון של מעל 3 שנים, עבודות ברמה מתקדמת</span><span class="tick"></span></span></label>
+          </div>
+        </div>
+        <div class="nav-btns"><a class="btn btn-line" href="index.html#pricing">חזרה</a><button type="button" class="btn btn-gold" data-next>להמשך <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="pane" data-step="2" hidden>
+        <h2>הפרטים שלך</h2>
+        <p class="sub">הפרטים נשמרים אצלנו בלבד. השופטות לא רואות אותם.</p>
+        <div class="form-grid" style="margin-top:26px">
+          <div class="field"><label for="fn">שם פרטי</label><input class="input" id="fn" autocomplete="given-name" required></div>
+          <div class="field"><label for="ln">שם משפחה</label><input class="input" id="ln" autocomplete="family-name" required></div>
+          <div class="field"><label for="em">אימייל</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="tel">טלפון</label><input class="input" id="tel" type="tel" dir="ltr" autocomplete="tel" required></div>
+          <div class="field"><label for="cn">מדינה</label><select class="select" id="cn"><option>ישראל</option><option>ארצות הברית</option><option>רוסיה</option><option>אוקראינה</option><option>אחר</option></select></div>
+          <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs"><option>פחות משנה</option><option>1–3 שנים</option><option>3–5 שנים</option><option>מעל 5 שנים</option></select></div>
+          <div class="field full"><label for="ig">אינסטגרם / אתר <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="ig" dir="ltr" placeholder="@studio"></div>
+        </div>
+        <div class="blk">
+          <div class="blk-hd"><h3>איך תופיעי בתוצאות?</h3><span>אפשר לשנות עד פרסום התוצאות</span></div>
+          <div class="opts c3" id="disp">
+            <label class="opt"><input type="radio" name="disp" value="full" checked><span class="in"><span class="t">שם מלא</span><span class="d">השם שלך יופיע ליד הדירוג</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="disp" value="nick"><span class="in"><span class="t">כינוי</span><span class="d">שם עסק או כינוי לבחירתך</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="disp" value="anon"><span class="in"><span class="t">אנונימי</span><span class="d">רק המספר הסידורי יופיע</span><span class="tick"></span></span></label>
+          </div>
+          <div class="field nick" id="nickF" style="margin-top:14px" hidden><label for="nick">הכינוי שיופיע</label><input class="input" id="nick" placeholder="למשל: Studio Dana"></div>
+        </div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold" data-next>לתשלום <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="pane" data-step="3" hidden>
+        <h2>תשלום מאובטח</h2>
+        <p class="sub">אחרי התשלום תקבלי מייל אישור, חשבונית וגישה לאזור האישי.</p>
+        <div class="pay-box" style="margin-top:26px">
+          <div class="pay-head"><span>כרטיס אשראי · <span class="ph">[ספק סליקה]</span></span><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>חיבור מאובטח</span></div>
+          <div class="form-grid">
+            <div class="field full"><label for="cc">מספר כרטיס</label><input class="input" id="cc" inputmode="numeric" dir="ltr" placeholder="0000 0000 0000 0000" autocomplete="cc-number"></div>
+            <div class="field"><label for="exp">תוקף</label><input class="input" id="exp" dir="ltr" placeholder="MM/YY" autocomplete="cc-exp"></div>
+            <div class="field"><label for="cvv">CVV</label><input class="input" id="cvv" inputmode="numeric" dir="ltr" placeholder="123" autocomplete="cc-csc"></div>
+            <div class="field full"><label for="tz">ת"ז בעלת הכרטיס</label><input class="input" id="tz" inputmode="numeric" dir="ltr"></div>
+          </div>
+        </div>
+        <div class="stack" style="margin-top:24px;gap:14px">
+          <label class="check"><input type="checkbox" id="agree"> <span>קראתי ואני מסכימה ל<a href="terms.html" target="_blank">תקנון התחרות</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>
+          <label class="check"><input type="checkbox"> <span>אני מאשרת שהעבודות שאגיש בוצעו על ידי, ושיש לי אישור מהלקוחות להשתמש בתמונות.</span></label>
+        </div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn">תשלום <span id="payAmt">500 ₪</span></button></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="pane" data-step="4" hidden>
+        <div class="done-wrap">
+          <img class="trophy" src="img/trophy-cut.webp" alt="">
+          <h2>את בפנים. <span class="gd">בהצלחה!</span></h2>
+          <p class="sub" style="font-size:17px;margin-top:14px">שלחנו אישור ופרטי כניסה למייל. זה המספר הסידורי שלך. השופטות יכירו את העבודות שלך רק דרכו.</p>
+          <div class="placard"><span class="lbl">מספר מתמודדת</span><div class="big">EP-27-0148</div><p id="doneCats">שפתיים · ג'וניור</p></div>
+          <div class="row"><a class="btn btn-gold" href="account.html">לאזור האישי <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="upload.html">להנחיות ההגשה</a></div>
+        </div>
+      </div>
+    </form>
+
+    <aside class="panel gold sum sticky" id="sum" aria-label="סיכום הזמנה">
+      <h3>סיכום</h3>
+      <div class="hr" style="margin-block:14px 0"></div>
+      <div class="ln"><span>קטגוריות</span><span class="cats" id="sCats"><span class="muted">טרם נבחרו</span></span></div>
+      <div class="ln"><span>רמה</span><span id="sLvl">ג'וניור</span></div>
+      <div class="ln"><span>הופעה בתוצאות</span><span id="sDisp">שם מלא</span></div>
+      <div class="tot"><span class="muted">לתשלום</span><b id="sTot">0 <small>₪</small></b></div>
+      <div class="was" id="sWas"></div>
+      <div class="eb">מחיר הרשמה מוקדמת עד 30.01.27</div>
+    </aside>
+  </div>
+</section>
+</main>
+<script src="assets/app.js?v=1"></script>
+<script>
+(function(){
+ var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
+ var f=document.getElementById('regForm'),panes=f.querySelectorAll('.pane'),lis=document.querySelectorAll('#stepper li');
+ var cats=f.querySelectorAll('input[name=cat]');
+ function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
+ function upd(){var s=sel(),n=s.length;
+  cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
+  document.getElementById('catCount').textContent=n+' נבחרו';
+  document.getElementById('limit').textContent=n>=3?'בחרת את המקסימום, שלוש קטגוריות.':'';
+  document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">טרם נבחרו</span>';
+  var lv=f.querySelector('input[name=level]:checked').value;document.getElementById('sLvl').textContent=lv;
+  var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
+  document.getElementById('sDisp').textContent={full:'שם מלא',nick:'כינוי',anon:'אנונימי'}[d];
+  var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
+  document.getElementById('sWas').innerHTML=p?'במקום <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
+  document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
+  document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
+ f.addEventListener('change',upd);
+ function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
+  lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
+  document.getElementById('sum').hidden=n===4;document.getElementById('layout').style.gridTemplateColumns=n===4?'minmax(0,1fr)':'';
+  scrollTo({top:document.querySelector('.reg').offsetTop-100,behavior:'smooth'})}
+ f.addEventListener('click',function(e){
+  if(e.target.closest('[data-next]')){
+   if(step===1&&!sel().length){document.getElementById('limit').textContent='צריך לבחור לפחות קטגוריה אחת.';return}
+   if(step===3&&!document.getElementById('agree').checked){toast('צריך לאשר את התקנון');return}
+   go(step+1)}
+  if(e.target.closest('[data-prev]'))go(step-1)});
+ var q=+(new URLSearchParams(location.search).get('plan')||0);for(var i=0;i<Math.min(q,3);i++)cats[i].checked=true;
+ upd();
+})();
+</script>
+</body>
+</html>

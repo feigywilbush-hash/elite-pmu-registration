@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניהול התחרות | Elite PMU</title>
+<link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=1">
+<style>
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .row{gap:8px}
+.search{position:relative;width:min(320px,100%)}
+.search .input{height:46px;padding-inline-start:44px}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute-dk)}
+.toolbar .select{height:46px;width:auto}
+.tbl .cats{display:flex;gap:5px;flex-wrap:wrap}
+.tbl .chip{height:24px;font-size:12px;padding-inline:9px}
+.mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute-dk)}
+.mini .bar{width:70px}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.qcard{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r);background:rgba(15,29,66,.8);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.qcard .pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.qcard .pics img{width:100%;height:100%;object-fit:cover}
+.qcard .pics img:first-child{grid-row:1/3}
+.qcard .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qcard .hd b{font-family:var(--display);font-size:22px;direction:ltr;color:var(--gold-hi)}
+.qcard .hd span{font-size:13px;color:var(--mute-dk)}
+.qcard .chk{display:flex;flex-wrap:wrap;gap:6px}
+.qcard .acts{display:flex;gap:8px}
+.qcard .acts .btn{flex:1}
+.drawer h2{font-size:30px;margin-top:6px}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;font-size:15px;margin-top:18px}
+.dl dt{color:var(--mute-dk)}
+.dl dd{margin:0}
+.dw-work{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dk)}
+.dw-work img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.dw-work b{display:block}
+.dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
+@media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
+</style>
+</head>
+<body data-role="admin" data-page="admin.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="ph-row">
+    <div>
+      <span class="kicker">ניהול · Elite PMU 2027</span>
+      <h1 class="rv">מאחורי <span class="gd">הקלעים.</span></h1>
+      <p class="lead rv" style="--d:.08s">כל המתמודדות והעבודות במקום אחד: צפייה בפרטים ובהגשות, אישור עבודות ופתיחת טפסים לתיקון.</p>
+    </div>
+    <div class="row rv" style="--d:.12s"><button class="btn btn-line btn-sm" data-toast="הקובץ ירד (תצוגה)">ייצוא לאקסל</button><a class="btn btn-gold btn-sm" href="admin-results.html">לממשק התוצאות</a></div>
+  </div>
+</section>
+
+<section class="wrap sec-gap">
+  <div class="stats rv" style="margin-bottom:28px">
+    <div class="stat hl"><span class="l">נרשמו</span><div class="v">148</div><div class="s">+12 השבוע</div></div>
+    <div class="stat"><span class="l">הכנסות</span><div class="v">₪118K</div></div>
+    <div class="stat"><span class="l">עבודות שהוגשו</span><div class="v">212<span class="muted" style="font-size:.45em">/344</span></div></div>
+    <div class="stat"><span class="l">ממתינות לאישור</span><div class="v" style="color:var(--warn)">23</div></div>
+    <div class="stat"><span class="l">פתוחות לתיקון</span><div class="v">6</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" data-tabs>
+      <button role="tab" aria-selected="true" aria-controls="t1">מתמודדות <span class="n">148</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t2">עבודות לאישור <span class="n">23</span></button>
+    </div>
+    <div class="row">
+      <label class="search"><span class="vh">חיפוש</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" placeholder="שם, מייל או מספר" id="q"></label>
+      <select class="select" aria-label="קטגוריה"><option>כל הקטגוריות</option><option>שפתיים</option><option>אייליינר</option><option>גבות פודרה</option><option>מיקרובליידינג</option><option>היפראליזם</option></select>
+      <select class="select" aria-label="רמה"><option>כל הרמות</option><option>ג'וניור</option><option>מאסטר</option></select>
+    </div>
+  </div>
+
+  <div id="t1" class="panel" style="padding:0">
+    <div class="tbl-wrap" style="box-shadow:none">
+      <table class="tbl">
+        <thead><tr><th>מספר</th><th>מתמודדת</th><th>מדינה</th><th>רמה</th><th>קטגוריות</th><th>הגשות</th><th>תשלום</th><th>תצוגה</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="t2" hidden>
+    <div class="queue" id="queue"></div>
+  </div>
+</section>
+</main>
+
+<aside class="drawer" id="dw" aria-label="פרטי מתמודדת">
+  <button class="close" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="kicker" id="dwSer">EP-27-0148</span>
+  <h2 id="dwName">דנה לוי</h2>
+  <dl class="dl">
+    <dt>אימייל</dt><dd dir="ltr" style="text-align:right">dana@example.com</dd>
+    <dt>טלפון</dt><dd dir="ltr" style="text-align:right">050-000-0000</dd>
+    <dt>מדינה</dt><dd>ישראל</dd>
+    <dt>רמה</dt><dd>ג'וניור · 1–3 שנים</dd>
+    <dt>תצוגה</dt><dd>כינוי: Studio Dana</dd>
+    <dt>תשלום</dt><dd>₪1,100 · 12.01.27 · <a href="#" style="color:var(--gold-hi)">חשבונית</a></dd>
+  </dl>
+  <div class="hr"></div>
+  <h3 style="font-size:20px">הגשות</h3>
+  <div class="dw-work"><img src="img/real-lips.webp?v=21" alt=""><div><b>שפתיים</b><span class="small muted">הוגשה 02.02.27</span></div><span class="badge ok">אושרה</span></div>
+  <div class="dw-work"><img src="img/real-liner.webp?v=21" alt=""><div><b>אייליינר</b><span class="small muted">נפתחה לתיקון 05.02.27</span></div><span class="badge warn">בתיקון</span></div>
+  <div class="dw-work"><span class="empty"></span><div><b>גבות פודרה</b><span class="small muted">טרם הוגשה</span></div><span class="badge idle">חסרה</span></div>
+  <div class="field" style="margin-top:22px"><label for="msg">הודעה למתמודדת</label><textarea class="input" id="msg" placeholder="מה צריך לתקן?"></textarea></div>
+  <div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-toast="הטופס נפתח לעריכה והמתמודדת קיבלה מייל" style="flex:1">פתיחת טופס לתיקון</button><button class="btn btn-gold btn-sm" data-toast="נשלח מייל" style="flex:1">שליחת מייל</button></div>
+</aside>
+
+<div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
+  <div class="box panel gold">
+    <h2 id="fixT" style="font-size:26px">פתיחה לתיקון</h2>
+    <p class="muted small" style="margin-top:6px">המתמודדת תקבל מייל ותוכל להחליף תמונות עד שתאשרי שוב.</p>
+    <div class="opts" style="margin-top:18px;gap:8px">
+      <label class="check"><input type="checkbox" checked> <span>חסרה תמונה או זווית</span></label>
+      <label class="check"><input type="checkbox"> <span>תמונה לא חדה או חשוכה</span></label>
+      <label class="check"><input type="checkbox"> <span>נראה פילטר או עריכה</span></label>
+      <label class="check"><input type="checkbox"> <span>יש פרט מזהה (לוגו, שם)</span></label>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="fx">הערה</label><textarea class="input" id="fx" style="min-height:90px">חסרה תמונת "אחרי" בתאורת יום.</textarea></div>
+    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-gold btn-sm" data-close data-toast="נפתח לתיקון, נשלח מייל" style="flex:1">פתיחה ושליחה</button></div>
+  </div>
+</div>
+<script src="assets/app.js?v=1"></script>
+<script>
+(function(){
+var P=[['EP-27-0148','דנה לוי','ישראל','ג\'וניור',['שפתיים','אייליינר','גבות פודרה'],[1,1,0],'שולם','כינוי'],
+['EP-27-0147','Anna Petrova','רוסיה','מאסטר',['מיקרובליידינג','היפראליזם'],[2,0,0],'שולם','שם מלא'],
+['EP-27-0146','מיכל כהן','ישראל','מאסטר',['שפתיים'],[1,0,0],'שולם','שם מלא'],
+['EP-27-0145','Olena Koval','אוקראינה','ג\'וניור',['אייליינר','גבות פודרה'],[0,0,1],'שולם','אנונימי'],
+['EP-27-0144','רחל אברהם','ישראל','ג\'וניור',['גבות פודרה'],[0,0,0],'ממתין','שם מלא'],
+['EP-27-0143','Sarah Miller','ארצות הברית','מאסטר',['היפראליזם','שפתיים','אייליינר'],[3,0,0],'שולם','כינוי'],
+['EP-27-0142','נועה ביטון','ישראל','ג\'וניור',['מיקרובליידינג'],[0,1,0],'שולם','שם מלא'],
+['EP-27-0141','Irina Sokol','רוסיה','מאסטר',['שפתיים','גבות פודרה'],[1,1,0],'שולם','אנונימי']];
+document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
+ var st=fix?'<span class="badge warn">בתיקון</span>':pend?'<span class="badge gold">'+pend+' לאישור</span>':'';
+ return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='שולם'?'<span class="badge ok">שולם</span>':'<span class="badge bad">ממתין</span>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">פרטים</button></div></td></tr>'}).join('');
+var Q=[['#1031','שפתיים','מאסטר','real-lips',[1,1,1,1]],['#1038','אייליינר','ג\'וניור','real-liner',[1,1,1,0]],['#1045','גבות פודרה','ג\'וניור','real-powder',[1,1,1,1]],['#1052','מיקרובליידינג','מאסטר','real-micro',[1,1,1,1]],['#1059','היפראליזם','מאסטר','real-hyper',[1,1,1,1]],['#1066','שפתיים','ג\'וניור','real-lips',[1,1,1,1]]];
+var L=['לפני','חזית','תקריב','צד'];
+document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">לתיקון</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="העבודה אושרה ועברה לשיפוט">אישור</button></div></article>'}).join('');
+document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;document.getElementById('dwSer').textContent=tr.cells[0].textContent;document.getElementById('dwName').textContent=tr.querySelector('.person div').firstChild.textContent});
+document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
+})();
+</script>
+</body>
+</html>
