@@ -1064,6 +1064,15 @@ body::after{display:none!important}
 .h3-body{margin-top:-14px}
 }
 .h3-feat svg .st{stroke-dasharray:none!important;stroke-dashoffset:0!important;fill:currentColor}
+
+/* hero icons: same animation as the former benefits strip (draw, redraw loop, float) */
+.h3-feat li::after{display:none!important}
+.h3-feat svg,.h3-feat li:nth-child(n) svg{transform-origin:50% 50%!important;filter:drop-shadow(0 0 8px rgba(233,196,111,.45))!important;animation:icFloat 3.6s 2.6s ease-in-out infinite!important}
+.h3-feat li:nth-child(2) svg{animation-delay:3.2s!important}.h3-feat li:nth-child(3) svg{animation-delay:3.8s!important}
+.h3-feat svg path,.h3-feat svg circle,.h3-feat svg .st{fill:none!important;stroke-dasharray:1!important;stroke-dashoffset:1;animation:h3Draw 1.8s var(--ease) 1.1s forwards,icLoop 5s 4.4s ease-in-out infinite!important}
+.h3-feat li:nth-child(2) svg path{animation-delay:1.3s,5s!important}
+.h3-feat li:nth-child(3) svg path{animation-delay:1.5s,5.6s!important}
+@media (prefers-reduced-motion:reduce){.h3-feat svg,.h3-feat svg path,.h3-feat svg circle,.h3-feat svg .st{animation:none!important;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
