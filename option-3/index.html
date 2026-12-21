@@ -1076,6 +1076,15 @@ body::after{display:none!important}
 .h3-feat svg,.h3-feat li:nth-child(n) svg{animation:none!important;transform:none!important}
 @media (min-width:761px){.about2 .ab-panel{display:none!important}}
 </style>
+<style>
+.team{position:relative;margin:0 auto;max-width:1300px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(0,0,0,.9),0 0 0 1px rgba(243,223,168,.25)}
+.team img{width:100%;height:auto}
+.team-cap{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:ltr;padding:120px 0 28px;background:linear-gradient(180deg,transparent,rgba(4,9,28,.92) 72%)}
+.team-cap div{direction:rtl;text-align:center}
+.team-cap h3{font-family:var(--body);font-weight:700;font-size:max(22px,1.8vw);line-height:1.1;color:#fff}
+.team-cap p{color:var(--gold-hi);font-size:max(14px,1vw);margin-top:6px}
+@media (max-width:760px){.cs-row .thumb{width:72%!important;margin-inline:auto}.team{margin-inline:calc(var(--pad)*-1)}.team{overflow:visible;box-shadow:none}.team-cap{position:static;padding:14px 6px 0;background:none;gap:6px}.team-cap h3{font-size:16px}.team-cap p{font-size:11px;margin-top:3px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -1212,10 +1221,7 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
       <h2 id="org-t" class="rv">הצוות שמוביל את התחרות</h2>
       <p class="side rv" style="--d:.1s">מאחורי התחרות עומדות שלוש נשות מקצוע, עם מטרה אחת: במה מקצועית והוגנת לאיפור הקבוע.</p>
     </div>
-    <div class="of-grid">
-      <article class="of rv"><div class="pic"><img src="img/org1.webp" alt="יוכי אשל" loading="lazy"></div><div class="cap"><h3>יוכי אשל</h3><p>מאסטרית באיפור קבוע</p></div></article>
-      <article class="of rv" style="--d:.1s"><div class="pic"><img src="img/org2.webp" alt="צופיה ידעי" loading="lazy"></div><div class="cap"><h3>צופיה ידעי</h3><p>מאסטרית באיפור קבוע</p></div></article>
-      <article class="of rv" style="--d:.2s"><div class="pic"><img src="img/org3.webp" alt="אלן סוקולוב" loading="lazy"></div><div class="cap"><h3>אלן סוקולוב</h3><p>מאסטרית באיפור קבוע</p></div></article>
+    <figure class="team rv"><img src="img/team.webp?v=1" alt="צופיה ידעי, אלן סוקולוב ויוכי אשל" width="1672" height="941" loading="lazy"><figcaption class="team-cap"><div><h3>צופיה ידעי</h3><p>מאסטרית באיפור קבוע</p></div><div><h3>אלן סוקולוב</h3><p>מאסטרית באיפור קבוע</p></div><div><h3>יוכי אשל</h3><p>מאסטרית באיפור קבוע</p></div></figcaption></figure></article>
     </div>
   </div>
 </section>
