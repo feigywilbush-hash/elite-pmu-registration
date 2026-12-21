@@ -34,6 +34,12 @@
 .pay-box{border-radius:12px;padding:20px;background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk)}
 .pay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--mute-dk)}
 .pay-head .lock{display:flex;gap:8px;align-items:center;color:var(--ok)}
+.pm-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--line-gd);margin-bottom:6px}
+.pm-ic svg{width:22px;height:22px}
+.pm-ic.bit{font-weight:700;font-size:15px;letter-spacing:.02em;font-family:system-ui,sans-serif}
+.bank{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;margin:0;font-size:15px}
+.bank dt{color:var(--mute-dk)}
+.bank dd{margin:0;font-weight:700}
 .done-wrap{text-align:center;max-width:680px;margin-inline:auto;padding-block:20px}
 .done-wrap .trophy{width:140px;margin:0 auto 10px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .done-wrap h2{font-size:max(40px,3.6vw)}
@@ -41,7 +47,7 @@
 .done-wrap .placard .big{text-align:center}
 .done-wrap .row{justify-content:center;margin-top:30px}
 .limit{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px}
-@media (max-width:760px){.sum .tot b{font-size:46px}.nav-btns .btn{flex:1}}
+@media (max-width:760px){.sum .tot b{font-size:46px}.nav-btns .btn{flex:none;padding-inline:22px}.nav-btns .btn-gold{flex:1}.opts.pm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pm .opt .in{padding:12px 8px;align-items:center;text-align:center}.pm .opt .d{display:none}.pm .opt .t{font-size:14px}.pm .opt .tick{top:8px;inset-inline-end:8px;width:18px;height:18px}.pm-ic{margin-bottom:2px}}
 </style>
 </head>
 <body data-role="public" data-page="register.html">
@@ -112,7 +118,13 @@
       <div class="pane" data-step="3" hidden>
         <h2>תשלום מאובטח</h2>
         <p class="sub">אחרי התשלום תקבלי מייל אישור, חשבונית וגישה לאזור האישי.</p>
-        <div class="pay-box" style="margin-top:26px">
+        <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="אמצעי תשלום">
+          <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">כרטיס אשראי</span><span class="d">אישור מיידי</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">ביט</span><span class="d">אישור מיידי</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">העברה בנקאית</span><span class="d">אישור תוך יום עסקים</span><span class="tick"></span></span></label>
+        </div>
+
+        <div class="pay-box" data-pm="card" style="margin-top:16px">
           <div class="pay-head"><span>כרטיס אשראי · <span class="ph">[ספק סליקה]</span></span><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>חיבור מאובטח</span></div>
           <div class="form-grid">
             <div class="field full"><label for="cc">מספר כרטיס</label><input class="input" id="cc" inputmode="numeric" dir="ltr" placeholder="0000 0000 0000 0000" autocomplete="cc-number"></div>
@@ -121,11 +133,31 @@
             <div class="field full"><label for="tz">ת"ז בעלת הכרטיס</label><input class="input" id="tz" inputmode="numeric" dir="ltr"></div>
           </div>
         </div>
+
+        <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
+          <div class="pay-head"><span>תשלום בביט · <span class="ph">[ספק סליקה]</span></span><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>חיבור מאובטח</span></div>
+          <div class="field"><label for="bitTel">מספר הטלפון שמחובר לביט</label><input class="input" id="bitTel" type="tel" dir="ltr" placeholder="05X-XXX-XXXX"></div>
+          <p class="small muted" style="margin-top:12px">אחרי הלחיצה על "תשלום בביט" תקבלי בקשת תשלום באפליקציה. מאשרים אותה, וההרשמה נפתחת מיד.</p>
+        </div>
+
+        <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
+          <div class="pay-head"><span>פרטים להעברה</span></div>
+          <dl class="bank">
+            <dt>בנק</dt><dd><span class="ph">[שם הבנק]</span></dd>
+            <dt>סניף</dt><dd><span class="ph">[מספר סניף]</span></dd>
+            <dt>חשבון</dt><dd><span class="ph">[מספר חשבון]</span></dd>
+            <dt>על שם</dt><dd><span class="ph">[שם בעל החשבון]</span></dd>
+            <dt>סכום</dt><dd id="bankAmt">500 ₪</dd>
+          </dl>
+          <div class="field" style="margin-top:16px"><span class="lab">אסמכתא להעברה</span><label class="drop" style="aspect-ratio:auto;min-height:110px"><input type="file" accept="image/*,.pdf" aria-label="העלאת אסמכתא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>העלאת צילום האסמכתא</b>אפשר גם לשלוח אחר כך מהאזור האישי</label></div>
+          <p class="small muted" style="margin-top:12px">ההרשמה נשמרת מיד. הגישה להגשת העבודות נפתחת אחרי שנאשר את ההעברה, תוך יום עסקים.</p>
+        </div>
+
         <div class="stack" style="margin-top:24px;gap:14px">
           <label class="check"><input type="checkbox" id="agree"> <span>קראתי ואני מסכימה ל<a href="terms.html" target="_blank">תקנון התחרות</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>
           <label class="check"><input type="checkbox"> <span>אני מאשרת שהעבודות שאגיש בוצעו על ידי, ושיש לי אישור מהלקוחות להשתמש בתמונות.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn">תשלום <span id="payAmt">500 ₪</span></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payLbl">תשלום</span> <span id="payAmt">500 ₪</span></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -134,6 +166,7 @@
           <img class="trophy" src="img/trophy-cut.webp" alt="">
           <h2>את בפנים. <span class="gd">בהצלחה!</span></h2>
           <p class="sub" style="font-size:17px;margin-top:14px">שלחנו אישור ופרטי כניסה למייל. זה המספר הסידורי שלך. השופטות יכירו את העבודות שלך רק דרכו.</p>
+          <p class="note" id="doneNote" hidden style="margin-top:22px;text-align:start">ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.</p>
           <div class="placard"><span class="lbl">מספר מתמודדת</span><div class="big">EP-27-0148</div><p id="doneCats">שפתיים · ג'וניור</p></div>
           <div class="row"><a class="btn btn-gold" href="account.html">לאזור האישי <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="upload.html">להנחיות ההגשה</a></div>
         </div>
@@ -153,7 +186,7 @@
   </div>
 </section>
 </main>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=2"></script>
 <script>
 (function(){
  var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
@@ -173,6 +206,8 @@
   document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'תשלום בביט',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;document.getElementById('doneNote').hidden=m!=='bank'}
+ f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
   document.getElementById('sum').hidden=n===4;document.getElementById('layout').style.gridTemplateColumns=n===4?'minmax(0,1fr)':'';
@@ -184,7 +219,7 @@
    go(step+1)}
   if(e.target.closest('[data-prev]'))go(step-1)});
  var q=+(new URLSearchParams(location.search).get('plan')||0);for(var i=0;i<Math.min(q,3);i++)cats[i].checked=true;
- upd();
+ upd();pm();
 })();
 </script>
 </body>
