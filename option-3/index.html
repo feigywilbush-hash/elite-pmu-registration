@@ -8,7 +8,8 @@
 <link rel="preload" href="fonts/Manhattan-650.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-client.webp?v=2" as="image">
+<link rel="preload" href="img/hero-anim.webp?v=1" as="image" media="(max-width:760px)">
+<link rel="preload" href="img/hero-anim-wide.webp?v=1" as="image" media="(min-width:761px)">
 <style>html.fl body{opacity:0}body{transition:opacity .4s ease}
 @media (max-width:760px){.hdr-cta{gap:6px}.hdr-cta .lang{margin-inline-end:4px}.login{width:36px;height:36px}}
 
@@ -1392,8 +1393,44 @@ requestAnimationFrame(frame)}})();
   cv.className='h3-fx'; cv.setAttribute('aria-hidden','true'); art.appendChild(cv);
   var ctx=cv.getContext('2d'), flag=new Image(); flag.src='img/hero-flag.webp?v=1';
   var FX=400,FY=380,FW=340,FH=270, OFF=688, GX=1195,GY=577,GR=459;
-  var LT=[[959,386,1.0],[860,360,0.99],[941,377,0.99],[828,339,0.99],[882,426,0.99],[907,455,0.99],[927,468,0.98],[1421,328,0.98],[940,343,0.97],[937,263,0.97],[903,381,0.97],[920,261,0.97],[866,373,0.96],[898,283,0.96],[932,404,0.96],[850,306,0.96],[859,343,0.95],[1247,152,0.95],[898,402,0.95],[972,403,0.94],[1392,260,0.94],[918,368,0.94],[895,439,0.94],[960,405,0.93],[1403,305,0.91],[982,253,0.91],[1426,346,0.9],[1152,169,0.9],[899,308,0.89],[959,261,0.89],[868,331,0.88],[845,353,0.87],[911,276,0.87],[987,398,0.85],[1263,160,0.85],[1409,323,0.81],[1396,272,0.8],[948,402,0.8],[888,297,0.72],[924,342,0.72],[959,247,0.71]];
+  var LT=[[959,386,1.0,0.7],[860,360,0.99,1.0],[941,377,0.99,0.86],[828,339,0.99,1.0],[882,426,0.99,1.0],[907,455,0.99,1.0],[927,468,0.98,1.0],[1421,328,0.98,0.38],[940,343,0.97,0.71],[937,263,0.97,0.81],[903,381,0.97,1.0],[920,261,0.97,0.97],[866,373,0.96,1.0],[898,283,0.96,1.0],[932,404,0.96,1.0],[850,306,0.96,1.0],[859,343,0.95,1.0],[1247,152,0.95,0.33],[898,402,0.95,1.0],[972,403,0.94,0.66],[1392,260,0.94,0.23],[918,368,0.94,0.99],[895,439,0.94,1.0],[960,405,0.93,0.82],[1403,305,0.91,0.12],[982,253,0.91,0.28],[1426,346,0.9,0.52],[1152,169,0.9,0.1],[899,308,0.89,1.0],[959,261,0.89,0.53],[868,331,0.88,1.0],[845,353,0.87,1.0],[911,276,0.87,0.99],[987,398,0.85,0.42],[1263,160,0.85,0.25],[1409,323,0.81,0.2],[1396,272,0.8,0.16],[948,402,0.8,0.92],[888,297,0.72,1.0],[924,342,0.72,0.9],[959,247,0.71,0.63]];
   LT.forEach(function(l){l.push(.6+Math.random()*1.6, Math.random()*6.28)});
+
+  var ROT=.14;
+  function rotX(x,y,w,r){if(!w||!r) return x; var nx=(x-GX)/GR, ny=(y-GY)/GR, z=Math.sqrt(Math.max(1-ny*ny-nx*nx,0)), d=r*w; return GX+(nx*Math.cos(d)+z*Math.sin(d))*GR;}
+  var gc=document.createElement('canvas'); gc.className='h3-fx'; gc.setAttribute('aria-hidden','true'); art.insertBefore(gc,cv);
+  var G=null, U={}, gReady=0;
+  try{G=gc.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});}catch(e){}
+  if(G){
+    var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs='precision highp float;uniform vec2 uR;uniform float uDpr,uS,uOX,uOY,uSh,uD;uniform sampler2D uT,uM;'+
+      'void main(){vec2 f=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uDpr;vec2 q=vec2((f.x-uOX)/uS+688.-uSh,(f.y-uOY)/uS);'+
+      'vec2 uv=(q-vec2(720.,100.))/vec2(952.,520.);if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)discard;'+
+      'vec4 m=texture2D(uM,uv);if(m.r<.004)discard;float nx=(q.x-1195.)/459.,ny=(q.y-577.)/459.;'+
+      'float z=sqrt(max(1.-ny*ny-nx*nx,0.));float d=uD*m.g;float sx=nx*cos(d)-z*sin(d);'+
+      'vec2 su=vec2((1195.+sx*459.-720.)/952.,uv.y);vec3 c=texture2D(uT,su).rgb;gl_FragColor=vec4(c*m.r,m.r);}';
+    function sh_(t,src){var o=G.createShader(t);G.shaderSource(o,src);G.compileShader(o);return o;}
+    var pr=G.createProgram();G.attachShader(pr,sh_(G.VERTEX_SHADER,vs));G.attachShader(pr,sh_(G.FRAGMENT_SHADER,fs));G.linkProgram(pr);
+    if(!G.getProgramParameter(pr,G.LINK_STATUS)){G=null;}else{
+      G.useProgram(pr);var bf=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,bf);G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),G.STATIC_DRAW);
+      var pl=G.getAttribLocation(pr,'p');G.enableVertexAttribArray(pl);G.vertexAttribPointer(pl,2,G.FLOAT,false,0,0);
+      ['uR','uDpr','uS','uOX','uOY','uSh','uD','uT','uM'].forEach(function(n){U[n]=G.getUniformLocation(pr,n)});
+      G.uniform1i(U.uT,0);G.uniform1i(U.uM,1);
+      [['img/globe-tex.webp?v=1',0],['img/globe-mask.png?v=1',1]].forEach(function(a){var im=new Image();im.onload=function(){
+        G.activeTexture(G.TEXTURE0+a[1]);var tx=G.createTexture();G.bindTexture(G.TEXTURE_2D,tx);
+        G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+        G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);
+        G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,im);gReady++;};im.src=a[0];});
+    }
+  }
+  function drawGL(r,sh){
+    if(!G||gReady<2) return;
+    if(gc.width!==cv.width||gc.height!==cv.height){gc.width=cv.width;gc.height=cv.height;}if(gc.style.cssText!==cv.style.cssText)gc.style.cssText=cv.style.cssText;
+    G.viewport(0,0,gc.width,gc.height);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);
+    if(!r) return;
+    G.uniform2f(U.uR,gc.width,gc.height);G.uniform1f(U.uDpr,dpr);G.uniform1f(U.uS,S);G.uniform1f(U.uOX,OX);G.uniform1f(U.uOY,OY);G.uniform1f(U.uSh,sh);G.uniform1f(U.uD,r);
+    G.drawArrays(G.TRIANGLE_STRIP,0,4);
+  }
   var off=document.createElement('canvas'); off.width=FW; off.height=FH+16; var oc=off.getContext('2d');
   var glow=document.createElement('canvas'); glow.width=glow.height=64; var g=glow.getContext('2d');
   var gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,250,225,1)'); gr.addColorStop(.25,'rgba(255,225,150,.55)'); gr.addColorStop(1,'rgba(255,200,120,0)');
@@ -1411,12 +1448,13 @@ requestAnimationFrame(frame)}})();
   function sm(u){u=Math.min(Math.max((u-.12)/.7,0),1);return u*u*(3-2*u)}
   function draw(t){
     if(!W||!flag.complete) return;
-    var still=rm.matches, sh=wide?OFF:0;
+    var still=rm.matches, sh=wide?OFF:0, rot=still?0:ROT*Math.sin(t*6.2832/16);
+    drawGL(rot,sh);
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     if(!still){
       ctx.globalCompositeOperation='lighter';
-      for(var i=0;i<LT.length;i++){var l=LT[i], x=l[0]-OFF+sh; if(x<0||x>(wide?2400:1024)) continue;
-        var k=.5+.5*Math.sin(t*l[3]+l[4]); k=k*k*k; var r=(3+6*k)*S*2;
+      for(var i=0;i<LT.length;i++){var l=LT[i], x=rotX(l[0],l[1],l[3],rot)-OFF+sh; if(x<0||x>(wide?2400:1024)) continue;
+        var k=.5+.5*Math.sin(t*l[4]+l[5]); k=k*k*k; var r=(3+6*k)*S*2;
         ctx.globalAlpha=.85*k*l[2]; ctx.drawImage(glow,OX+x*S-r,OY+l[1]*S-r,r*2,r*2);}
       var a=-Math.PI/2+Math.sin(t*.22)*.95, gx=GX-OFF+sh+Math.cos(a)*GR, gy=GY+Math.sin(a)*GR, rr=60*S*2.2;
       ctx.globalAlpha=.55; ctx.drawImage(glow,OX+gx*S-rr,OY+gy*S-rr,rr*2,rr*2);
