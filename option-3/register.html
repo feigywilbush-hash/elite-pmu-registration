@@ -31,6 +31,8 @@
 .sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
 .sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .nick[hidden]{display:none}
+#yrs option:disabled{color:rgba(255,255,255,.35)}
+.yrs-hint{display:block;margin-top:6px;font-size:13px}
 .nav-first{justify-content:flex-end}
 .m-next{display:none}
 @media (max-width:760px){
@@ -118,7 +120,7 @@
           <div class="field"><label for="em">אימייל</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" required></div>
           <div class="field"><label for="tel">טלפון</label><input class="input" id="tel" type="tel" dir="ltr" autocomplete="tel" required></div>
           <div class="field"><label for="cn">מדינה</label><select class="select" id="cn"><option>ישראל</option><option>ארצות הברית</option><option>רוסיה</option><option>אוקראינה</option><option>אחר</option></select></div>
-          <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs"><option>פחות משנה</option><option>1–3 שנים</option><option>3–5 שנים</option><option>מעל 5 שנים</option></select></div>
+          <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs" aria-describedby="yrsHint"><option data-lv="ג'וניור">פחות משנה</option><option data-lv="ג'וניור">1–3 שנים</option><option data-lv="מאסטר">3–5 שנים</option><option data-lv="מאסטר">מעל 5 שנים</option></select><small class="muted yrs-hint" id="yrsHint"></small></div>
           <div class="field full"><label for="ig">אינסטגרם / אתר <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="ig" dir="ltr" placeholder="@studio"></div>
         </div>
         <div class="blk">
@@ -219,6 +221,8 @@
   document.getElementById('limit').textContent=n>=3?'בחרת את המקסימום, שלוש קטגוריות.':'';
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">טרם נבחרו</span>';
   var lv=f.querySelector('input[name=level]:checked').value;document.getElementById('sLvl').textContent=lv;
+  var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lv;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
+  document.getElementById('yrsHint').textContent='ברמת '+lv+' אפשר לבחור רק '+(lv==='מאסטר'?'ניסיון של מעל 3 שנים':'ניסיון של עד 3 שנים')+'.';
   var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
   document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
