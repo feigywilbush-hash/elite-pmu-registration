@@ -990,6 +990,8 @@ main>section:not(.hero),footer.foot,.foot-cta{background:transparent!important}
 .h3-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:max(22px,1.8vw);min-width:min(86vw,500px);height:max(64px,4.3vw);padding-inline:40px;border-radius:999px;font:700 max(20px,1.45vw)/1 "Leon",sans-serif;color:#141008;text-decoration:none;
  background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 60%) -120% 0/250% 100% no-repeat,linear-gradient(180deg,#FFE7A6 0%,#E8BE63 35%,#B98A35 70%,#E6C06A 100%);
  box-shadow:0 0 0 1.5px rgba(255,232,170,.75) inset,0 -6px 14px rgba(120,80,20,.35) inset,0 10px 40px -6px rgba(255,190,80,.55);transition:transform .3s var(--ease);animation:h3Shine 4.5s 2s ease-in-out infinite}
+.h3-go{margin-top:max(22px,1.8vw)}
+@media (max-width:760px){.h3-go{height:52px;padding-inline:30px;font-size:16px;margin-top:20px}}
 .h3-btn:hover{transform:translateY(-2px)}
 .h3-btn svg{width:22px;height:22px}
 @keyframes h3Shine{0%,55%{background-position:-120% 0,0 0}100%{background-position:220% 0,0 0}}
@@ -1142,7 +1144,7 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
   <div class="h3-art"><picture><source media="(min-width:761px)" srcset="img/hero-anim-wide.webp?v=2" width="2400" height="968"><img src="img/hero-anim.webp?v=1" alt="Elite PMU, International Competition: גביע זהב עם דגל ישראל על רקע כדור הארץ וירושלים" width="1024" height="968" fetchpriority="high"></picture></div>
   <div class="h3-body">
     <h1 id="h1" class="h3-title"><span class="vh" lang="en">Elite PMU. </span><span class="l1">תחרות בינלאומית</span><span class="l2">באיפור קבוע</span></h1>
-    <a class="h3-btn" href="#pricing">השתתפות בתחרות <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <a class="btn btn-gold star h3-go" href="#pricing">השתתפות בתחרות <svg><use href="#arrow"/></svg></a>
     <ul class="h3-feat">
       <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="18" cy="21" r="13"/><path pathLength="1" d="M5 21h26"/><path pathLength="1" d="M18 8c-4 4-5.5 8.5-5.5 13s1.5 9 5.5 13c4-4 5.5-8.5 5.5-13S22 12 18 8z"/><path class="st" pathLength="1" d="M31 3l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5-2.6-2.4 3.5-.4z"/></svg><span>הזדמנות להכרה<br>עולמית</span></li>
       <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 6h16v8a8 8 0 0 1-16 0z"/><path pathLength="1" d="M12 9H7a5 5 0 0 0 6 7"/><path pathLength="1" d="M28 9h5a5 5 0 0 1-6 7"/><path pathLength="1" d="M20 22v6"/><path pathLength="1" d="M15 34h10l-1-6h-8z"/></svg><span>במה יוקרתית<br>לכישרון שלך</span></li>
