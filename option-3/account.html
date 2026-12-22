@@ -133,8 +133,11 @@
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var K={'שפתיים':'lips','אייליינר':'liner','גבות פודרה':'powder','מיקרובליידינג':'micro','היפראליזם':'hyper'};
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
-box.querySelectorAll('.work').forEach(function(w){if(M.cats.indexOf(w.dataset.cat)<0)w.remove();else have[w.dataset.cat]=1});
-M.cats.forEach(function(c){if(have[c])return;var w=tpl.cloneNode(true);w.dataset.cat=c;w.querySelector('h3').textContent=c;w.querySelector('a').href='upload.html?cat='+K[c];box.appendChild(w)});
+box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=K[c];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c==='היפראליזם'?'שיטת השערה במכשיר':c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
+ if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';b.textContent='ממתינה לבדיקה';w.querySelector('.msg').textContent='העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
+  if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='העבודה שהוגשה בקטגוריית '+c;mt.appendChild(im)}}
+ box.appendChild(w)});
 var n=M.cats.length;document.getElementById('plN').textContent=n===1?'קטגוריה אחת':n+' קטגוריות';if(M.lv)document.getElementById('plLv').textContent=M.lv;
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
 <script>(function(){var c=document.getElementById('certName');function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v}setTimeout(ld,10);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('השם לתעודה נשמר')})})();</script>

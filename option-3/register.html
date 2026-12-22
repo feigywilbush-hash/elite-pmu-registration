@@ -229,7 +229,7 @@
  var BIT_LINK='';
  document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('הועתק')},function(){toast(t)})});
  function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
- f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
+ try{localStorage.removeItem('ep_works')}catch(e){} f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
  function upd(){var s=sel(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
