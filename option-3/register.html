@@ -31,6 +31,10 @@
 .sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
 .sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .nick[hidden]{display:none}
+.pay-box[data-pm=bit] .bank{grid-template-columns:80px minmax(0,1fr)}.pay-box[data-pm=bit] .bank dd{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.cp{all:unset;cursor:pointer;font-size:12.5px;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+.bit-open{margin-top:14px;width:100%}
+.bit-open[hidden]{display:none}
 #yrs option:disabled{color:rgba(255,255,255,.35)}
 .yrs-hint{display:block;margin-top:6px;font-size:13px}
 .nav-first{justify-content:flex-end}
@@ -156,9 +160,13 @@
         </div>
 
         <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
-          <div class="pay-head"><span>תשלום בביט · <span class="ph">[ספק סליקה]</span></span><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>חיבור מאובטח</span></div>
-          <div class="field"><label for="bitTel">מספר הטלפון שמחובר לביט</label><input class="input" id="bitTel" type="tel" dir="ltr" placeholder="05X-XXX-XXXX"></div>
-          <p class="small muted" style="margin-top:12px">אחרי הלחיצה על "תשלום בביט" תקבלי בקשת תשלום באפליקציה. מאשרים אותה, וההרשמה נפתחת מיד.</p>
+          <div class="pay-head"><span>תשלום בביט</span></div>
+          <dl class="bank">
+            <dt>להעביר ל</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">העתקה</button></dd>
+            <dt>סכום</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">העתקה</button></dd>
+          </dl>
+          <a class="btn btn-line bit-open" id="bitOpen" href="#" hidden target="_blank" rel="noopener">פתיחת ביט לתשלום</a>
+          <p class="small muted" style="margin-top:12px">מעבירים בביט את הסכום למספר הזה, ובהערה כותבים את השם המלא. ההרשמה נפתחת אחרי שהתשלום מאומת.</p>
         </div>
 
         <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
@@ -214,6 +222,9 @@
  var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
  var f=document.getElementById('regForm'),panes=f.querySelectorAll('.pane'),lis=document.querySelectorAll('#stepper li');
  var cats=f.querySelectorAll('input[name=cat]');
+ // Bit business payment link (from "bit לעסקים" / the clearing provider). Leave empty until the client supplies it. {amount} is replaced with the sum.
+ var BIT_LINK='';
+ document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('הועתק')},function(){toast(t)})});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
  function upd(){var s=sel(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
@@ -227,11 +238,12 @@
   document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
   document.getElementById('sWas').innerHTML=p?'במקום <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
-  document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
+  document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
+  if(BIT_LINK){var bo=document.getElementById('bitOpen');bo.hidden=false;bo.href=BIT_LINK.replace('{amount}',p?p[0]:0)}
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
  document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'תשלום בביט',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;document.getElementById('doneNote').hidden=m!=='bank'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'סיום הרשמה',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
