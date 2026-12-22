@@ -31,6 +31,15 @@
 .sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
 .sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .nick[hidden]{display:none}
+.ln-disp{align-items:center;flex-wrap:wrap}.ln-disp>span{white-space:nowrap}
+.seg button{white-space:nowrap}
+@media (max-width:760px){.ln-disp .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.ln-disp .seg button{text-align:center;padding:8px 6px}}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-gd)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:13.5px;color:var(--mute-dk);transition:background .25s,color .25s}
+.seg button:hover{color:#fff}
+.seg button[aria-checked="true"]{background:var(--gold-grad);color:var(--ink);font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+
 .pay-box{border-radius:12px;padding:20px;background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk)}
 .pay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--mute-dk)}
 .pay-head .lock{display:flex;gap:8px;align-items:center;color:var(--ok)}
@@ -178,7 +187,7 @@
       <div class="hr" style="margin-block:14px 0"></div>
       <div class="ln"><span>קטגוריות</span><span class="cats" id="sCats"><span class="muted">טרם נבחרו</span></span></div>
       <div class="ln"><span>רמה</span><span id="sLvl">ג'וניור</span></div>
-      <div class="ln"><span>הופעה בתוצאות</span><span id="sDisp">שם מלא</span></div>
+      <div class="ln ln-disp"><span>הופעה בתוצאות</span><div class="seg" id="sDisp" role="radiogroup" aria-label="הופעה בתוצאות"><button type="button" role="radio" data-v="full" aria-checked="true">שם מלא</button><button type="button" role="radio" data-v="nick" aria-checked="false">כינוי</button><button type="button" role="radio" data-v="anon" aria-checked="false">אנונימי</button></div></div>
       <div class="tot"><span class="muted">לתשלום</span><b id="sTot">0 <small>₪</small></b></div>
       <div class="was" id="sWas"></div>
       <div class="eb">מחיר הרשמה מוקדמת עד 30.01.27</div>
@@ -200,12 +209,13 @@
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">טרם נבחרו</span>';
   var lv=f.querySelector('input[name=level]:checked').value;document.getElementById('sLvl').textContent=lv;
   var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
-  document.getElementById('sDisp').textContent={full:'שם מלא',nick:'כינוי',anon:'אנונימי'}[d];
+  document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
   document.getElementById('sWas').innerHTML=p?'במקום <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
   document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
+ document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
  function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'תשלום בביט',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;document.getElementById('doneNote').hidden=m!=='bank'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
