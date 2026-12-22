@@ -1094,6 +1094,16 @@ body::after{display:none!important}
 
 /* hero motion: waving flag + twinkling globe */
 .h3-fx{position:absolute;pointer-events:none;animation:sceneIn 1.8s var(--ease) both}
+
+/* mobile categories: compact table rows (image right, text left) */
+@media (max-width:760px){
+.cs-list{border-top:1px solid rgba(233,196,111,.28)!important}
+.cs-row{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;grid-template-rows:auto auto;align-items:center!important;text-align:start!important;column-gap:16px!important;row-gap:4px!important;padding-block:12px!important;border-bottom:1px solid rgba(233,196,111,.28)!important}
+.cs-row .thumb{grid-row:1/3!important;grid-column:1;width:92px!important;height:92px!important;aspect-ratio:1/1!important;margin:0!important;border-radius:4px!important;object-fit:cover}
+.cs-row h3{grid-column:2;align-self:end;font-size:19px!important;line-height:1.2;text-wrap:balance}
+.cs-more{grid-column:2;align-self:start;justify-content:flex-start!important;width:auto!important}
+.cs-txt{font-size:13.5px!important;line-height:1.45!important;max-width:none!important;text-wrap:pretty}
+}
 </style>
 </head>
 <body>
