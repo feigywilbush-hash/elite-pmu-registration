@@ -1085,8 +1085,9 @@ body::after{display:none!important}
 .team img{width:100%;height:auto}
 .team-cap{position:relative;margin-top:calc(max(-60px,-4vw));text-align:center}
 .team-cap h3{font-family:var(--body);font-weight:700;font-size:max(26px,2.3vw);line-height:1.15;color:#fff;text-wrap:balance}
+.team-cap .sep{color:var(--gold);font-weight:300;margin-inline:.35em;opacity:.85}
 .team-cap p{color:var(--gold-hi);font-size:max(16px,1.15vw);margin-top:10px}
-@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(22px,5.3vw);white-space:nowrap}.team-cap p{font-size:15px;margin-top:6px}}
+@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(21px,4.8vw);white-space:nowrap}.team-cap .sep{margin-inline:.25em}.team-cap p{font-size:15px;margin-top:6px}}
 
 /* hero motion: waving flag + twinkling globe */
 .h3-fx{position:absolute;pointer-events:none;animation:sceneIn 1.8s var(--ease) both}
@@ -1161,7 +1162,7 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
       <h2 id="org-t" class="rv">הצוות שמוביל את התחרות</h2>
       <p class="side rv" style="--d:.1s">מאחורי התחרות עומדות שלוש מאסטריות מובילות בתחום האיפור קבוע. עם מטרה אחת: לתת במה למקצועיות שלך עם שפיטה הוגנת.</p>
     </div>
-    <figure class="team rv"><img src="img/team.webp?v=4" alt="צופיה ידעי, אלן סוקולוב ויוכי אשל" width="1672" height="941" loading="lazy"><figcaption class="team-cap"><h3>יוכי אשל, אלן סוקולוב וצופיה ידעי</h3><p>מאסטריות באיפור קבוע</p></figcaption></figure></article>
+    <figure class="team rv"><img src="img/team.webp?v=4" alt="צופיה ידעי, אלן סוקולוב ויוכי אשל" width="1672" height="941" loading="lazy"><figcaption class="team-cap"><h3>יוכי אשל <span class="sep" aria-hidden="true">|</span> אלן סוקולוב <span class="sep" aria-hidden="true">|</span> צופיה ידעי</h3><p>מאסטריות באיפור קבוע</p></figcaption></figure></article>
     </div>
   </div>
 </section>
