@@ -31,6 +31,16 @@
 .sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
 .sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .nick[hidden]{display:none}
+.nav-first{justify-content:flex-end}
+.m-next{display:none}
+@media (max-width:760px){
+.pane .nav-btns [data-next]{display:none}
+.pane[data-step="1"] .nav-btns{display:none}
+.pane .nav-btns{justify-content:flex-start}
+.m-next{display:block}.m-next[hidden]{display:none}
+.m-next .btn{width:100%}
+}
+
 .ln-disp{align-items:center;flex-wrap:wrap}.ln-disp>span{white-space:nowrap}
 .seg button{white-space:nowrap}
 @media (max-width:760px){.ln-disp .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.ln-disp .seg button{text-align:center;padding:8px 6px}}
@@ -95,7 +105,7 @@
             <label class="opt"><input type="radio" name="level" value="מאסטר"><span class="in"><span class="t">מאסטר</span><span class="d">ניסיון של מעל 3 שנים, עבודות ברמה מתקדמת</span><span class="tick"></span></span></label>
           </div>
         </div>
-        <div class="nav-btns"><a class="btn btn-line" href="index.html#pricing">חזרה</a><button type="button" class="btn btn-gold" data-next>להמשך <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="nav-btns nav-first"><button type="button" class="btn btn-gold" data-next>להמשך <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 2 -->
@@ -192,6 +202,7 @@
       <div class="was" id="sWas"></div>
       <div class="eb">מחיר הרשמה מוקדמת עד 30.01.27</div>
     </aside>
+    <div class="m-next" id="mNext"><button type="button" class="btn btn-gold" id="mNextBtn"></button></div>
   </div>
 </section>
 </main>
@@ -221,6 +232,7 @@
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
   document.getElementById('sum').hidden=n===4;document.getElementById('layout').style.gridTemplateColumns=n===4?'minmax(0,1fr)':'';
+  if(typeof syncM==='function')syncM();
   scrollTo({top:document.querySelector('.reg').offsetTop-100,behavior:'smooth'})}
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-next]')){
@@ -228,8 +240,13 @@
    if(step===3&&!document.getElementById('agree').checked){toast('צריך לאשר את התקנון');return}
    go(step+1)}
   if(e.target.closest('[data-prev]'))go(step-1)});
+
+ var mN=document.getElementById('mNext'),mB=document.getElementById('mNextBtn');
+ function syncM(){var cur=f.querySelector('.pane[data-step="'+step+'"] [data-next]');mN.hidden=!cur;if(cur){mB.innerHTML=cur.innerHTML;mB.classList.toggle('star',cur.classList.contains('star'))}}
+ mB.addEventListener('click',function(){var cur=f.querySelector('.pane[data-step="'+step+'"] [data-next]');if(cur)cur.click()});
+ f.addEventListener('change',function(){setTimeout(syncM,0)});
  var q=+(new URLSearchParams(location.search).get('plan')||0);for(var i=0;i<Math.min(q,3);i++)cats[i].checked=true;
- upd();pm();
+ upd();pm();syncM();
 })();
 </script>
 </body>
