@@ -1103,8 +1103,13 @@ body::after{display:none!important}
 .cs-row h3{grid-column:2;align-self:end;font-size:19px!important;line-height:1.2;text-wrap:balance}
 .cs-more{grid-column:2;align-self:start;justify-content:flex-start!important;width:auto!important}
 .cs-txt{font-size:13.5px!important;line-height:1.45!important;max-width:none!important;text-wrap:pretty}
-.cs-row h3 .dash{display:none}.cs-row h3 .en{display:block;font-size:15px;margin-top:3px;letter-spacing:.02em;color:var(--gold-hi)}
+.cs-row h3 .dash{display:none}.cs-row h3 .en-w{white-space:normal}.cs-row h3 .en{display:block;font-size:15px;margin-top:3px;letter-spacing:.02em;color:var(--gold-hi)}
 }
+
+/* levels moved above the category list */
+.cs-row h3 .en-w{white-space:nowrap}
+.halls .levels-wrap{padding-top:max(36px,3vw)!important;padding-bottom:max(36px,3.2vw)}
+@media (max-width:760px){.halls .levels-wrap{padding-top:26px!important;padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -1208,24 +1213,24 @@ if(red){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}el
       <p class="side rv" style="--d:.1s">בחרי את התחום שבו תתחרי, ואת הרמה שמתאימה לניסיון שלך.</p>
     </div>
   </div>
-  <div class="wrap">
-    <div class="cat-split">
-      <ol class="cs-list" id="csList">
-        <li class="rv on" style="--d:0.00s"><div class="cs-row" data-i="0"><img class="thumb" src="img/real-lips.webp?v=21" alt="" loading="lazy"><h3>שפתיים<span class="dash"> – </span><span lang="en" class="en">Lip Blush</span></h3><span class="cs-more"><span class="cs-txt">עיצוב הרמוני וסימטרי, התאמת גוון, אחידות פיגמנט ושמירה על גבולות השפתיים הטבעיים.</span></span></div></li>
-        <li class="rv" style="--d:0.06s"><div class="cs-row" data-i="1"><img class="thumb" src="img/real-liner.webp?v=22" alt="" loading="lazy"><h3>אייליינר<span class="dash"> – </span><span lang="en" class="en">Smoky Eyeliner</span></h3><span class="cs-more"><span class="cs-txt">התאמה למבנה האנטומי של העין, קו בין־ריסי אטום ומדויק וגרדיאנט הרמוני בטשטוש.</span></span></div></li>
-        <li class="rv" style="--d:0.12s"><div class="cs-row" data-i="2"><img class="thumb" src="img/real-powder.webp?v=20" alt="" loading="lazy"><h3>גבות פודרה<span class="dash"> – </span><span lang="en" class="en">Powder Brows</span></h3><span class="cs-more"><span class="cs-txt">עיצוב הרמוני, הצללה מדורגת ואווריריות בראש הגבה ובגבולה העליון.</span></span></div></li>
-        <li class="rv" style="--d:0.18s"><div class="cs-row" data-i="3"><img class="thumb" src="img/real-micro.webp?v=20" alt="" loading="lazy"><h3>מיקרובליידינג<span class="dash"> – </span><span lang="en" class="en">Microblading</span></h3><span class="cs-more"><span class="cs-txt">פיזור שערות הרמוני, מרווחים מדויקים בין השערות ועבודה תוך מזעור הטראומה לעור.</span></span></div></li>
-        <li class="rv" style="--d:0.24s"><div class="cs-row" data-i="4"><img class="thumb" src="img/real-hyper.webp?v=20" alt="" loading="lazy"><h3>שיטת השערה במכשיר<span class="dash"> – </span><span lang="en" class="en">Hairstrokes</span></h3><span class="cs-more"><span class="cs-txt">מערך שערות הרמוני, זרימה טבעית, שילוב אורכים ועוביים ליצירת עומק ומראה תלת־ממדי.</span></span></div></li>
-      </ol>
-      <div class="cs-media rv" style="--d:.1s">
-        <div class="cs-pics" id="csPics"><img src="img/real-lips.webp?v=21" alt="איפור קבוע לשפתיים בצילום תקריב" class="on" loading="lazy"><img src="img/real-liner.webp?v=22" alt="אייליינר קבוע עם זנב עדין בצילום תקריב" class="" loading="lazy"><img src="img/real-powder.webp?v=20" alt="גבות פודרה בצילום תקריב" class="" loading="lazy"><img src="img/real-micro.webp?v=20" alt="גבות מיקרובליידינג בצילום תקריב" class="" loading="lazy"><img src="img/real-hyper.webp?v=20" alt="גבות היפראליזם-שיערה בצילום תקריב" class="" loading="lazy"></div>
-      </div>
-    </div>
-  </div>
   <div class="wrap levels-wrap">
     <div class="lv-strip">
       <div class="lv-i rv" style="--d:.06s"><span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28V15"/><path d="M16 17c0-5-3.5-8-9-8 0 5 3.5 8 9 8z"/><path d="M16 14c0-5 3.5-8 9-8 0 5-3.5 8-9 8z"/></svg></span><h3>ג'וניור</h3><p>למי שנמצאת בתחילת הדרך, עם ניסיון של עד 3 שנים.</p></div>
       <div class="lv-i rv" style="--d:.12s"><span class="lv-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h22"/><path d="M6 20l-2-11 7 5 5-8 5 8 7-5-2 11z"/></svg></span><h3>מאסטר</h3><p>למי שכבר צברה ניסיון ומציגה עבודות ברמה מתקדמת, עם ניסיון של מעל 3 שנים.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cat-split">
+      <ol class="cs-list" id="csList">
+        <li class="rv on" style="--d:0.00s"><div class="cs-row" data-i="0"><img class="thumb" src="img/real-lips.webp?v=21" alt="" loading="lazy"><h3>שפתיים <span class="en-w"><span class="dash">– </span><span lang="en" class="en">Lip Blush</span></span></h3><span class="cs-more"><span class="cs-txt">עיצוב הרמוני וסימטרי, התאמת גוון, אחידות פיגמנט ושמירה על גבולות השפתיים הטבעיים.</span></span></div></li>
+        <li class="rv" style="--d:0.06s"><div class="cs-row" data-i="1"><img class="thumb" src="img/real-liner.webp?v=22" alt="" loading="lazy"><h3>אייליינר <span class="en-w"><span class="dash">– </span><span lang="en" class="en">Smoky Eyeliner</span></span></h3><span class="cs-more"><span class="cs-txt">התאמה למבנה האנטומי של העין, קו בין־ריסי אטום ומדויק וגרדיאנט הרמוני בטשטוש.</span></span></div></li>
+        <li class="rv" style="--d:0.12s"><div class="cs-row" data-i="2"><img class="thumb" src="img/real-powder.webp?v=20" alt="" loading="lazy"><h3>גבות פודרה <span class="en-w"><span class="dash">– </span><span lang="en" class="en">Powder Brows</span></span></h3><span class="cs-more"><span class="cs-txt">עיצוב הרמוני, הצללה מדורגת ואווריריות בראש הגבה ובגבולה העליון.</span></span></div></li>
+        <li class="rv" style="--d:0.18s"><div class="cs-row" data-i="3"><img class="thumb" src="img/real-micro.webp?v=20" alt="" loading="lazy"><h3>מיקרובליידינג <span class="en-w"><span class="dash">– </span><span lang="en" class="en">Microblading</span></span></h3><span class="cs-more"><span class="cs-txt">פיזור שערות הרמוני, מרווחים מדויקים בין השערות ועבודה תוך מזעור הטראומה לעור.</span></span></div></li>
+        <li class="rv" style="--d:0.24s"><div class="cs-row" data-i="4"><img class="thumb" src="img/real-hyper.webp?v=20" alt="" loading="lazy"><h3>שיטת השערה במכשיר <span class="en-w"><span class="dash">– </span><span lang="en" class="en">Hairstrokes</span></span></h3><span class="cs-more"><span class="cs-txt">מערך שערות הרמוני, זרימה טבעית, שילוב אורכים ועוביים ליצירת עומק ומראה תלת־ממדי.</span></span></div></li>
+      </ol>
+      <div class="cs-media rv" style="--d:.1s">
+        <div class="cs-pics" id="csPics"><img src="img/real-lips.webp?v=21" alt="איפור קבוע לשפתיים בצילום תקריב" class="on" loading="lazy"><img src="img/real-liner.webp?v=22" alt="אייליינר קבוע עם זנב עדין בצילום תקריב" class="" loading="lazy"><img src="img/real-powder.webp?v=20" alt="גבות פודרה בצילום תקריב" class="" loading="lazy"><img src="img/real-micro.webp?v=20" alt="גבות מיקרובליידינג בצילום תקריב" class="" loading="lazy"><img src="img/real-hyper.webp?v=20" alt="גבות היפראליזם-שיערה בצילום תקריב" class="" loading="lazy"></div>
+      </div>
     </div>
   </div>
 </section>
