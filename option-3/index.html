@@ -6,8 +6,8 @@
 <title>הרשמה לתחרות - אופציה 3</title>
 <meta name="claude:search" content="אופציית עיצוב רביעית לדף נחיתה בעברית להרשמה לתחרות איפור קבוע אונליין, בקונספט של תערוכה במוזיאון. אולם בכחול לילה, מסגרות זהב, שלטי תצוגה וזרקור אור חי שעוקב אחרי העכבר. קטגוריות כיצירות תלויות, שלבים לאורך חבל קטיפה, שיפוט עיוור, פסל פרס, מחירים ושאלות נפוצות.">
 <link rel="preload" href="fonts/Manhattan-650.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="fonts/Leon-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Leon-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-anim.webp?v=1" as="image" media="(max-width:760px)">
 <link rel="preload" href="img/hero-anim-wide.webp?v=2" as="image" media="(min-width:761px)">
 <style>html.fl body{opacity:0}body{transition:opacity .4s ease}
@@ -20,8 +20,8 @@
 <script>(function(){var d=document.documentElement;d.classList.add('fl');function show(){d.classList.remove('fl')}if(document.fonts&&document.fonts.ready){Promise.race([Promise.all([document.fonts.load('650 1em Manhattan'),document.fonts.load('400 1em Leon'),document.fonts.load('700 1em Leon')]),new Promise(function(r){setTimeout(r,1800)})]).then(function(){requestAnimationFrame(show)})}else{addEventListener('load',show)}setTimeout(show,2500)})();</script>
 <style>
 @font-face{font-family:"Manhattan";src:url("fonts/Manhattan-650.otf") format("opentype");font-weight:650;font-display:swap}
-@font-face{font-family:"Leon";src:url("fonts/Leon-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Leon";src:url("fonts/Leon-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Simona Pro";src:url("fonts/SimonaPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("fonts/SimonaPro-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Leon";src:url("fonts/SimonaPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Leon";src:url("fonts/SimonaPro-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
   --wall:#0B1530;--wall-2:#0E1A3A;--deep:#060B1A;--ivory:#F4EFE4;--ivory-2:#E9E2D3;
   --gold:#D9B66E;--gold-hi:#F3DFA8;--gold-dk:#8E6E2E;--flag:#0038B8;--flag-2:#2A5BE0;
@@ -1087,10 +1087,10 @@ body::after{display:none!important}
 .team-cap{position:relative;margin-top:calc(max(-60px,-4vw));text-align:center}
 .team-cap h3{font-family:var(--body);font-weight:700;font-size:max(26px,2.3vw);line-height:1.15;color:#fff;text-wrap:balance}
 @font-face{font-family:"Discordia";src:url("fonts/Discordia-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-.team-cap h3{font-family:"Discordia",serif!important;font-weight:400!important;letter-spacing:.01em;font-size:max(30px,2.7vw)}
+.team-cap h3{font-family:"Simona Pro",sans-serif!important;font-weight:400!important;letter-spacing:0;font-size:max(30px,2.7vw)}
 .team-cap .sep{color:var(--gold);font-weight:300;margin-inline:.35em;opacity:.85}
 .team-cap p{color:var(--gold-hi);font-size:max(16px,1.15vw);margin-top:10px}
-@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(22px,4.6vw)!important;white-space:nowrap}.team-cap .sep{margin-inline:.25em}.team-cap p{font-size:15px;margin-top:6px}}
+@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(25px,5.6vw)!important;white-space:nowrap}.team-cap .sep{margin-inline:.25em}.team-cap p{font-size:15px;margin-top:6px}}
 
 /* hero motion: waving flag + twinkling globe */
 .h3-fx{position:absolute;pointer-events:none;animation:sceneIn 1.8s var(--ease) both}

@@ -1,6 +1,6 @@
 /* Elite PMU — inner pages (option 3 design language) */
-@font-face{font-family:"Leon";src:url("../fonts/Leon-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Leon";src:url("../fonts/Leon-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Leon";src:url("../fonts/SimonaPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Leon";src:url("../fonts/SimonaPro-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
   --wall:#0B1530;--wall-2:#0E1A3A;--deep:#060B1A;--card:#0F1D42;--card-2:#13244F;
   --ivory:#F4EFE4;--ivory-2:#E9E2D3;
