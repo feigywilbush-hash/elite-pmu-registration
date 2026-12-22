@@ -27,12 +27,14 @@ function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).tri
  var h=document.createElement('header');h.className='hdr';h.id='hdr';
  var links=(NAV[role]||[]).map(function(n){return '<a href="'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
  var end='';
- if(role==='public'){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
+ var mini=b.hasAttribute('data-hdr-mini');if(mini)links='';
+ if(role==='public'&&mini){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="login" href="login.html" aria-label="כניסה לאזור האישי" title="כניסה לאזור האישי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></a>'}
+ else if(role==='public'){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
  else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="יציאה"><span><small>מחוברת</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></a>'}
- h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, לדף הבית"><img src="img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="ניווט ראשי">'+links+'</nav><div class="hdr-end">'+end+'<button class="burger" aria-label="תפריט" aria-expanded="false">'+IC.menu+'</button></div></div>';
+ h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, לדף הבית"><img src="img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="ניווט ראשי">'+links+'</nav><div class="hdr-end">'+end+(mini?'':'<button class="burger" aria-label="תפריט" aria-expanded="false">'+IC.menu+'</button>')+'</div></div>';
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='דילוג לתוכן';b.insertBefore(sk,b.firstChild);
- var bg=h.querySelector('.burger');bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · תחרות בינלאומית באיפור קבוע</span><nav aria-label="קישורים משפטיים"><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
