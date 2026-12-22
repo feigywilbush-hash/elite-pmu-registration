@@ -73,6 +73,9 @@
 .done-wrap .row{justify-content:center;margin-top:30px}
 .limit{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px}
 @media (max-width:760px){.sum .tot b{font-size:46px}.nav-btns .btn{flex:none;padding-inline:22px}.nav-btns .btn-gold{flex:1}.opts.pm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pm .opt .in{padding:12px 8px;align-items:center;text-align:center}.pm .opt .d{display:none}.pm .opt .t{font-size:14px}.pm .opt .tick{top:8px;inset-inline-end:8px;width:18px;height:18px}.pm-ic{margin-bottom:2px}}
+.ph-up{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ph-prev{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;color:rgba(233,196,111,.7);background:rgba(255,255,255,.04);border:1px solid rgba(233,196,111,.35)}.ph-prev img{width:100%;height:100%;object-fit:cover}.ph-btn{cursor:pointer;height:44px;padding-inline:22px}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ph:focus-visible+.muted,.ph-up:focus-within .ph-btn{outline:2px solid var(--gold-hi);outline-offset:3px}
+.input.err{border-color:#e7837a!important;box-shadow:0 0 0 3px rgba(231,131,122,.18)}
 </style>
 </head>
 <body data-role="public" data-page="register.html">
@@ -125,6 +128,7 @@
           <div class="field"><label for="tel">טלפון</label><input class="input" id="tel" type="tel" dir="ltr" autocomplete="tel" required></div>
           <div class="field"><label for="cn">מדינה</label><select class="select" id="cn"><option>ישראל</option><option>ארצות הברית</option><option>רוסיה</option><option>אוקראינה</option><option>אחר</option></select></div>
           <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs" aria-describedby="yrsHint"><option data-lv="ג'וניור">פחות משנה</option><option data-lv="ג'וניור">1–3 שנים</option><option data-lv="מאסטר">3–5 שנים</option><option data-lv="מאסטר">מעל 5 שנים</option></select><small class="muted yrs-hint" id="yrsHint"></small></div>
+          <div class="field full"><label for="ph">תמונה שלך <span class="muted" style="font-weight:400">(לא חובה)</span></label><div class="ph-up"><span class="ph-prev" id="phPrev" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><label class="btn btn-line ph-btn" for="ph">העלאת תמונה</label><input id="ph" type="file" accept="image/*" class="sr-only"><span class="muted small" id="phName">JPG או PNG</span></div></div>
           <div class="field full"><label for="ig">אינסטגרם / אתר <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="ig" dir="ltr" placeholder="@studio"></div>
         </div>
         <div class="blk">
@@ -216,7 +220,7 @@
   </div>
 </section>
 </main>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 <script>
 (function(){
  var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
@@ -226,7 +230,7 @@
  var BIT_LINK='';
  document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('הועתק')},function(){toast(t)})});
  function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
- f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);
+ f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
  function upd(){var s=sel(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
@@ -255,6 +259,7 @@
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-next]')){
    if(step===1&&!sel().length){document.getElementById('limit').textContent='צריך לבחור לפחות קטגוריה אחת.';return}
+   if(step===2){var bad=['fn','ln','em','tel'].map(function(i){return document.getElementById(i)}).filter(function(x){var v=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()));x.classList.toggle('err',v);x.setAttribute('aria-invalid',v);return v});if(bad.length){toast('צריך למלא את שדות החובה');bad[0].focus();return}}
    if(step===3&&!document.getElementById('agree').checked){toast('צריך לאשר את התקנון');return}
    go(step+1)}
   if(e.target.closest('[data-prev]'))go(step-1)});
@@ -267,5 +272,6 @@
  upd();pm();syncM();
 })();
 </script>
+<script>(function(){var f=document.getElementById('ph');f.addEventListener('change',function(){var x=f.files[0];if(!x)return;document.getElementById('phName').textContent=x.name;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=Math.min(im.width,im.height),z=160;c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);var u=c.toDataURL('image/jpeg',.85);document.getElementById('phPrev').innerHTML='<img alt="" src="'+u+'">';try{localStorage.setItem('ep_photo',u)}catch(e){}};im.src=r.result};r.readAsDataURL(x)})})();</script>
 </body>
 </html>

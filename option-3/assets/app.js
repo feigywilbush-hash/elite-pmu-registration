@@ -16,7 +16,7 @@ var NAV={
 };
 var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש','שופטת 03','שופטת'],admin:['י','יוכי אשל','מנהלת']};
 /* demo: use the name entered at registration (saved in this browser) */
-var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'מתמודדת'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
 function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
@@ -28,7 +28,7 @@ function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).tri
  var links=(NAV[role]||[]).map(function(n){return '<a href="'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
  var end='';
  if(role==='public'){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
- else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="יציאה"><span><small>מחוברת</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal">'+w[0]+'</i></a>'}
+ else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="יציאה"><span><small>מחוברת</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></a>'}
  h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, לדף הבית"><img src="img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="ניווט ראשי">'+links+'</nav><div class="hdr-end">'+end+'<button class="burger" aria-label="תפריט" aria-expanded="false">'+IC.menu+'</button></div></div>';
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='דילוג לתוכן';b.insertBefore(sk,b.firstChild);
