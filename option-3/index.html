@@ -1086,9 +1086,11 @@ body::after{display:none!important}
 .team img{width:100%;height:auto}
 .team-cap{position:relative;margin-top:calc(max(-60px,-4vw));text-align:center}
 .team-cap h3{font-family:var(--body);font-weight:700;font-size:max(26px,2.3vw);line-height:1.15;color:#fff;text-wrap:balance}
+@font-face{font-family:"Discordia";src:url("fonts/Discordia-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+.team-cap h3{font-family:"Discordia",serif!important;font-weight:400!important;letter-spacing:.01em;font-size:max(30px,2.7vw)}
 .team-cap .sep{color:var(--gold);font-weight:300;margin-inline:.35em;opacity:.85}
 .team-cap p{color:var(--gold-hi);font-size:max(16px,1.15vw);margin-top:10px}
-@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(21px,4.8vw);white-space:nowrap}.team-cap .sep{margin-inline:.25em}.team-cap p{font-size:15px;margin-top:6px}}
+@media (max-width:760px){.cs-row .thumb{width:86%!important;margin-inline:auto}.cs-row h3{font-size:28px!important}.team{margin-inline:calc(var(--pad)*-1)}.team-cap{margin-top:-10px;padding-inline:var(--pad)}.team-cap h3{font-size:min(22px,4.6vw)!important;white-space:nowrap}.team-cap .sep{margin-inline:.25em}.team-cap p{font-size:15px;margin-top:6px}}
 
 /* hero motion: waving flag + twinkling globe */
 .h3-fx{position:absolute;pointer-events:none;animation:sceneIn 1.8s var(--ease) both}
