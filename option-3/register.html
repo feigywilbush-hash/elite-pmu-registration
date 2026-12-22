@@ -176,10 +176,10 @@
         <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
           <div class="pay-head"><span>פרטים להעברה</span></div>
           <dl class="bank">
-            <dt>בנק</dt><dd><span class="ph">[שם הבנק]</span></dd>
-            <dt>סניף</dt><dd><span class="ph">[מספר סניף]</span></dd>
-            <dt>חשבון</dt><dd><span class="ph">[מספר חשבון]</span></dd>
-            <dt>על שם</dt><dd><span class="ph">[שם בעל החשבון]</span></dd>
+            <dt>בנק</dt><dd>מרכנתיל (17)</dd>
+            <dt>סניף</dt><dd>732</dd>
+            <dt>חשבון</dt><dd>75977</dd>
+            <dt>על שם</dt><dd>צופיה ואריאל ידעי</dd>
             <dt>סכום</dt><dd id="bankAmt">500 ₪</dd>
           </dl>
           <div class="field" style="margin-top:16px"><span class="lab">אסמכתא להעברה</span><label class="drop" style="aspect-ratio:auto;min-height:110px"><input type="file" accept="image/*,.pdf" aria-label="העלאת אסמכתא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>העלאת צילום האסמכתא</b>אפשר גם לשלוח אחר כך מהאזור האישי</label></div>
@@ -211,7 +211,6 @@
       <div class="hr" style="margin-block:14px 0"></div>
       <div class="ln"><span>קטגוריות</span><span class="cats" id="sCats"><span class="muted">טרם נבחרו</span></span></div>
       <div class="ln"><span>רמה</span><span id="sLvl">ג'וניור</span></div>
-      <div class="ln ln-disp"><span>הופעה בתוצאות</span><div class="seg" id="sDisp" role="radiogroup" aria-label="הופעה בתוצאות"><button type="button" role="radio" data-v="full" aria-checked="true">שם מלא</button><button type="button" role="radio" data-v="nick" aria-checked="false">כינוי</button><button type="button" role="radio" data-v="anon" aria-checked="false">אנונימי</button></div></div>
       <div class="tot"><span class="muted">לתשלום</span><b id="sTot">0 <small>₪</small></b></div>
       <div class="was" id="sWas"></div>
       <div class="eb">מחיר הרשמה מוקדמת עד 30.01.27</div>
@@ -248,7 +247,7 @@
   if(BIT_LINK){var bo=document.getElementById('bitOpen');bo.hidden=false;bo.href=BIT_LINK.replace('{amount}',p?p[0]:0)}
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
- document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
+if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
  function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'סיום הרשמה',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
