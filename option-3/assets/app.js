@@ -15,6 +15,12 @@ var NAV={
  admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']]
 };
 var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש','שופטת 03','שופטת'],admin:['י','יוכי אשל','מנהלת']};
+/* demo: use the name entered at registration (saved in this browser) */
+var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'מתמודדת'];
+ document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
+function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
+ document.querySelectorAll('[data-me]').forEach(function(el){var x=v[el.dataset.me];if(!x)return;if('value' in el&&el.tagName!=='SPAN'&&el.tagName!=='DIV')el.value=x;else el.textContent=x})}
 
 (function header(){
  var b=document.body,role=b.dataset.role||'public',cur=b.dataset.page||'';

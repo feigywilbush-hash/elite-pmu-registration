@@ -37,7 +37,7 @@
 .count b{display:block;font-family:var(--display);font-size:32px;line-height:1}
 .count span{font-size:12px;color:var(--mute-dk)}
 .cert-lock{display:flex;gap:14px;align-items:center}
-.cert-lock img{width:64px;opacity:.85}
+.cert-lock img{width:96px;flex:none;border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7),0 0 0 1px rgba(233,196,111,.35)}
 @media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:minmax(0,1fr);gap:0}.journey li{padding:0 30px 22px 0;padding-inline:30px 0}.journey li::before{top:0;bottom:0;inset-inline-start:7px;inset-inline-end:auto;width:2px;height:auto}.journey li.now::before{background:linear-gradient(to bottom,var(--gold) 40%,var(--line-dk) 40%)}.journey .dot{top:0;inset-inline-start:0}}
 @media (max-width:760px){.me-head{grid-template-columns:minmax(0,1fr)}.me-head .placard{min-width:0}.works{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -48,10 +48,10 @@
   <div class="me-head">
     <div>
       <span class="kicker">האזור האישי</span>
-      <h1 class="rv">שלום דנה, <span class="gd">העבודות שלך בדרך לבמה.</span></h1>
+      <h1 class="rv">שלום <span data-me="first">דנה</span>, <span class="gd">העבודות שלך בדרך לבמה.</span></h1>
       <p class="lead rv" style="--d:.08s">כאן מעלים עבודות, עוקבים אחרי השלבים ומורידים את תעודת ההשתתפות בסוף התחרות.</p>
     </div>
-    <div class="placard rv" style="--d:.12s"><span class="lbl">מספר מתמודדת</span><div class="big">EP-27-0148</div><p>ג'וניור · 3 קטגוריות · השופטות רואות רק את המספר</p></div>
+    <div class="placard rv" style="--d:.12s"><span class="lbl">מספר מתמודדת</span><div class="big">EP-27-0148</div><p><span id="plLv">ג'וניור</span> · <span id="plN">3 קטגוריות</span> · השופטות רואות רק את המספר</p></div>
   </div>
 </section>
 
@@ -71,19 +71,19 @@
     <div class="panel rv">
       <div class="panel-hd"><div><h2>העבודות שלי</h2><p>עבודה אחת לכל קטגוריה. אפשר לערוך עד שהעבודה מאושרת.</p></div><a class="btn btn-line btn-sm" href="upload.html#guide">הנחיות ההגשה</a></div>
       <div class="works">
-        <article class="work">
+        <article class="work" data-cat="שפתיים">
           <div class="frame"><div class="mat"><img src="img/real-lips.webp?v=21" alt="העבודה שהוגשה בקטגוריית שפתיים"></div></div>
           <div class="meta"><h3>שפתיים</h3><span class="badge ok">אושרה</span></div>
           <p class="msg">העבודה אושרה ועברה לשיפוט. אי אפשר לערוך אותה יותר.</p>
           <a class="btn btn-line btn-sm" href="upload.html?cat=lips">צפייה בהגשה</a>
         </article>
-        <article class="work">
+        <article class="work" data-cat="אייליינר">
           <div class="frame"><div class="mat"><img src="img/real-liner.webp?v=21" alt="העבודה שהוגשה בקטגוריית אייליינר"></div></div>
           <div class="meta"><h3>אייליינר</h3><span class="badge warn">נפתחה לתיקון</span></div>
           <p class="msg"><b>הערת הצוות:</b> חסרה תמונת "אחרי" בתאורת יום. אפשר להחליף ולשלוח שוב.</p>
           <a class="btn btn-gold btn-sm" href="upload.html?cat=liner">תיקון ההגשה</a>
         </article>
-        <article class="work">
+        <article class="work" data-cat="גבות פודרה" data-tpl>
           <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>המסגרת מחכה<br>לעבודה שלך</div></div></div></div>
           <div class="meta"><h3>גבות פודרה</h3><span class="badge idle">טרם הוגשה</span></div>
           <p class="msg">נשארו 41 ימים להגשה.</p>
@@ -102,13 +102,14 @@
         <h3>איך תופיעי בתוצאות</h3>
         <p class="small muted" style="margin-top:6px">אפשר לשנות עד פרסום התוצאות.</p>
         <div class="opts" style="margin-top:16px" id="disp">
-          <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">שם מלא</span><span class="d">דנה לוי</span><span class="tick"></span></span></label>
-          <label class="opt"><input type="radio" name="d" value="nick" checked><span class="in"><span class="t">כינוי</span><span class="d">Studio Dana</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">שם מלא</span><span class="d" data-me="full">דנה לוי</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="nick" checked><span class="in"><span class="t">כינוי</span><span class="d" data-me="nick">Studio Dana</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">אנונימי</span><span class="d">EP-27-0148</span><span class="tick"></span></span></label>
         </div>
       </div>
       <div class="panel rv">
-        <div class="cert-lock"><img src="img/trophy-cut.webp" alt=""><div><h3>תעודת השתתפות</h3><p class="small muted">תיפתח להדפסה עם פרסום התוצאות.</p></div></div>
+        <div class="cert-lock"><img src="img/cert-thumb.webp?v=1" alt="תצוגה מוקטנת של תעודת ההשתתפות"><div><h3>תעודת השתתפות</h3><p class="small muted">תיפתח להדפסה עם פרסום התוצאות.</p></div></div>
+        <div class="field" style="margin-top:16px"><label for="certName">השם שיופיע על התעודה</label><input class="input" id="certName" data-me="full" value="דנה לוי"><small class="muted" style="display:block;margin-top:6px;font-size:13px">בעברית או באנגלית, בדיוק כפי שתרצי שייכתב.</small></div>
         <a class="btn btn-line btn-sm btn-block" style="margin-top:16px" href="certificate.html">תצוגה מקדימה</a>
       </div>
     </div>
@@ -117,18 +118,26 @@
   <form class="panel rv" id="details" onsubmit="return false">
     <div class="panel-hd"><div><h2>הפרטים שלי</h2><p>הפרטים גלויים רק לך ולצוות התחרות.</p></div></div>
     <div class="form-grid">
-      <div class="field"><label for="a1">שם פרטי</label><input class="input" id="a1" value="דנה"></div>
-      <div class="field"><label for="a2">שם משפחה</label><input class="input" id="a2" value="לוי"></div>
-      <div class="field"><label for="a3">אימייל</label><input class="input" id="a3" type="email" dir="ltr" value="dana@example.com"></div>
-      <div class="field"><label for="a4">טלפון</label><input class="input" id="a4" type="tel" dir="ltr" value="050-000-0000"></div>
+      <div class="field"><label for="a1">שם פרטי</label><input class="input" id="a1" data-me="first" value="דנה"></div>
+      <div class="field"><label for="a2">שם משפחה</label><input class="input" id="a2" data-me="last" value="לוי"></div>
+      <div class="field"><label for="a3">אימייל</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" value="dana@example.com"></div>
+      <div class="field"><label for="a4">טלפון</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr" value="050-000-0000"></div>
       <div class="field"><label for="a5">מדינה</label><select class="select" id="a5"><option>ישראל</option><option>אחר</option></select></div>
-      <div class="field"><label for="a6">כינוי לתוצאות</label><input class="input" id="a6" value="Studio Dana"></div>
+      <div class="field"><label for="a6">כינוי לתוצאות</label><input class="input" id="a6" data-me="nick" value="Studio Dana"></div>
     </div>
     <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" data-toast="הפרטים נשמרו">שמירת שינויים</button></div>
   </form>
 </section>
 </main>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
+<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
+var K={'שפתיים':'lips','אייליינר':'liner','גבות פודרה':'powder','מיקרובליידינג':'micro','היפראליזם':'hyper'};
+var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
+box.querySelectorAll('.work').forEach(function(w){if(M.cats.indexOf(w.dataset.cat)<0)w.remove();else have[w.dataset.cat]=1});
+M.cats.forEach(function(c){if(have[c])return;var w=tpl.cloneNode(true);w.dataset.cat=c;w.querySelector('h3').textContent=c;w.querySelector('a').href='upload.html?cat='+K[c];box.appendChild(w)});
+var n=M.cats.length;document.getElementById('plN').textContent=n===1?'קטגוריה אחת':n+' קטגוריות';if(M.lv)document.getElementById('plLv').textContent=M.lv;
+if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
+<script>(function(){var c=document.getElementById('certName');function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v}setTimeout(ld,10);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('השם לתעודה נשמר')})})();</script>
 <script>document.getElementById('disp').addEventListener('change',function(){toast('הבחירה נשמרה')})</script>
 </body>
 </html>

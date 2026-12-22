@@ -60,8 +60,8 @@
           <div class="en">CERTIFICATE OF PARTICIPATION</div>
           <h1>תעודת השתתפות</h1>
           <p class="pre">מוענקת בזאת ל</p>
-          <div class="name">דנה לוי</div>
-          <p class="what">על השתתפות בתחרות הבינלאומית באיפור קבוע <b>Elite PMU 2027</b><br>בקטגוריות <b>שפתיים, אייליינר וגבות פודרה</b> · רמת <b>ג'וניור</b></p>
+          <div class="name" data-me="full">דנה לוי</div>
+          <p class="what">על השתתפות בתחרות הבינלאומית באיפור קבוע <b>Elite PMU 2027</b><br><span id="cCatsL">בקטגוריות</span> <b id="cCats">שפתיים, אייליינר וגבות פודרה</b> · רמת <b id="cLv">ג'וניור</b></p>
           <div class="foot-c">
             <div class="sigs">
               <div class="sig"><i>Y. Eshel</i><b>יוכי אשל</b>צוות התחרות</div>
@@ -78,6 +78,10 @@
   </div>
 </section>
 </main>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
+<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+setTimeout(function(){var cn=localStorage.getItem('ep_cert');if(cn)document.querySelector('.name').textContent=cn;
+if(M&&M.cats&&M.cats.length){var c=M.cats.slice();document.getElementById('cCatsL').textContent=c.length===1?'בקטגוריית':'בקטגוריות';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' ו'+c[c.length-1]:c[0]}
+if(M&&M.lv)document.getElementById('cLv').textContent=M.lv},20)})();</script>
 </body>
 </html>
