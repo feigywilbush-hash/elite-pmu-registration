@@ -27,7 +27,7 @@
 .blind{display:flex;align-items:center;gap:14px}
 .blind svg{width:42px;height:42px;padding:10px;border-radius:50%;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--line-gd);flex:none}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="judge" data-page="judge.html">
 <main id="main">
@@ -36,7 +36,7 @@
     <div>
       <span class="kicker">Кабинет судьи</span>
       <h1 class="rv">Ваш зал. <span class="gd">Работы ждут.</span></h1>
-      <p class="lead rv" style="--d:.08s">Каждая работа показана только под порядковым номером. Без имён и опознавательных данных. Оценивайте по критериям, установленным для каждой категории.</p>
+      <p class="lead rv" style="--d:.08s">Каждая работа показана только под порядковым номером. Без имён и опознавательных данных. Оценивайте по критериям, установленным для каждой номинации.</p>
       <p class="row" id="mine" style="margin-top:14px;gap:8px;flex-wrap:wrap"></p>
     </div>
     <div class="panel gold blind rv" style="--d:.12s;max-width:380px;padding:18px 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2.1-2.6 3.4M6.4 7.4C4.4 8.8 3 10.8 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><div><b>Слепое судейство</b><p class="small muted">Оценки других судей тоже скрыты от вас до конца судейства.</p></div></div>
@@ -67,7 +67,7 @@
 var my=JUDGE?JUDGE.cats:[],jid=JUDGE?JUDGE.id:0,L=ALL.filter(function(w){return my.indexOf(w.c)>-1});
 var done=0,tot=0;L.forEach(function(w){var s=scoreOf(w,jid);if(s!==null){done++;tot+=s}});
 $('jDone').textContent=done+'/'+L.length;$('jBar').style.width=(L.length?done/L.length*100:0)+'%';$('jLeft').textContent=L.length-done;$('jAvg').textContent=done?(tot/done).toFixed(1):'–';
-$('mine').innerHTML=my.length?'<b>Ваши категории:</b>'+my.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join(''):'';
+$('mine').innerHTML=my.length?'<b>Ваши номинации:</b>'+my.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join(''):'';
 tabs($('catT'),[['all','Все',L.length]].concat(CATS.filter(function(c){return my.indexOf(c)>-1}).map(function(c){return [c,CAT[c],L.filter(function(w){return w.c===c}).length]})),'all');
 
 judges().forEach(function(j){$('who').add(new Option('Просмотр: '+j.name,j.id,false,j.id===jid))});$('who').hidden=judges().length<2;
@@ -75,7 +75,7 @@ $('who').addEventListener('change',function(){localStorage.setItem('ep_judge',th
 function draw(){var cat=picked($('catT')),st=$('st').value,lv=$('lv').value;
  var X=L.filter(function(w){return (cat==='all'||w.c===cat)&&(lv==='all'||w.l===lv)&&(st==='all'||(st==='done')===(scoreOf(w,jid)!==null))});
  $('gal').innerHTML=X.map(function(w){var s=scoreOf(w,jid);
-  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'Работа '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">Оценить →</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!JUDGE?'Судьи ещё не добавлены. Их добавляют в разделе менеджера, вкладка "Судьи".':!L.length?'Сейчас нет работ для оценки в ваших категориях. Они появятся здесь после одобрения менеджером конкурса.':'По этому фильтру работ нет.')+'</p>'}
+  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'Работа '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">Оценить →</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!JUDGE?'Судьи ещё не добавлены. Их добавляют в разделе менеджера, вкладка "Судьи".':!L.length?'Сейчас нет работ для оценки в ваших номинациях. Они появятся здесь после одобрения менеджером чемпионата.':'По этому фильтру работ нет.')+'</p>'}
 onTab($('catT'),draw);$('st').addEventListener('change',draw);$('lv').addEventListener('change',draw);draw()})();
 </script>
 </body>

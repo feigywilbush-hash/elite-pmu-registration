@@ -22,7 +22,7 @@
 .zone li svg{width:18px;height:18px;flex:none;color:var(--gold-hi)}
 @media (max-width:860px){.zones{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="public" data-page="pages.html">
 <main id="main">
@@ -35,11 +35,11 @@
 <script src="../assets/app.ru.js?v=9"></script>
 <script>
 (function(){var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-var Z=[['Публичные страницы','Что видит каждый посетитель',[['index.html','Главная','Главная страница и пакеты'],['register.html','Регистрация и оплата','Категории, уровень, данные, оплата'],['login.html','Войти','Эл. почта, пароль и его восстановление'],['login.html?reset=1','Выбор нового пароля','Экран по ссылке из письма'],['results.html','Результаты','Публичная страница победительниц']]],
-['Личный кабинет участниц','После регистрации и оплаты',[['account.html','Мой кабинет','Номер, этапы, работы, отображение имени, данные'],['upload.html','Отправить работу','Форма загрузки, требования и примеры'],['certificate.html','Сертификат участника','Для печати по окончании конкурса']]],
+var Z=[['Публичные страницы','Что видит каждый посетитель',[['index.html','Главная','Главная страница и пакеты'],['register.html','Регистрация и оплата','Номинации, уровень, данные, оплата'],['login.html','Войти','Эл. почта, пароль и его восстановление'],['login.html?reset=1','Выбор нового пароля','Экран по ссылке из письма'],['results.html','Результаты','Публичная страница победительниц']]],
+['Личный кабинет участниц','После регистрации и оплаты',[['account.html','Мой кабинет','Номер, этапы, работы, отображение имени, данные'],['upload.html','Отправить работу','Форма загрузки, требования и примеры'],['certificate.html','Сертификат участника','Для печати по окончании чемпионата']]],
 ['Кабинет судей','Слепое судейство по номеру',[['judge.html','Работы для оценки','Галерея только по номерам'],['judge-score.html','Экран оценки','Оценка по критериям']]],
 ['Управление','Для менеджеров сайта',[['admin.html','Участницы и работы','Просмотр, одобрение работ, открытие для исправления'],['admin-results.html','Результаты и отчёт','Сводка оценок, рейтинг и отчёт для печати']]],
-['Правовые страницы','Черновики на согласование',[['terms.html','Правила','Правила сайта и конкурса'],['accessibility.html','Доступность','По стандарту SI 5568'],['privacy.html','Конфиденциальность','Что собирается и кто это видит']]]];
+['Правовые страницы','Черновики на согласование',[['terms.html','Правила','Правила сайта и чемпионата'],['accessibility.html','Доступность','По стандарту SI 5568'],['privacy.html','Конфиденциальность','Что собирается и кто это видит']]]];
 document.getElementById('z').innerHTML=Z.map(function(z,i){return '<div class="panel zone rv'+(i===0?' gold':'')+'"><h2>'+z[0]+'</h2><p class="muted">'+z[1]+'</p><ul>'+z[2].map(function(p){return '<li><a href="'+p[0]+'"><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'+A+'</a></li>'}).join('')+'</ul></div>'}).join('');
 document.querySelectorAll('#z .rv').forEach(function(e){e.classList.add('in')})})();
 </script>

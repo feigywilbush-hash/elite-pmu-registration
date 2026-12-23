@@ -68,7 +68,7 @@ for i, lang in enumerate(('en', 'ru')):
         s = tr_html(s, f.name, i)
         s = re.sub(r'assets/(app|a11y|scores)\.js', r'assets/\1.%s.js' % lang, s)
         s = paths(s).replace('style="text-align:right"', 'style="text-align:left"')
-        head = '<link rel="stylesheet" href="../assets/ltr.css?v=3">' + ('<style>%s</style>' % RU_FONT if lang == 'ru' else '')
+        head = '<link rel="stylesheet" href="../assets/ltr.css?v=5">' + ('<style>%s</style>' % RU_FONT if lang == 'ru' else '')
         s = s.replace('</head>', head + '\n</head>', 1)
         if lang == 'ru': s = re.sub(r'<link rel="preload" href="\.\./fonts/SimonaPro-(\w+)\.woff2"', r'<link rel="preload" href="../fonts/Polin-\1.woff2"', s)
         pages[ROOT / lang / f.name] = s

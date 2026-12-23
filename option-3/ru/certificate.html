@@ -43,14 +43,14 @@
 }
 </style>
 <style>.cert .draft{display:none;position:absolute;inset:0;place-items:center;font:700 11cqw var(--display);color:rgba(142,110,46,.16);transform:rotate(-18deg);pointer-events:none}.locked .cert .draft{display:grid}@media print{.locked .cert-frame{display:none!important}.locked .stage::after{content:attr(data-locked);font-size:20px;color:#000}}</style>
-<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="contestant" data-page="certificate.html">
 <main id="main">
 <section class="ph-sec center wrap">
   <span class="kicker">Сертификат участника</span>
   <h1 class="rv">Ваш сертификат <span class="gd" id="cH">будет ждать здесь.</span></h1>
-  <p class="lead rv" style="--d:.08s"><span id="cP">Каждая, кто отправила работу, получает сертификат участника. Он открывается для печати в конце конкурса, вместе с публикацией результатов.</span></p>
+  <p class="lead rv" style="--d:.08s"><span id="cP">Каждая, кто отправила работу, получает сертификат участника. Он открывается для печати в конце чемпионата, вместе с публикацией результатов.</span></p>
 </section>
 <section class="wrap">
   <div class="note info lockbar no-print" id="lockNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span id="cL">Это предпросмотр. Печать и скачивание откроются с публикацией результатов.</span></div></div>
@@ -64,12 +64,12 @@
           <h1>Сертификат участника</h1>
           <p class="pre">Настоящим награждается</p>
           <div class="name" data-me="full">Дана Леви</div>
-          <p class="what">за участие в международном конкурсе по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в категориях</span> <b id="cCats">Губы, Айлайнер и Пудровые брови</b> · уровень: <b id="cLv">Юниор</b></p>
+          <p class="what">за участие в международном чемпионате по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в номинациях</span> <b id="cCats">Губы, Айлайнер и Пудровые брови</b> · уровень: <b id="cLv">Юниор</b></p>
           <div class="foot-c">
             <div class="sigs">
-              <div class="sig"><i>Y. Eshel</i><b>Йохи Эшель</b>Команда конкурса</div>
-              <div class="sig"><i>T. Yadai</i><b>Цофия Ядаи</b>Команда конкурса</div>
-              <div class="sig"><i>A. Sokolov</i><b>Элен Соколов</b>Команда конкурса</div>
+              <div class="sig"><i>Y. Eshel</i><b>Йохи Эшель</b>Команда чемпионата</div>
+              <div class="sig"><i>T. Yadai</i><b>Цофия Ядаи</b>Команда чемпионата</div>
+              <div class="sig"><i>A. Sokolov</i><b>Элен Соколов</b>Команда чемпионата</div>
             </div>
             <span></span>
             <div class="meta">Номер участницы <b data-ser>EP-27-0148</b><br>Дата <b>[дата]</b><br>Проверка <b>elitepmu.com/v/<span data-ser="short">0148</span></b></div>
@@ -92,7 +92,7 @@ else if(pub)document.getElementById('cL').textContent='Сертификат вы
 </script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 setTimeout(function(){var cn=localStorage.getItem('ep_cert');if(cn)document.querySelector('.name').textContent=cn;
-if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
+if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в номинации':'в номинациях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
 if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 .drawer:not(.on){transform:translateX(105%)}
 @media (max-width:760px){
 .h3-title .l1{font-size:6.7vw!important}.h3-title .l2{font-size:6.6vw!important;letter-spacing:.02em!important}
-[lang=ru] .h3-title .l1{font-size:6.4vw!important}[lang=ru] .h3-title .l2{font-size:5.2vw!important;letter-spacing:0!important}
+[lang=ru] .h3-title .l1{font-size:5.9vw!important;white-space:nowrap}[lang=ru] .h3-title .l2{font-size:5.2vw!important;letter-spacing:0!important}
 .team-cap h3{font-size:4.3vw!important}
 [lang=ru] .team-cap h3{font-size:3.5vw!important}
 .team-cap .sep{margin-inline:.2em!important}
@@ -19,3 +19,13 @@
 @media (max-width:760px){.slot .lab{flex-direction:column}[lang=ru] .opt.cat .t{font-size:14px}}
 
 @media (max-width:760px){[lang=ru] .r-hero h1{font-size:max(34px,10vw)}}
+
+/* Russian home page: room for letter tails in the gold line, and three columns sized by their longest word */
+[lang=ru] .h3-title .l1{padding-bottom:.16em}
+@media (max-width:760px){[lang=ru] .h3-feat{grid-template-columns:repeat(3,auto)}[lang=ru] .h3-feat li{font-size:min(12.5px,3.2vw);padding-inline:min(6px,1.2vw)}}
+/* Russian "about": long counter labels sit under the numbers */
+[lang=ru] .about2 h2{line-height:1.05}
+[lang=ru] .about2 .counters .ct{flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:4px}
+[lang=ru] .about2 .ct span{font-size:16px;line-height:1.3}
+@media (min-width:761px){[lang=ru] .about2 .counters{grid-template-columns:auto auto auto}}
+@media (max-width:760px){[lang=ru] .about2 .counters .ct{align-items:center!important;text-align:center}[lang=ru] .about2 .ct b{text-align:center}[lang=ru] .about2 .ct span{font-size:min(15px,4vw)}}

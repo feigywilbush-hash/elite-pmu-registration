@@ -45,13 +45,13 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  var end='';
  var mini=b.hasAttribute('data-hdr-mini');if(mini)links='';
  if(role==='public'&&mini){end=''+LANGS+'<a class="login" href="login.html" aria-label="Вход в личный кабинет" title="Вход в личный кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></a>'}
- else if(role==='public'){end=''+LANGS+'<a class="btn btn-gold btn-sm" href="register.html">Участвовать</a>'}
+ else if(role==='public'){end=''+LANGS+'<a class="btn btn-gold btn-sm" href="register.html">Принять участие</a>'}
  else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="Выйти"><span><small>Вы вошли как</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></a>'}
  h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, на главную"><img src="../img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="Основная навигация">'+links+'</nav><div class="hdr-end">'+end+(mini?'':'<button class="burger" aria-label="Меню" aria-expanded="false">'+IC.menu+'</button>')+'</div></div>';
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='Перейти к содержанию';b.insertBefore(sk,b.firstChild);
  var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный конкурс по перманентному макияжу</span><nav aria-label="Правовая информация"><a href="terms.html">Правила</a><a href="accessibility.html">Доступность</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
+ if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный чемпионат по перманентному макияжу</span><nav aria-label="Правовая информация"><a href="terms.html">Правила</a><a href="accessibility.html">Доступность</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
 

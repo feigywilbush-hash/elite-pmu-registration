@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Регистрация на конкурс | Elite PMU</title>
+<title>Регистрация на чемпионат | Elite PMU</title>
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,13 +78,13 @@
 #ph:focus-visible+.muted,.ph-up:focus-within .ph-btn{outline:2px solid var(--gold-hi);outline-offset:3px}
 .ph-prev.err{border-color:#e7837a;box-shadow:0 0 0 3px rgba(231,131,122,.18)}.input.err{border-color:#e7837a!important;box-shadow:0 0 0 3px rgba(231,131,122,.18)}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="public" data-page="register.html" data-hdr-mini>
 <main id="main">
 <section class="ph-sec center wrap">
   <h1 class="rv" style="margin-top:0">Ваша сцена <span class="gd">начинается здесь.</span></h1>
-  <p class="lead rv" style="--d:.08s">Три коротких шага: выберите категории и уровень, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером.</p>
+  <p class="lead rv" style="--d:.08s">Три коротких шага: выберите номинации и уровень, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером.</p>
 </section>
 
 <section class="reg wrap">
@@ -97,9 +97,9 @@
       <!-- STEP 1 -->
       <div class="pane" data-step="1">
         <h2>В чём вы участвуете?</h2>
-        <p class="sub">Можно выбрать до трёх категорий. Цена зависит от их количества.</p>
+        <p class="sub">Можно выбрать до трёх номинаций. Цена зависит от их количества.</p>
         <div class="blk" style="margin-top:26px">
-          <div class="blk-hd"><h3>Категории</h3><span id="catCount">Выбрано: 0</span></div>
+          <div class="blk-hd"><h3>Номинации</h3><span id="catCount">Выбрано: 0</span></div>
           <div class="opts c5" id="cats">
             <label class="opt cat"><input type="checkbox" name="cat" value="lips" data-n="Губы"><span class="in"><span class="pic"><img src="../img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">Губы</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="Айлайнер"><span class="in"><span class="pic"><img src="../img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">Айлайнер</span><span class="tick"></span></span></label>
@@ -110,7 +110,7 @@
           <p class="limit" id="limit" aria-live="polite"></p>
         </div>
         <div class="blk">
-          <div class="blk-hd"><h3>Уровень</h3><span>Один уровень для всех категорий</span></div>
+          <div class="blk-hd"><h3>Уровень</h3><span>Один уровень для всех номинаций</span></div>
           <div class="opts c2">
             <label class="opt"><input type="radio" name="level" value="junior" data-n="Юниор" checked><span class="in"><span class="t">Юниор</span><span class="d">Опыт до 3 лет</span><span class="tick"></span></span></label>
             <label class="opt"><input type="radio" name="level" value="master" data-n="Мастер"><span class="in"><span class="t">Мастер</span><span class="d">Опыт более 3 лет, работы продвинутого уровня</span><span class="tick"></span></span></label>
@@ -173,7 +173,7 @@
             <dt>Сумма</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">Копировать</button></dd>
           </dl>
           <a class="btn btn-bit bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">Оплатить через Bit <span id="bitBtnAmt">0 ₪</span></a>
-          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">Кнопка копирует номер и открывает Bit. Вставьте там номер, введите сумму и укажите в комментарии полное имя. После перевода вернитесь сюда и нажмите «Регистрация на конкурс».</p>
+          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">Кнопка копирует номер и открывает Bit. Вставьте там номер, введите сумму и укажите в комментарии полное имя. После перевода вернитесь сюда и нажмите «Регистрация на чемпионат».</p>
         </div>
 
         <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
@@ -190,10 +190,10 @@
         </div>
 
         <div class="stack" style="margin-top:24px;gap:14px">
-          <label class="check"><input type="checkbox" id="agree"> <span>Я прочитала и принимаю <a href="terms.html" target="_blank">правила конкурса</a> и <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
+          <label class="check"><input type="checkbox" id="agree"> <span>Я прочитала и принимаю <a href="terms.html" target="_blank">правила чемпионата</a> и <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
           <label class="check"><input type="checkbox"> <span>Я подтверждаю, что отправляемые работы выполнены мной и что модель дала согласие на публикацию фотографий.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Назад</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Регистрация на конкурс <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Назад</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Регистрация на чемпионат <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -212,7 +212,7 @@
     <aside class="panel gold sum sticky" id="sum" aria-label="Сводка заказа">
       <h3>Итого</h3>
       <div class="hr" style="margin-block:14px 0"></div>
-      <div class="ln"><span>Категории</span><span class="cats" id="sCats"><span class="muted">Пока не выбраны</span></span></div>
+      <div class="ln"><span>Номинации</span><span class="cats" id="sCats"><span class="muted">Пока не выбраны</span></span></div>
       <div class="ln"><span>Уровень</span><span id="sLvl">Юниор</span></div>
       <div class="tot"><span class="muted">К оплате</span><b id="sTot">0 <small>₪</small></b></div>
       <div class="was" id="sWas"></div>
@@ -251,7 +251,7 @@
  function upd(){var s=names(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
   document.getElementById('catCount').textContent='Выбрано: '+n;
-  document.getElementById('limit').textContent=n>=3?'Выбран максимум: три категории.':'';
+  document.getElementById('limit').textContent=n>=3?'Выбран максимум: три номинации.':'';
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">Пока не выбраны</span>';
   var lr=f.querySelector('input[name=level]:checked'),lk=lr.value,lv=lr.dataset.n;document.getElementById('sLvl').textContent=lv;
   var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lk;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
@@ -265,7 +265,7 @@
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'Оплата через Bit ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения.':'Банковский перевод ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'Оплата через Bit ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.':'Банковский перевод ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
@@ -274,9 +274,9 @@ if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventLi
   scrollTo({top:document.querySelector('.reg').offsetTop-100,behavior:'smooth'})}
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-next]')){
-   if(step===1&&!sel().length){document.getElementById('limit').textContent='Выберите хотя бы одну категорию.';return}
+   if(step===1&&!sel().length){document.getElementById('limit').textContent='Выберите хотя бы одну номинацию.';return}
    if(step===2){var bad=['fn','ln','em','tel','pw'].map(function(i){return document.getElementById(i)}).filter(function(x){var v=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()))||(x.id==='pw'&&x.value.length<8);x.classList.toggle('err',v);x.setAttribute('aria-invalid',v);return v});var phI=document.getElementById('ph'),noPh=!phI.files.length;document.getElementById('phPrev').classList.toggle('err',noPh);if(bad.length||noPh){toast(bad.length?(bad[0].id==='pw'?'Пароль должен быть не короче 8 символов':'Заполните обязательные поля'):'Загрузите фото');(bad[0]||phI).focus();return}}
-   if(step===3&&!document.getElementById('agree').checked){toast('Примите правила конкурса');return}
+   if(step===3&&!document.getElementById('agree').checked){toast('Примите правила чемпионата');return}
    if(step===3){var pv=f.querySelector('input[name=pm]:checked').value;pay={m:pv,s:pv==='card'?'paid':'pending'};saveMe()}
    go(step+1)}
   if(e.target.closest('[data-prev]'))go(step-1)});
