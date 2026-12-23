@@ -78,13 +78,13 @@
 #ph:focus-visible+.muted,.ph-up:focus-within .ph-btn{outline:2px solid var(--gold-hi);outline-offset:3px}
 .ph-prev.err{border-color:#e7837a;box-shadow:0 0 0 3px rgba(231,131,122,.18)}.input.err{border-color:#e7837a!important;box-shadow:0 0 0 3px rgba(231,131,122,.18)}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=6"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="public" data-page="register.html" data-hdr-mini>
 <main id="main">
 <section class="ph-sec center wrap">
   <h1 class="rv" style="margin-top:0">Ваша сцена <span class="gd">начинается здесь.</span></h1>
-  <p class="lead rv" style="--d:.08s">Три коротких шага: выберите номинации и уровень, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером.</p>
+  <p class="lead rv" style="--d:.08s">Три коротких шага: выберите категории и уровень, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером.</p>
 </section>
 
 <section class="reg wrap">
@@ -97,12 +97,12 @@
       <!-- STEP 1 -->
       <div class="pane" data-step="1">
         <h2>В чём вы участвуете?</h2>
-        <p class="sub">Можно выбрать до трёх номинаций. Цена зависит от их количества.</p>
+        <p class="sub">Можно выбрать до трёх категорий. Цена зависит от их количества.</p>
         <div class="blk" style="margin-top:26px">
-          <div class="blk-hd"><h3>Номинации</h3><span id="catCount">Выбрано: 0</span></div>
+          <div class="blk-hd"><h3>Категории</h3><span id="catCount">Выбрано: 0</span></div>
           <div class="opts c5" id="cats">
             <label class="opt cat"><input type="checkbox" name="cat" value="lips" data-n="Губы"><span class="in"><span class="pic"><img src="../img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">Губы</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="Айлайнер"><span class="in"><span class="pic"><img src="../img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">Айлайнер</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="Стрелка с растушёвкой"><span class="in"><span class="pic"><img src="../img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">Стрелка с растушёвкой</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="powder" data-n="Пудровые брови"><span class="in"><span class="pic"><img src="../img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">Пудровые брови</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="micro" data-n="Микроблейдинг"><span class="in"><span class="pic"><img src="../img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">Микроблейдинг</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="hyper" data-n="Волосковая техника"><span class="in"><span class="pic"><img src="../img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">Волосковая техника</span><span class="tick"></span></span></label>
@@ -110,7 +110,7 @@
           <p class="limit" id="limit" aria-live="polite"></p>
         </div>
         <div class="blk">
-          <div class="blk-hd"><h3>Уровень</h3><span>Один уровень для всех номинаций</span></div>
+          <div class="blk-hd"><h3>Уровень</h3><span>Один уровень для всех категорий</span></div>
           <div class="opts c2">
             <label class="opt"><input type="radio" name="level" value="junior" data-n="Юниор" checked><span class="in"><span class="t">Юниор</span><span class="d">Опыт до 3 лет</span><span class="tick"></span></span></label>
             <label class="opt"><input type="radio" name="level" value="master" data-n="Мастер"><span class="in"><span class="t">Мастер</span><span class="d">Опыт более 3 лет, работы продвинутого уровня</span><span class="tick"></span></span></label>
@@ -212,7 +212,7 @@
     <aside class="panel gold sum sticky" id="sum" aria-label="Сводка заказа">
       <h3>Итого</h3>
       <div class="hr" style="margin-block:14px 0"></div>
-      <div class="ln"><span>Номинации</span><span class="cats" id="sCats"><span class="muted">Пока не выбраны</span></span></div>
+      <div class="ln"><span>Категории</span><span class="cats" id="sCats"><span class="muted">Пока не выбраны</span></span></div>
       <div class="ln"><span>Уровень</span><span id="sLvl">Юниор</span></div>
       <div class="tot"><span class="muted">К оплате</span><b id="sTot">0 <small>₪</small></b></div>
       <div class="was" id="sWas"></div>
@@ -251,7 +251,7 @@
  function upd(){var s=names(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
   document.getElementById('catCount').textContent='Выбрано: '+n;
-  document.getElementById('limit').textContent=n>=3?'Выбран максимум: три номинации.':'';
+  document.getElementById('limit').textContent=n>=3?'Выбран максимум: три категории.':'';
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">Пока не выбраны</span>';
   var lr=f.querySelector('input[name=level]:checked'),lk=lr.value,lv=lr.dataset.n;document.getElementById('sLvl').textContent=lv;
   var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lk;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
@@ -274,7 +274,7 @@ if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventLi
   scrollTo({top:document.querySelector('.reg').offsetTop-100,behavior:'smooth'})}
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-next]')){
-   if(step===1&&!sel().length){document.getElementById('limit').textContent='Выберите хотя бы одну номинацию.';return}
+   if(step===1&&!sel().length){document.getElementById('limit').textContent='Выберите хотя бы одну категорию.';return}
    if(step===2){var bad=['fn','ln','em','tel','pw'].map(function(i){return document.getElementById(i)}).filter(function(x){var v=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()))||(x.id==='pw'&&x.value.length<8);x.classList.toggle('err',v);x.setAttribute('aria-invalid',v);return v});var phI=document.getElementById('ph'),noPh=!phI.files.length;document.getElementById('phPrev').classList.toggle('err',noPh);if(bad.length||noPh){toast(bad.length?(bad[0].id==='pw'?'Пароль должен быть не короче 8 символов':'Заполните обязательные поля'):'Загрузите фото');(bad[0]||phI).focus();return}}
    if(step===3&&!document.getElementById('agree').checked){toast('Примите правила чемпионата');return}
    if(step===3){var pv=f.querySelector('input[name=pm]:checked').value;pay={m:pv,s:pv==='card'?'paid':'pending'};saveMe()}

@@ -53,7 +53,7 @@
 @media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.payc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.payc small{color:var(--mute-d,#AEB6CC);font-size:13px}</style>
-<link rel="stylesheet" href="../assets/ltr.css?v=5"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=6"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="admin" data-page="admin.html">
 <main id="main">
@@ -85,7 +85,7 @@
     </div>
     <div class="row" id="flt">
       <label class="search"><span class="vh">Поиск</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" placeholder="Имя, почта или номер" id="q"></label>
-      <select class="select" aria-label="Номинация" id="fc"><option value="">Все номинации</option></select>
+      <select class="select" aria-label="Категория" id="fc"><option value="">Все категории</option></select>
       <select class="select" aria-label="Уровень" id="fl"><option value="">Все уровни</option></select>
     </div>
   </div>
@@ -93,7 +93,7 @@
   <div id="t1" class="panel" style="padding:0">
     <div class="tbl-wrap" style="box-shadow:none">
       <table class="tbl">
-        <thead><tr><th>Номер</th><th>Участница</th><th>Страна</th><th>Уровень</th><th>Номинации</th><th>Работы</th><th>Оплата</th><th>Отображение</th><th></th></tr></thead>
+        <thead><tr><th>Номер</th><th>Участница</th><th>Страна</th><th>Уровень</th><th>Категории</th><th>Работы</th><th>Оплата</th><th>Отображение</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -105,12 +105,12 @@
 
   <div id="t3" hidden>
     <div class="jgrid">
-      <div class="panel"><h2 style="font-size:24px">Судьи</h2><p class="muted small" style="margin-top:6px">Каждая судья видит и оценивает только работы своих номинаций.</p><div id="jList"></div></div>
+      <div class="panel"><h2 style="font-size:24px">Судьи</h2><p class="muted small" style="margin-top:6px">Каждая судья видит и оценивает только работы своих категорий.</p><div id="jList"></div></div>
       <form class="panel gold" id="jForm" novalidate onsubmit="return false">
         <h2 style="font-size:24px" id="jfT">Добавить судью</h2>
         <div class="field"><label for="jn">Полное имя</label><input class="input" id="jn" autocomplete="off"></div>
         <div class="field"><label for="je">Эл. почта</label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">С этой почтой она входит в раздел судей.</span></div>
-        <fieldset class="field" id="jc"><legend class="lab">Номинации для судейства</legend></fieldset>
+        <fieldset class="field" id="jc"><legend class="lab">Категории для судейства</legend></fieldset>
         <div class="row" style="gap:10px"><button class="btn btn-gold btn-sm" style="flex:1" id="jSave">Добавить</button><button type="button" class="btn btn-line btn-sm" id="jCancel" hidden>Отмена</button></div>
       </form>
     </div>
@@ -192,7 +192,7 @@ $('doFix').addEventListener('click',function(){var t=[].filter.call(document.que
 
 $('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('tr').dataset.id),ph=okImg(m.photo);
  $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
- var rows=[['Эл. почта',esc(m.em),1],['Телефон',esc(m.tel),1],['Страна',CN[m.cn]],['Уровень',LVL[m.lv]],['Стаж',YR[m.yrs]],['Номинации',m.cats.map(function(c){return CAT[c]}).join(', ')],['Инстаграм / сайт',esc(m.ig),1],['Отображение',DS[m.disp]],['Псевдоним для результатов',esc(m.nick)],['Дата регистрации',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Сумма',money(amount(m))],['Оплата',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Оплачено':'Ожидает')]];
+ var rows=[['Эл. почта',esc(m.em),1],['Телефон',esc(m.tel),1],['Страна',CN[m.cn]],['Уровень',LVL[m.lv]],['Стаж',YR[m.yrs]],['Категории',m.cats.map(function(c){return CAT[c]}).join(', ')],['Инстаграм / сайт',esc(m.ig),1],['Отображение',DS[m.disp]],['Псевдоним для результатов',esc(m.nick)],['Дата регистрации',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Сумма',money(amount(m))],['Оплата',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Оплачено':'Ожидает')]];
  $('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">Не заполнено</span>')+'</dd>'}).join('');
  $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span></div>'}).join('');mailTo(m)});
 function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
@@ -201,7 +201,7 @@ $('msg').addEventListener('input',function(){var m=by($('dwSer').textContent);if
 function jform(j){EDIT=j?j.id:0;$('jn').value=j?j.name:'';$('je').value=j?j.email:'';document.querySelectorAll('#jc input').forEach(function(i){i.checked=!!j&&j.cats.indexOf(i.value)>-1});$('jfT').textContent=j?'Изменить данные судьи':'Добавить судью';$('jSave').textContent=j?'Сохранить':'Добавить';$('jCancel').hidden=!j;['jn','je'].forEach(function(i){$(i).classList.remove('err')})}
 $('jForm').addEventListener('submit',function(){var n=$('jn').value.trim(),em=$('je').value.trim().toLowerCase(),c=[].filter.call(document.querySelectorAll('#jc input'),function(i){return i.checked}).map(function(i){return i.value}),l=judges(),okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
  $('jn').classList.toggle('err',!n);$('je').classList.toggle('err',!okE);
- if(!n||!okE){toast('Введите имя и корректную эл. почту');return}if(!c.length){toast('Выберите хотя бы одну номинацию');return}
+ if(!n||!okE){toast('Введите имя и корректную эл. почту');return}if(!c.length){toast('Выберите хотя бы одну категорию');return}
  if(l.some(function(j){return j.email===em&&j.id!==EDIT})){toast('Судья с такой почтой уже есть');return}
  if(EDIT)l=l.map(function(j){return j.id===EDIT?{id:EDIT,name:n,email:em,cats:c}:j});else{var id=jget('ep_jseq',0)+1;jset('ep_jseq',id);l.push({id:id,name:n,email:em,cats:c})}
  jset('ep_judges',l);toast(EDIT?'Данные сохранены':'Судья добавлена');jform();draw()});
@@ -212,7 +212,7 @@ $('jList').addEventListener('click',function(e){var r=e.target.closest('[data-j]
  else if(x){jset('ep_judges',judges().filter(function(y){return y.id!==id}));if(EDIT===id)jform();draw();toast('Судья удалена')}});
 
 $('csv').addEventListener('click',function(){if(!R.length){toast('Пока нечего выгружать');return}
- var T=[['Номер','Имя','Фамилия','Эл. почта','Телефон','Страна','Уровень','Стаж','Номинации','Инстаграм / сайт','Отображение','Псевдоним для результатов','Дата регистрации','Сумма','Способ оплаты','Оплата','Отправлено работ']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'Оплачено':'Ожидает',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));
+ var T=[['Номер','Имя','Фамилия','Эл. почта','Телефон','Страна','Уровень','Стаж','Категории','Инстаграм / сайт','Отображение','Псевдоним для результатов','Дата регистрации','Сумма','Способ оплаты','Оплата','Отправлено работ']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'Оплачено':'Ожидает',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));
  var t='\ufeff'+T.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n'),a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='elite-pmu-registrations.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});
 })();
