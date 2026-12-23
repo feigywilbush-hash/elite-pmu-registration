@@ -333,3 +333,6 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;line-height:1.6;re
 
 .hdr .login{width:40px;height:40px;display:grid;place-items:center;color:var(--gold-hi);border-radius:50%;transition:color .3s}.hdr .login:hover{color:#fff}.hdr .login svg{width:28px;height:28px}
 body[data-hdr-mini] .hdr .lang{display:flex!important}
+/* Bit brand colors (Aqua, Spray, Cyprus) */
+.btn-bit{background:#18FFFF;color:#00353B;box-shadow:0 14px 30px -14px rgba(24,255,255,.55)}
+.btn-bit:hover{background:#80DEEA}

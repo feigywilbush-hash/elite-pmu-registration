@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to your personal area | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=3"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.auth{min-height:calc(100vh - 84px - 80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:max(30px,5vw);padding-block:max(50px,5vw)}
+.auth-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:520px}
+.auth-art::before{content:"";position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,91,224,.45),rgba(42,91,224,.12) 55%,transparent 75%);filter:blur(10px)}
+.auth-art img{position:relative;width:min(440px,80%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 70px rgba(243,223,168,.18));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.auth-art .cap{position:absolute;bottom:4%;inset-inline:0;text-align:center;font-size:14px;letter-spacing:.2em;color:var(--gold-hi)}
+.card{max-width:520px;width:100%;justify-self:center}
+.card h1{font-size:max(40px,3.4vw)}
+.card .sub{color:var(--mute-dk);margin-top:12px}
+.card form{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.card .row.between a{font-size:14px;color:var(--gold-hi)}
+.code{display:flex;gap:10px;direction:ltr;justify-content:center}
+.code input{width:56px;height:64px;text-align:center;font-size:26px;font-weight:700;padding:0}
+.alt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk);font-size:15px;color:var(--mute-dk);text-align:center}
+.alt a{color:var(--gold-hi);font-weight:700}
+.roles{margin-top:30px}
+.roles p{font-size:13px;color:var(--mute-dk);margin-bottom:10px;text-align:center}
+.roles .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roles .opt .in{padding:12px;align-items:center;text-align:center}
+.roles .opt .t{font-size:15px}
+@media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth-art{display:none}}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2">
+</head>
+<body data-role="public" data-page="login.html">
+<main id="main" class="wrap">
+  <div class="auth">
+    <div class="panel gold card rv">
+      <span class="kicker">Personal area</span>
+      <h1 style="margin-top:14px">Welcome.</h1>
+      <p class="sub">Sign in with the email you registered with. We will send you a one-time code, no passwords.</p>
+
+      <form id="f1" onsubmit="return false">
+        <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" placeholder="name@email.com"></div>
+        <button class="btn btn-gold btn-block" id="send">Send sign-in code <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+
+      <form id="f2" onsubmit="return false" hidden>
+        <div class="field"><span class="lab" id="codeL">The code we emailed you</span>
+          <div class="code" role="group" aria-labelledby="codeL"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 1"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 2"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 3"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 4"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 5"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 6"></div>
+        </div>
+        <a class="btn btn-gold btn-block" id="enter" href="account.html">Sign in</a>
+        <div class="row between"><button type="button" class="btn-ghost" style="padding:0;height:auto" id="back">Change email</button><a href="#" data-toast="We sent a new code">Send again</a></div>
+      </form>
+
+      <div class="roles">
+        <p>One sign-in for everyone. The system recognizes whether you are a contestant, a judge or a manager. For the demo:</p>
+        <div class="opts" id="roles">
+          <label class="opt"><input type="radio" name="r" value="account.html" checked><span class="in"><span class="t">Contestant</span></span></label>
+          <label class="opt"><input type="radio" name="r" value="judge.html"><span class="in"><span class="t">Judge</span></span></label>
+          <label class="opt"><input type="radio" name="r" value="admin.html"><span class="in"><span class="t">Manager</span></span></label>
+        </div>
+      </div>
+
+      <div class="alt">Not registered yet? <a href="register.html">Register for the competition</a></div>
+    </div>
+    <div class="auth-art" aria-hidden="true"><img src="../img/cup-client.webp?v=2" alt=""><span class="cap">ELITE PMU · 2027</span></div>
+  </div>
+</main>
+<script src="../assets/app.en.js?v=6"></script>
+<script>
+(function(){var f1=document.getElementById('f1'),f2=document.getElementById('f2'),en=document.getElementById('enter');
+document.getElementById('send').addEventListener('click',function(){f1.hidden=true;f2.hidden=false;f2.querySelector('input').focus()});
+document.getElementById('back').addEventListener('click',function(){f2.hidden=true;f1.hidden=false});
+var ins=f2.querySelectorAll('.code input');ins.forEach(function(i,k){i.addEventListener('input',function(){if(i.value&&ins[k+1])ins[k+1].focus()});i.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!i.value&&ins[k-1])ins[k-1].focus()})});
+document.getElementById('roles').addEventListener('change',function(e){en.href=e.target.value});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Управление конкурсом | Elite PMU</title>
+<script src="../assets/a11y.ru.js?v=3"></script>
+<link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .row{gap:8px}
+.search{position:relative;width:min(320px,100%)}
+.search .input{height:46px;padding-inline-start:44px}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute-dk)}
+.toolbar .select{height:46px;width:auto}
+.tbl .cats{display:flex;gap:5px;flex-wrap:wrap}
+.tbl .chip{height:24px;font-size:12px;padding-inline:9px}
+.mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute-dk)}
+.mini .bar{width:70px}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.qcard{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r);background:rgba(15,29,66,.8);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.qcard .pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.qcard .pics img{width:100%;height:100%;object-fit:cover}
+.qcard .pics img:first-child{grid-row:1/3}
+.qcard .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qcard .hd b{font-family:var(--display);font-size:22px;direction:ltr;color:var(--gold-hi)}
+.qcard .hd span{font-size:13px;color:var(--mute-dk)}
+.qcard .chk{display:flex;flex-wrap:wrap;gap:6px}
+.qcard .acts{display:flex;gap:8px}
+.qcard .acts .btn{flex:1}
+.drawer h2{font-size:30px;margin-top:6px}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;font-size:15px;margin-top:18px}
+.dl dt{color:var(--mute-dk)}
+.dl dd{margin:0}
+.dw-work{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dk)}
+.dw-work img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.dw-work b{display:block}
+.dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
+@media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+</head>
+<body data-role="admin" data-page="admin.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="ph-row">
+    <div>
+      <span class="kicker">Управление · Elite PMU 2027</span>
+      <h1 class="rv">За <span class="gd">кулисами.</span></h1>
+      <p class="lead rv" style="--d:.08s">Все участницы и работы в одном месте: просмотр данных и работ, одобрение и открытие форм для исправления.</p>
+    </div>
+    <div class="row rv" style="--d:.12s"><button class="btn btn-line btn-sm" data-toast="Файл скачан (демо)">Экспорт в Excel</button><a class="btn btn-gold btn-sm" href="admin-results.html">К результатам</a></div>
+  </div>
+</section>
+
+<section class="wrap sec-gap">
+  <div class="stats rv" style="margin-bottom:28px">
+    <div class="stat hl"><span class="l">Зарегистрировано</span><div class="v">148</div><div class="s">+12 за неделю</div></div>
+    <div class="stat"><span class="l">Доход</span><div class="v">₪118K</div></div>
+    <div class="stat"><span class="l">Отправлено работ</span><div class="v">212<span class="muted" style="font-size:.45em">/344</span></div></div>
+    <div class="stat"><span class="l">Ожидают одобрения</span><div class="v" style="color:var(--warn)">23</div></div>
+    <div class="stat"><span class="l">На исправлении</span><div class="v">6</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" data-tabs>
+      <button role="tab" aria-selected="true" aria-controls="t1">Участницы <span class="n">148</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t2">Работы на проверку <span class="n">23</span></button>
+    </div>
+    <div class="row">
+      <label class="search"><span class="vh">Поиск</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" placeholder="Имя, почта или номер" id="q"></label>
+      <select class="select" aria-label="Категория"><option>Все категории</option><option>Губы</option><option>Айлайнер</option><option>Пудровые брови</option><option>Микроблейдинг</option><option>Волосковая техника</option></select>
+      <select class="select" aria-label="Уровень"><option>Все уровни</option><option>Юниор</option><option>Мастер</option></select>
+    </div>
+  </div>
+
+  <div id="t1" class="panel" style="padding:0">
+    <div class="tbl-wrap" style="box-shadow:none">
+      <table class="tbl">
+        <thead><tr><th>Номер</th><th>Участница</th><th>Страна</th><th>Уровень</th><th>Категории</th><th>Работы</th><th>Оплата</th><th>Отображение</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="t2" hidden>
+    <div class="queue" id="queue"></div>
+  </div>
+</section>
+</main>
+
+<aside class="drawer" id="dw" aria-label="Данные участницы">
+  <button class="close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="kicker" id="dwSer">EP-27-0148</span>
+  <h2 id="dwName">Дана Леви</h2>
+  <dl class="dl">
+    <dt>Эл. почта</dt><dd dir="ltr" style="text-align:left">dana@example.com</dd>
+    <dt>Телефон</dt><dd dir="ltr" style="text-align:left">050-000-0000</dd>
+    <dt>Страна</dt><dd>Израиль</dd>
+    <dt>Уровень</dt><dd>Юниор · 1–3 года</dd>
+    <dt>Отображение</dt><dd>Псевдоним: Studio Dana</dd>
+    <dt>Оплата</dt><dd>₪1,100 · 12.01.27 · <a href="#" style="color:var(--gold-hi)">Счёт</a></dd>
+  </dl>
+  <div class="hr"></div>
+  <h3 style="font-size:20px">Работы</h3>
+  <div class="dw-work"><img src="../img/real-lips.webp?v=21" alt=""><div><b>Губы</b><span class="small muted">Отправлена 02.02.27</span></div><span class="badge ok">Одобрена</span></div>
+  <div class="dw-work"><img src="../img/real-liner.webp?v=21" alt=""><div><b>Айлайнер</b><span class="small muted">Открыта для исправления 05.02.27</span></div><span class="badge warn">Исправляется</span></div>
+  <div class="dw-work"><span class="empty"></span><div><b>Пудровые брови</b><span class="small muted">Ещё не отправлена</span></div><span class="badge idle">Нет работы</span></div>
+  <div class="field" style="margin-top:22px"><label for="msg">Сообщение участнице</label><textarea class="input" id="msg" placeholder="Что нужно исправить?"></textarea></div>
+  <div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-toast="Форма открыта, участница получила письмо" style="flex:1">Открыть форму для исправления</button><button class="btn btn-gold btn-sm" data-toast="Письмо отправлено" style="flex:1">Отправить письмо</button></div>
+</aside>
+
+<div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
+  <div class="box panel gold">
+    <h2 id="fixT" style="font-size:26px">Открыть для исправления</h2>
+    <p class="muted small" style="margin-top:6px">Участница получит письмо и сможет менять фото до повторного одобрения.</p>
+    <div class="opts" style="margin-top:18px;gap:8px">
+      <label class="check"><input type="checkbox" checked> <span>Не хватает фото или ракурса</span></label>
+      <label class="check"><input type="checkbox"> <span>Фото нечёткое или тёмное</span></label>
+      <label class="check"><input type="checkbox"> <span>Виден фильтр или обработка</span></label>
+      <label class="check"><input type="checkbox"> <span>Есть опознавательные данные (логотип, имя)</span></label>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="fx">Комментарий</label><textarea class="input" id="fx" style="min-height:90px">Не хватает фото «после» при дневном свете.</textarea></div>
+    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Отмена</button><button class="btn btn-gold btn-sm" data-close data-toast="Открыто для исправления, письмо отправлено" style="flex:1">Открыть и отправить</button></div>
+  </div>
+</div>
+<script src="../assets/app.ru.js?v=6"></script>
+<script>
+(function(){
+var P=[['EP-27-0148','Дана Леви','Израиль','Юниор',['Губы','Айлайнер','Пудровые брови'],[1,1,0],'Оплачено','Псевдоним'],
+['EP-27-0147','Anna Petrova','Россия','Мастер',['Микроблейдинг','Волосковая техника'],[2,0,0],'Оплачено','Полное имя'],
+['EP-27-0146','Михаль Коэн','Израиль','Мастер',['Губы'],[1,0,0],'Оплачено','Полное имя'],
+['EP-27-0145','Olena Koval','Украина','Юниор',['Айлайнер','Пудровые брови'],[0,0,1],'Оплачено','Анонимно'],
+['EP-27-0144','Рахель Авраам','Израиль','Юниор',['Пудровые брови'],[0,0,0],'Ожидает','Полное имя'],
+['EP-27-0143','Sarah Miller','США','Мастер',['Волосковая техника','Губы','Айлайнер'],[3,0,0],'Оплачено','Псевдоним'],
+['EP-27-0142','Ноа Битон','Израиль','Юниор',['Микроблейдинг'],[0,1,0],'Оплачено','Полное имя'],
+['EP-27-0141','Irina Sokol','Россия','Мастер',['Губы','Пудровые брови'],[1,1,0],'Оплачено','Анонимно']];
+document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
+ var st=fix?'<span class="badge warn">Исправляется</span>':pend?'<span class="badge gold">'+pend+' на проверку</span>':'';
+ return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Оплачено'?'<span class="badge ok">Оплачено</span>':'<span class="badge bad">Ожидает</span>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Данные</button></div></td></tr>'}).join('');
+var Q=[['#1031','Губы','Мастер','real-lips',[1,1,1,1]],['#1038','Айлайнер','Юниор','real-liner',[1,1,1,0]],['#1045','Пудровые брови','Юниор','real-powder',[1,1,1,1]],['#1052','Микроблейдинг','Мастер','real-micro',[1,1,1,1]],['#1059','Волосковая техника','Мастер','real-hyper',[1,1,1,1]],['#1066','Губы','Юниор','real-lips',[1,1,1,1]]];
+var L=['До','Анфас','Крупный план','Сбоку'];
+document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="../img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">На исправление</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="Работа одобрена и передана судьям">Одобрить</button></div></article>'}).join('');
+document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;document.getElementById('dwSer').textContent=tr.cells[0].textContent;document.getElementById('dwName').textContent=tr.querySelector('.person div').firstChild.textContent});
+document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competition registration | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=3"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.reg{padding-bottom:max(80px,7vw)}
+.reg .stepper{margin:0 auto max(34px,3vw);max-width:760px}
+.pane[hidden]{display:none}
+.pane h2{font-size:var(--t-h2)}
+.pane .sub{color:var(--mute-dk);margin-top:8px;font-size:15px}
+.blk+.blk{margin-top:34px}.form-grid+.blk{margin-top:44px}@media (max-width:760px){.form-grid+.blk{margin-top:36px}}
+.blk-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.blk-hd h3{font-size:20px}
+.blk-hd span{font-size:14px;color:var(--mute-dk)}
+.cat .pic{aspect-ratio:1/1}
+.cat .t{font-size:16px}
+.nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line-dk)}
+.sum h3{font-size:22px}
+.sum .ln{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-dk);font-size:15px}
+.sum .ln span:first-child{color:var(--mute-dk)}
+.sum .cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sum .tot{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px}
+.sum .tot b{font-family:var(--display);font-size:36px;line-height:1}
+.sum .tot b small{font-size:.55em}
+.sum .was{font-size:14px;color:var(--mute-dk);text-align:end}
+.sum .eb{margin-top:16px;font-size:13px;color:var(--gold-hi);display:flex;gap:8px;align-items:center}
+.sum .eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.nick[hidden]{display:none}
+.pay-box[data-pm=bit] .bank{grid-template-columns:80px minmax(0,1fr)}.pay-box[data-pm=bit] .bank dd{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.cp{all:unset;cursor:pointer;font-size:12.5px;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+.bit-open{margin-top:14px;width:100%}
+.bit-open[hidden]{display:none}
+#yrs option:disabled{color:rgba(255,255,255,.35)}
+.yrs-hint{display:block;margin-top:6px;font-size:13px}
+.nav-first{justify-content:flex-end}
+.m-next{display:none}
+@media (max-width:760px){
+.pane .nav-btns [data-next]{display:none}
+.pane[data-step="1"] .nav-btns{display:none}
+.pane .nav-btns{justify-content:flex-start}
+.m-next{display:block}.m-next[hidden]{display:none}
+.m-next .btn{width:100%}
+}
+
+.ln-disp{align-items:center;flex-wrap:wrap}.ln-disp>span{white-space:nowrap}
+.seg button{white-space:nowrap}
+@media (max-width:760px){.ln-disp .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.ln-disp .seg button{text-align:center;padding:8px 6px}}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-gd)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:13.5px;color:var(--mute-dk);transition:background .25s,color .25s}
+.seg button:hover{color:#fff}
+.seg button[aria-checked="true"]{background:var(--gold-grad);color:var(--ink);font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+
+.pay-box{border-radius:12px;padding:20px;background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.pay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--mute-dk)}
+.pay-head .lock{display:flex;gap:8px;align-items:center;color:var(--ok)}
+.pm-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--line-gd);margin-bottom:6px}
+.pm-ic svg{width:22px;height:22px}
+.pm-ic.bit{font-weight:700;font-size:15px;letter-spacing:.02em;font-family:system-ui,sans-serif}
+.bank{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;margin:0;font-size:15px}
+.bank dt{color:var(--mute-dk)}
+.bank dd{margin:0;font-weight:700}
+.done-wrap{text-align:center;max-width:680px;margin-inline:auto;padding-block:20px}
+.done-wrap .trophy{width:140px;margin:0 auto 10px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.done-wrap h2{font-size:max(40px,3.6vw)}
+.done-wrap .placard{max-width:360px;margin:30px auto 0;text-align:center}
+.done-wrap .placard .big{text-align:center}
+.done-wrap .row{justify-content:center;margin-top:30px}
+.limit{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px}
+@media (max-width:760px){.sum .tot b{font-size:32px}.nav-btns .btn{flex:none;padding-inline:22px}.nav-btns .btn-gold{flex:1}.opts.pm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pm .opt .in{padding:12px 8px;align-items:center;text-align:center}.pm .opt .d{display:none}.pm .opt .t{font-size:14px}.pm .opt .tick{top:8px;inset-inline-end:8px;width:18px;height:18px}.pm-ic{margin-bottom:2px}}
+.ph-up{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ph-prev{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;color:rgba(233,196,111,.7);background:rgba(255,255,255,.04);border:1px solid rgba(233,196,111,.35)}.ph-prev img{width:100%;height:100%;object-fit:cover}.ph-btn{cursor:pointer;height:44px;padding-inline:22px}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ph:focus-visible+.muted,.ph-up:focus-within .ph-btn{outline:2px solid var(--gold-hi);outline-offset:3px}
+.ph-prev.err{border-color:#e7837a;box-shadow:0 0 0 3px rgba(231,131,122,.18)}.input.err{border-color:#e7837a!important;box-shadow:0 0 0 3px rgba(231,131,122,.18)}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2">
+</head>
+<body data-role="public" data-page="register.html" data-hdr-mini>
+<main id="main">
+<section class="ph-sec center wrap">
+  <h1 class="rv" style="margin-top:0">Your stage <span class="gd">starts here.</span></h1>
+  <p class="lead rv" style="--d:.08s">Three short steps: choose categories and a level, fill in your details and pay. Right after payment, your personal area opens with a serial number.</p>
+</section>
+
+<section class="reg wrap">
+  <ol class="stepper" id="stepper" aria-label="Registration steps">
+    <li class="now">Package</li><li>Details</li><li>Payment</li><li>Confirmation</li>
+  </ol>
+
+  <div class="grid-side" id="layout">
+    <form class="panel" id="regForm" novalidate>
+      <!-- STEP 1 -->
+      <div class="pane" data-step="1">
+        <h2>What will you compete in?</h2>
+        <p class="sub">You can choose up to three categories. The price depends on the number of categories.</p>
+        <div class="blk" style="margin-top:26px">
+          <div class="blk-hd"><h3>Categories</h3><span id="catCount">Selected: 0</span></div>
+          <div class="opts c5" id="cats">
+            <label class="opt cat"><input type="checkbox" name="cat" value="lips" data-n="Lip Blush"><span class="in"><span class="pic"><img src="../img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">Lip Blush</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="Smoky Eyeliner"><span class="in"><span class="pic"><img src="../img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">Smoky Eyeliner</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="powder" data-n="Powder Brows"><span class="in"><span class="pic"><img src="../img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">Powder Brows</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="micro" data-n="Microblading"><span class="in"><span class="pic"><img src="../img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">Microblading</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="hyper" data-n="Hairstrokes"><span class="in"><span class="pic"><img src="../img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">Hairstrokes</span><span class="tick"></span></span></label>
+          </div>
+          <p class="limit" id="limit" aria-live="polite"></p>
+        </div>
+        <div class="blk">
+          <div class="blk-hd"><h3>Level</h3><span>One level for all categories</span></div>
+          <div class="opts c2">
+            <label class="opt"><input type="radio" name="level" value="junior" data-n="Junior" checked><span class="in"><span class="t">Junior</span><span class="d">Up to 3 years of experience</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="level" value="master" data-n="Master"><span class="in"><span class="t">Master</span><span class="d">More than 3 years of experience, advanced work</span><span class="tick"></span></span></label>
+          </div>
+        </div>
+        <div class="nav-btns nav-first"><button type="button" class="btn btn-gold" data-next>Continue <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="pane" data-step="2" hidden>
+        <h2>Your details</h2>
+        <p class="sub">Your details stay with us only. The judges do not see them.</p>
+        <div class="form-grid" style="margin-top:26px">
+          <div class="field"><label for="fn">First name</label><input class="input" id="fn" autocomplete="given-name" required></div>
+          <div class="field"><label for="ln">Last name</label><input class="input" id="ln" autocomplete="family-name" required></div>
+          <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="tel">Phone</label><input class="input" id="tel" type="tel" dir="ltr" autocomplete="tel" required></div>
+          <div class="field"><label for="cn">Country</label><select class="select" id="cn"><option>Israel</option><option>United States</option><option>Russia</option><option>Ukraine</option><option>Other</option></select></div>
+          <div class="field"><label for="yrs">Years of experience</label><select class="select" id="yrs" aria-describedby="yrsHint"><option data-lv="junior">Less than a year</option><option data-lv="junior">1–3 years</option><option data-lv="master">3–5 years</option><option data-lv="master">More than 5 years</option></select><small class="muted yrs-hint" id="yrsHint"></small></div>
+          <div class="field full"><label for="ph">Your photo</label><div class="ph-up"><span class="ph-prev" id="phPrev" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><label class="btn btn-line ph-btn" for="ph">Upload photo</label><input id="ph" type="file" accept="image/*" class="sr-only"><span class="muted small" id="phName">JPG or PNG</span></div></div>
+          <div class="field full"><label for="ig">Instagram / website <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="ig" dir="ltr" placeholder="@studio"></div>
+        </div>
+        <div class="blk">
+          <div class="blk-hd"><h3>How will you appear in the results?</h3><span>You can change this until the results are published</span></div>
+          <div class="opts c3" id="disp">
+            <label class="opt"><input type="radio" name="disp" value="full" checked><span class="in"><span class="t">Full name</span><span class="d">Your name will appear next to your ranking</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="disp" value="nick"><span class="in"><span class="t">Nickname</span><span class="d">A business name or nickname of your choice</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="disp" value="anon"><span class="in"><span class="t">Anonymous</span><span class="d">Only the serial number will appear</span><span class="tick"></span></span></label>
+          </div>
+          <div class="field nick" id="nickF" style="margin-top:14px" hidden><label for="nick">Nickname to display</label><input class="input" id="nick" placeholder="For example: Studio Dana"></div>
+        </div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Back</button><button type="button" class="btn btn-gold" data-next>Payment <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="pane" data-step="3" hidden>
+        <h2>Secure payment</h2>
+        <p class="sub">After payment you will receive a confirmation email, an invoice and access to your personal area.</p>
+        <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Payment method">
+          <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">Credit card</span><span class="d">Immediate confirmation</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Immediate confirmation</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">Bank transfer</span><span class="d">Confirmed within one business day</span><span class="tick"></span></span></label>
+        </div>
+
+        <div class="pay-box" data-pm="card" style="margin-top:16px">
+          <div class="pay-head"><span>Credit card · <span class="ph">[payment provider]</span></span><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure connection</span></div>
+          <div class="form-grid">
+            <div class="field full"><label for="cc">Card number</label><input class="input" id="cc" inputmode="numeric" dir="ltr" placeholder="0000 0000 0000 0000" autocomplete="cc-number"></div>
+            <div class="field"><label for="exp">Expiry date</label><input class="input" id="exp" dir="ltr" placeholder="MM/YY" autocomplete="cc-exp"></div>
+            <div class="field"><label for="cvv">CVV</label><input class="input" id="cvv" inputmode="numeric" dir="ltr" placeholder="123" autocomplete="cc-csc"></div>
+            <div class="field full"><label for="tz">Cardholder's ID number</label><input class="input" id="tz" inputmode="numeric" dir="ltr"></div>
+          </div>
+        </div>
+
+        <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
+          <div class="pay-head"><span>Pay with Bit</span></div>
+          <dl class="bank">
+            <dt>Send to</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">Copy</button></dd>
+            <dt>Amount</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">Copy</button></dd>
+          </dl>
+          <a class="btn btn-bit bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">Pay with Bit <span id="bitBtnAmt">0 ₪</span></a>
+          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">The button copies the number and opens Bit. Paste the number there, type the amount, and write your full name in the note. After the transfer, come back here and click "Register for the competition".</p>
+        </div>
+
+        <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
+          <div class="pay-head"><span>Transfer details</span></div>
+          <dl class="bank">
+            <dt>Bank</dt><dd>Mercantile (17)</dd>
+            <dt>Branch</dt><dd>732</dd>
+            <dt>Account</dt><dd>75977</dd>
+            <dt>Account name</dt><dd>Tzofia and Ariel Yadai</dd>
+            <dt>Amount</dt><dd id="bankAmt">500 ₪</dd>
+          </dl>
+          <div class="field" style="margin-top:16px"><span class="lab">Proof of transfer</span><label class="drop" style="aspect-ratio:auto;min-height:110px"><input type="file" accept="image/*,.pdf" aria-label="Upload proof of transfer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Upload a photo of the proof of transfer</b>You can also send it later from your personal area</label></div>
+          <p class="small muted" style="margin-top:12px">Your registration is saved immediately. Submitting works opens after we confirm the transfer, within one business day.</p>
+        </div>
+
+        <div class="stack" style="margin-top:24px;gap:14px">
+          <label class="check"><input type="checkbox" id="agree"> <span>I have read and agree to the <a href="terms.html" target="_blank">competition terms</a> and the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+          <label class="check"><input type="checkbox"> <span>I confirm that the works I submit were done by me, and that the model has approved publishing the photos.</span></label>
+        </div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Back</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Register for the competition <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="pane" data-step="4" hidden>
+        <div class="done-wrap">
+          <img class="trophy" src="../img/trophy-cut.webp" alt="">
+          <h2>You're in. <span class="gd">Good luck!</span></h2>
+          <p class="sub" style="font-size:17px;margin-top:14px">We have emailed you a confirmation and sign-in details. This is your serial number. It is the only way the judges will know your works.</p>
+          <p class="note" id="doneNote" hidden style="margin-top:22px;text-align:start">The bank transfer is awaiting confirmation. Submitting works will open within one business day.</p>
+          <div class="placard"><span class="lbl">Contestant number</span><div class="big">EP-27-0148</div><p id="doneCats">Lip Blush · Junior</p></div>
+          <div class="row"><a class="btn btn-gold" href="account.html">Go to my personal area <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="upload.html">Submission guidelines</a></div>
+        </div>
+      </div>
+    </form>
+
+    <aside class="panel gold sum sticky" id="sum" aria-label="Order summary">
+      <h3>Summary</h3>
+      <div class="hr" style="margin-block:14px 0"></div>
+      <div class="ln"><span>Categories</span><span class="cats" id="sCats"><span class="muted">None selected yet</span></span></div>
+      <div class="ln"><span>Level</span><span id="sLvl">Junior</span></div>
+      <div class="tot"><span class="muted">Payment</span><b id="sTot">0 <small>₪</small></b></div>
+      <div class="was" id="sWas"></div>
+      <div class="eb">Early registration price until 30.01.27</div>
+    </aside>
+    <div class="m-next" id="mNext"><button type="button" class="btn btn-gold" id="mNextBtn"></button></div>
+  </div>
+</section>
+</main>
+<script src="../assets/app.en.js?v=6"></script>
+<script>
+(function(){
+ var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
+ var f=document.getElementById('regForm'),panes=f.querySelectorAll('.pane'),lis=document.querySelectorAll('#stepper li');
+ var cats=f.querySelectorAll('input[name=cat]');
+ // Bit business payment link (from "Bit for business" / the clearing provider). Leave empty until the client supplies it. {amount} is replaced with the sum.
+ var BIT_LINK='';
+ document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copied')},function(){toast(t)})});
+ // Bit has no public link that pre-fills a private phone number and a sum, so the button copies the number and opens the app (or its store page).
+ document.getElementById('bitOpen').addEventListener('click',function(e){e.preventDefault();
+  var n=sel().length,ua=navigator.userAgent,store='https://play.google.com/store/apps/details?id=com.bnhp.payments.paymentsapp',url='';
+  if(BIT_LINK)url=BIT_LINK.replace('{amount}',P[n]?P[n][0]:0);
+  else if(/Android/i.test(ua))url='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bnhp.payments.paymentsapp;S.browser_fallback_url='+encodeURIComponent(store)+';end';
+  else if(/iPhone|iPad|iPod/i.test(ua))url='https://apps.apple.com/il/app/id1182007739';
+  function leave(){if(url)location.href=url}
+  var msg=url?'Number copied, opening Bit':'Number copied. Open Bit on your phone';
+  if(!navigator.clipboard){toast(msg.replace('Number copied','054-787-9961'));leave();return}
+  navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
+ function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
+ try{localStorage.removeItem('ep_works')}catch(e){} f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
+ function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
+ function names(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.dataset.n})}
+ function upd(){var s=names(),n=s.length;
+  cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
+  document.getElementById('catCount').textContent='Selected: '+n;
+  document.getElementById('limit').textContent=n>=3?'You have chosen the maximum, three categories.':'';
+  document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">None selected yet</span>';
+  var lr=f.querySelector('input[name=level]:checked'),lk=lr.value,lv=lr.dataset.n;document.getElementById('sLvl').textContent=lv;
+  var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lk;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
+  document.getElementById('yrsHint').textContent=lk==='master'?'At Master level you can choose only more than 3 years of experience.':'At Junior level you can choose only up to 3 years of experience.';
+  var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
+  document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
+  var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
+  document.getElementById('sWas').innerHTML=p?'instead of <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
+  document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
+  document.getElementById('bitBtnAmt').textContent=document.getElementById('bitAmt').textContent;
+  document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
+ f.addEventListener('change',upd);
+if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'The Bit payment is awaiting verification. Submitting works will open right after it is verified.':'The bank transfer is awaiting confirmation. Submitting works will open within one business day.'}
+ f.addEventListener('change',pm);
+ function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
+  lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
+  document.getElementById('sum').hidden=n===4;document.getElementById('layout').style.gridTemplateColumns=n===4?'minmax(0,1fr)':'';
+  if(typeof syncM==='function')syncM();
+  scrollTo({top:document.querySelector('.reg').offsetTop-100,behavior:'smooth'})}
+ f.addEventListener('click',function(e){
+  if(e.target.closest('[data-next]')){
+   if(step===1&&!sel().length){document.getElementById('limit').textContent='Please choose at least one category.';return}
+   if(step===2){var bad=['fn','ln','em','tel'].map(function(i){return document.getElementById(i)}).filter(function(x){var v=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()));x.classList.toggle('err',v);x.setAttribute('aria-invalid',v);return v});var phI=document.getElementById('ph'),noPh=!phI.files.length;document.getElementById('phPrev').classList.toggle('err',noPh);if(bad.length||noPh){toast(bad.length?'Please fill in the required fields':'Please upload a photo');(bad[0]||phI).focus();return}}
+   if(step===3&&!document.getElementById('agree').checked){toast('Please accept the terms');return}
+   go(step+1)}
+  if(e.target.closest('[data-prev]'))go(step-1)});
+
+ var mN=document.getElementById('mNext'),mB=document.getElementById('mNextBtn');
+ function syncM(){var cur=f.querySelector('.pane[data-step="'+step+'"] [data-next]');mN.hidden=!cur;if(cur){mB.innerHTML=cur.innerHTML;mB.classList.toggle('star',cur.classList.contains('star'))}}
+ mB.addEventListener('click',function(){var cur=f.querySelector('.pane[data-step="'+step+'"] [data-next]');if(cur)cur.click()});
+ f.addEventListener('change',function(){setTimeout(syncM,0)});
+ var q=+(new URLSearchParams(location.search).get('plan')||0);for(var i=0;i<Math.min(q,3);i++)cats[i].checked=true;
+ upd();pm();syncM();
+})();
+</script>
+<script>(function(){var f=document.getElementById('ph');f.addEventListener('change',function(){var x=f.files[0];if(!x)return;document.getElementById('phName').textContent=x.name;document.getElementById('phPrev').classList.remove('err');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=Math.min(im.width,im.height),z=160;c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);var u=c.toDataURL('image/jpeg',.85);document.getElementById('phPrev').innerHTML='<img alt="" src="'+u+'">';try{localStorage.setItem('ep_photo',u)}catch(e){}};im.src=r.result};r.readAsDataURL(x)})})();</script>
+</body>
+</html>

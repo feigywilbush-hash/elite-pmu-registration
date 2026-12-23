@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competition management | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=3"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .row{gap:8px}
+.search{position:relative;width:min(320px,100%)}
+.search .input{height:46px;padding-inline-start:44px}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute-dk)}
+.toolbar .select{height:46px;width:auto}
+.tbl .cats{display:flex;gap:5px;flex-wrap:wrap}
+.tbl .chip{height:24px;font-size:12px;padding-inline:9px}
+.mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute-dk)}
+.mini .bar{width:70px}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.qcard{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r);background:rgba(15,29,66,.8);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.qcard .pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.qcard .pics img{width:100%;height:100%;object-fit:cover}
+.qcard .pics img:first-child{grid-row:1/3}
+.qcard .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qcard .hd b{font-family:var(--display);font-size:22px;direction:ltr;color:var(--gold-hi)}
+.qcard .hd span{font-size:13px;color:var(--mute-dk)}
+.qcard .chk{display:flex;flex-wrap:wrap;gap:6px}
+.qcard .acts{display:flex;gap:8px}
+.qcard .acts .btn{flex:1}
+.drawer h2{font-size:30px;margin-top:6px}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;font-size:15px;margin-top:18px}
+.dl dt{color:var(--mute-dk)}
+.dl dd{margin:0}
+.dw-work{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dk)}
+.dw-work img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.dw-work b{display:block}
+.dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
+@media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2">
+</head>
+<body data-role="admin" data-page="admin.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="ph-row">
+    <div>
+      <span class="kicker">Management · Elite PMU 2027</span>
+      <h1 class="rv">Behind <span class="gd">the scenes.</span></h1>
+      <p class="lead rv" style="--d:.08s">All contestants and works in one place: view details and submissions, approve works and reopen forms for correction.</p>
+    </div>
+    <div class="row rv" style="--d:.12s"><button class="btn btn-line btn-sm" data-toast="File downloaded (demo)">Export to Excel</button><a class="btn btn-gold btn-sm" href="admin-results.html">Go to results</a></div>
+  </div>
+</section>
+
+<section class="wrap sec-gap">
+  <div class="stats rv" style="margin-bottom:28px">
+    <div class="stat hl"><span class="l">Registered</span><div class="v">148</div><div class="s">+12 this week</div></div>
+    <div class="stat"><span class="l">Revenue</span><div class="v">₪118K</div></div>
+    <div class="stat"><span class="l">Works submitted</span><div class="v">212<span class="muted" style="font-size:.45em">/344</span></div></div>
+    <div class="stat"><span class="l">Awaiting approval</span><div class="v" style="color:var(--warn)">23</div></div>
+    <div class="stat"><span class="l">Open for correction</span><div class="v">6</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" data-tabs>
+      <button role="tab" aria-selected="true" aria-controls="t1">Contestants <span class="n">148</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t2">Works to approve <span class="n">23</span></button>
+    </div>
+    <div class="row">
+      <label class="search"><span class="vh">Search</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" placeholder="Name, email or number" id="q"></label>
+      <select class="select" aria-label="Category"><option>All categories</option><option>Lip Blush</option><option>Smoky Eyeliner</option><option>Powder Brows</option><option>Microblading</option><option>Hairstrokes</option></select>
+      <select class="select" aria-label="Level"><option>All levels</option><option>Junior</option><option>Master</option></select>
+    </div>
+  </div>
+
+  <div id="t1" class="panel" style="padding:0">
+    <div class="tbl-wrap" style="box-shadow:none">
+      <table class="tbl">
+        <thead><tr><th>Number</th><th>Contestant</th><th>Country</th><th>Level</th><th>Categories</th><th>Submissions</th><th>Payment</th><th>Display</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="t2" hidden>
+    <div class="queue" id="queue"></div>
+  </div>
+</section>
+</main>
+
+<aside class="drawer" id="dw" aria-label="Contestant details">
+  <button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="kicker" id="dwSer">EP-27-0148</span>
+  <h2 id="dwName">Dana Levi</h2>
+  <dl class="dl">
+    <dt>Email</dt><dd dir="ltr" style="text-align:left">dana@example.com</dd>
+    <dt>Phone</dt><dd dir="ltr" style="text-align:left">050-000-0000</dd>
+    <dt>Country</dt><dd>Israel</dd>
+    <dt>Level</dt><dd>Junior · 1–3 years</dd>
+    <dt>Display</dt><dd>Nickname: Studio Dana</dd>
+    <dt>Payment</dt><dd>₪1,100 · 12.01.27 · <a href="#" style="color:var(--gold-hi)">Invoice</a></dd>
+  </dl>
+  <div class="hr"></div>
+  <h3 style="font-size:20px">Submissions</h3>
+  <div class="dw-work"><img src="../img/real-lips.webp?v=21" alt=""><div><b>Lip Blush</b><span class="small muted">Submitted 02.02.27</span></div><span class="badge ok">Approved</span></div>
+  <div class="dw-work"><img src="../img/real-liner.webp?v=21" alt=""><div><b>Smoky Eyeliner</b><span class="small muted">Reopened for correction 05.02.27</span></div><span class="badge warn">In correction</span></div>
+  <div class="dw-work"><span class="empty"></span><div><b>Powder Brows</b><span class="small muted">Not submitted yet</span></div><span class="badge idle">Missing</span></div>
+  <div class="field" style="margin-top:22px"><label for="msg">Message to the contestant</label><textarea class="input" id="msg" placeholder="What needs to be corrected?"></textarea></div>
+  <div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-toast="The form was reopened and the contestant was emailed" style="flex:1">Reopen form for correction</button><button class="btn btn-gold btn-sm" data-toast="Email sent" style="flex:1">Send email</button></div>
+</aside>
+
+<div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
+  <div class="box panel gold">
+    <h2 id="fixT" style="font-size:26px">Reopen for correction</h2>
+    <p class="muted small" style="margin-top:6px">The contestant will receive an email and can replace photos until you approve again.</p>
+    <div class="opts" style="margin-top:18px;gap:8px">
+      <label class="check"><input type="checkbox" checked> <span>A photo or angle is missing</span></label>
+      <label class="check"><input type="checkbox"> <span>Photo is blurry or dark</span></label>
+      <label class="check"><input type="checkbox"> <span>Filter or editing is visible</span></label>
+      <label class="check"><input type="checkbox"> <span>Identifying detail (logo, name)</span></label>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="fx">Note</label><textarea class="input" id="fx" style="min-height:90px">The "after" photo in daylight is missing.</textarea></div>
+    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Cancel</button><button class="btn btn-gold btn-sm" data-close data-toast="Reopened for correction, email sent" style="flex:1">Reopen and send</button></div>
+  </div>
+</div>
+<script src="../assets/app.en.js?v=6"></script>
+<script>
+(function(){
+var P=[['EP-27-0148','Dana Levi','Israel','Junior',['Lip Blush','Smoky Eyeliner','Powder Brows'],[1,1,0],'Paid','Nickname'],
+['EP-27-0147','Anna Petrova','Russia','Master',['Microblading','Hairstrokes'],[2,0,0],'Paid','Full name'],
+['EP-27-0146','Michal Cohen','Israel','Master',['Lip Blush'],[1,0,0],'Paid','Full name'],
+['EP-27-0145','Olena Koval','Ukraine','Junior',['Smoky Eyeliner','Powder Brows'],[0,0,1],'Paid','Anonymous'],
+['EP-27-0144','Rachel Avraham','Israel','Junior',['Powder Brows'],[0,0,0],'Pending','Full name'],
+['EP-27-0143','Sarah Miller','United States','Master',['Hairstrokes','Lip Blush','Smoky Eyeliner'],[3,0,0],'Paid','Nickname'],
+['EP-27-0142','Noa Biton','Israel','Junior',['Microblading'],[0,1,0],'Paid','Full name'],
+['EP-27-0141','Irina Sokol','Russia','Master',['Lip Blush','Powder Brows'],[1,1,0],'Paid','Anonymous']];
+document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
+ var st=fix?'<span class="badge warn">In correction</span>':pend?'<span class="badge gold">'+pend+' to approve</span>':'';
+ return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Paid'?'<span class="badge ok">Paid</span>':'<span class="badge bad">Pending</span>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Details</button></div></td></tr>'}).join('');
+var Q=[['#1031','Lip Blush','Master','real-lips',[1,1,1,1]],['#1038','Smoky Eyeliner','Junior','real-liner',[1,1,1,0]],['#1045','Powder Brows','Junior','real-powder',[1,1,1,1]],['#1052','Microblading','Master','real-micro',[1,1,1,1]],['#1059','Hairstrokes','Master','real-hyper',[1,1,1,1]],['#1066','Lip Blush','Junior','real-lips',[1,1,1,1]]];
+var L=['Before','Front','Close-up','Side'];
+document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="../img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">Send back</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="The work was approved and passed on to judging">Approve</button></div></article>'}).join('');
+document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;document.getElementById('dwSer').textContent=tr.cells[0].textContent;document.getElementById('dwName').textContent=tr.querySelector('.person div').firstChild.textContent});
+document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
+})();
+</script>
+</body>
+</html>

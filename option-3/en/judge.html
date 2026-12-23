@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works to judge | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=3"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
+.piece{display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease)}
+.piece:hover{transform:translateY(-6px)}
+.piece .frame{aspect-ratio:4/5}
+.piece .frame .mat{height:100%}
+.piece .placard{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.piece .placard::before{inset:4px}
+.piece .placard b{font-family:var(--display);font-size:22px;line-height:1;direction:ltr}
+.piece .placard span{font-size:12.5px;color:var(--mute)}
+.piece .sc{font-family:var(--display);font-weight:700;font-size:22px;color:var(--gold-dk)}
+.piece.done .frame{filter:saturate(.75)}
+.piece.done .frame::after{content:"✓";position:absolute;top:16px;inset-inline-start:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#03210F;font-weight:700}
+.piece .pend{font-size:12.5px;font-weight:700;color:var(--flag)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.toolbar .seg{display:flex;gap:8px}
+.blind{display:flex;align-items:center;gap:14px}
+.blind svg{width:42px;height:42px;padding:10px;border-radius:50%;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--line-gd);flex:none}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2">
+</head>
+<body data-role="judge" data-page="judge.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="ph-row">
+    <div>
+      <span class="kicker">Judging area</span>
+      <h1 class="rv">Your gallery. <span class="gd">42 works are waiting.</span></h1>
+      <p class="lead rv" style="--d:.08s">Each work is shown by serial number only. No names, no identifying details. Judge by the criteria set for each category.</p>
+    </div>
+    <div class="panel gold blind rv" style="--d:.12s;max-width:380px;padding:18px 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2.1-2.6 3.4M6.4 7.4C4.4 8.8 3 10.8 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><div><b>Blind judging</b><p class="small muted">The other judges' scores are also hidden from you until judging ends.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap sec-gap">
+  <div class="stats rv" style="margin-bottom:28px">
+    <div class="stat hl"><span class="l">Judged</span><div class="v">18/42</div><div class="bar" style="margin-top:12px"><i style="width:43%"></i></div></div>
+    <div class="stat"><span class="l">Remaining</span><div class="v">24</div></div>
+    <div class="stat"><span class="l">Your average score</span><div class="v">78.4</div></div>
+    <div class="stat"><span class="l">Judging closes</span><div class="v">15.03</div><div class="s" style="color:var(--warn)">12 days left</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" id="catT">
+      <button role="tab" aria-selected="true" data-c="all">All <span class="n">42</span></button>
+      <button role="tab" aria-selected="false" data-c="lips">Lip Blush <span class="n">14</span></button>
+      <button role="tab" aria-selected="false" data-c="liner">Smoky Eyeliner <span class="n">16</span></button>
+      <button role="tab" aria-selected="false" data-c="powder">Powder Brows <span class="n">12</span></button>
+    </div>
+    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="Filter by status" id="st"><option value="all">All works</option><option value="todo">Waiting to be judged</option><option value="done">Judged</option></select><select class="select" style="height:46px;width:auto" aria-label="Level"><option>All levels</option><option>Junior</option><option>Master</option></select></div>
+  </div>
+  <div class="gallery" id="gal"></div>
+</section>
+</main>
+<script src="../assets/app.en.js?v=6"></script>
+<script>
+(function(){var C={lips:['Lip Blush','real-lips'],liner:['Smoky Eyeliner','real-liner'],powder:['Powder Brows','real-powder']},keys=['lips','liner','powder'],L=["Junior",'Master'];
+var W=[];for(var i=0;i<24;i++){var c=keys[i%3];W.push({id:'#'+(1017+i*7),c:c,l:L[(i>>1)%2],s:i%3!==1&&i<14?Math.round(64+((i*37)%30)+((i*13)%7)/10*10)/1:null})}
+function draw(){var cat=document.querySelector('#catT [aria-selected=true]').dataset.c,st=document.getElementById('st').value;
+ document.getElementById('gal').innerHTML=W.filter(function(w){return (cat==='all'||w.c===cat)&&(st==='all'||(st==='done')===(w.s!==null))}).map(function(w){
+  return '<a class="piece'+(w.s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.id)+'"><div class="frame"><div class="mat"><img src="../img/'+C[w.c][1]+'.webp?v=21" alt="Work '+w.id+'" loading="lazy"></div></div><div class="placard"><div><b>'+w.id+'</b><span>'+C[w.c][0]+' · '+w.l+'</span></div>'+(w.s!==null?'<span class="sc">'+w.s+'</span>':'<span class="pend">Judge →</span>')+'</div></a>'}).join('')||'<p class="muted">No works match this filter.</p>'}
+document.getElementById('catT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw()});
+document.getElementById('st').addEventListener('change',draw);draw()})();
+</script>
+</body>
+</html>

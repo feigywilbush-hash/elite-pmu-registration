@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My area | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=3"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.me-head .placard{min-width:300px}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:6px}
+.journey li{position:relative;padding:22px 18px 4px 0;padding-inline:0 18px}
+.journey li::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--line-dk)}
+.journey li.done::before{background:var(--gold)}
+.journey li.now::before{background:linear-gradient(to left,var(--gold) 45%,var(--line-dk) 45%)}
+.journey .dot{position:absolute;top:-7px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--wall);box-shadow:inset 0 0 0 2px var(--line-dk)}
+.journey .done .dot{background:var(--gold-grad);box-shadow:none}
+.journey .now .dot{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 6px rgba(217,182,110,.15);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 10px rgba(217,182,110,.05)}}
+.journey b{display:block;font-size:17px}
+.journey span{font-size:13.5px;color:var(--mute-dk)}
+.journey .now b{color:var(--gold-hi)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{display:flex;flex-direction:column;gap:16px}
+.work .frame{aspect-ratio:4/5}
+.work .frame .mat{height:100%}
+.work .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;background:repeating-linear-gradient(135deg,#EFE8DA 0 10px,#F4EFE4 10px 20px)}
+.work .empty svg{width:36px;height:36px;margin:0 auto 8px;color:var(--gold-dk)}
+.work .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.work h3{font-size:24px}
+.work .msg{font-size:14px;color:var(--mute-dk);line-height:1.5;min-height:42px}
+.work .msg b{color:var(--warn)}
+.count{display:flex;gap:10px;margin-top:14px}
+.count div{flex:1;text-align:center;padding:12px 4px;border-radius:10px;background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.count b{display:block;font-family:var(--display);font-size:32px;line-height:1}
+.count span{font-size:12px;color:var(--mute-dk)}
+.cert-lock{display:flex;gap:14px;align-items:center}
+.cert-lock img{width:96px;flex:none;border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7),0 0 0 1px rgba(233,196,111,.35)}
+@media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:minmax(0,1fr);gap:0}.journey li{padding:0 30px 22px 0;padding-inline:30px 0}.journey li::before{top:0;bottom:0;inset-inline-start:7px;inset-inline-end:auto;width:2px;height:auto}.journey li.now::before{background:linear-gradient(to bottom,var(--gold) 40%,var(--line-dk) 40%)}.journey .dot{top:0;inset-inline-start:0}}
+@media (max-width:760px){.me-head{grid-template-columns:minmax(0,1fr)}.me-head .placard{min-width:0}.works{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2">
+</head>
+<body data-role="contestant" data-page="account.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="me-head">
+    <div>
+      <span class="kicker">Personal area</span>
+      <h1 class="rv">Hello <span data-me="first">Dana</span>, <span class="gd">your works are on their way to the stage.</span></h1>
+      <p class="lead rv" style="--d:.08s">Upload your works, follow the stages and download your certificate of participation at the end of the competition.</p>
+    </div>
+    <div class="placard rv" style="--d:.12s"><span class="lbl">Contestant number</span><div class="big">EP-27-0148</div><p><span id="plLv">Junior</span> · <span id="plN">3 categories</span> · the judges see only the number</p></div>
+  </div>
+</section>
+
+<section class="wrap sec-gap stack" style="gap:24px">
+  <div class="panel rv" aria-label="Competition stages">
+    <div class="panel-hd"><div><h2>Where you are in the competition</h2></div><span class="badge gold">Stage 2 of 5</span></div>
+    <ol class="journey">
+      <li class="done"><i class="dot"></i><b>Registration and payment</b><span>Completed · 12.01.27</span></li>
+      <li class="now"><i class="dot"></i><b>Submitting works</b><span>Open until 28.02.27</span></li>
+      <li><i class="dot"></i><b>Approval of works</b><span>Reviewed by the competition team</span></li>
+      <li><i class="dot"></i><b>Judging</b><span>Blind judging by number</span></li>
+      <li><i class="dot"></i><b>Results and certificate</b><span>Expected publication <span class="ph">[date]</span></span></li>
+    </ol>
+  </div>
+
+  <div class="grid-side">
+    <div class="panel rv">
+      <div class="panel-hd"><div><h2>My works</h2><p>One work per category. You can edit it until it is approved.</p></div><a class="btn btn-line btn-sm" href="upload.html#guide">Submission guidelines</a></div>
+      <div class="works">
+        <article class="work" data-cat="Lip Blush">
+          <div class="frame"><div class="mat"><img src="../img/real-lips.webp?v=21" alt="The work submitted in the Lip Blush category"></div></div>
+          <div class="meta"><h3>Lip Blush</h3><span class="badge ok">Approved</span></div>
+          <p class="msg">The work was approved and passed on to judging. It can no longer be edited.</p>
+          <a class="btn btn-line btn-sm" href="upload.html?cat=lips">View submission</a>
+        </article>
+        <article class="work" data-cat="Smoky Eyeliner">
+          <div class="frame"><div class="mat"><img src="../img/real-liner.webp?v=21" alt="The work submitted in the Smoky Eyeliner category"></div></div>
+          <div class="meta"><h3>Smoky Eyeliner</h3><span class="badge warn">Reopened for correction</span></div>
+          <p class="msg"><b>Note from the team:</b> The "after" photo in daylight is missing. You can replace it and send again.</p>
+          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner">Correct submission</a>
+        </article>
+        <article class="work" data-cat="Powder Brows" data-tpl>
+          <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>The frame is waiting<br>for your work</div></div></div></div>
+          <div class="meta"><h3>Powder Brows</h3><span class="badge idle">Not submitted yet</span></div>
+          <p class="msg">41 days left to submit.</p>
+          <a class="btn btn-gold btn-sm star" href="upload.html?cat=powder">Upload work</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel gold rv">
+        <h3>Submissions close in</h3>
+        <div class="count" id="count"><div><b>41</b><span>days</span></div><div><b>08</b><span>hours</span></div><div><b>32</b><span>minutes</span></div></div>
+        <p class="small muted" style="margin-top:12px">28.02.27, 23:59 Israel time</p>
+      </div>
+      <div class="panel rv">
+        <h3>How you will appear in the results</h3>
+        <p class="small muted" style="margin-top:6px">You can change this until the results are published.</p>
+        <div class="opts" style="margin-top:16px" id="disp">
+          <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">Full name</span><span class="d" data-me="full">Dana Levi</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="nick" checked><span class="in"><span class="t">Nickname</span><span class="d" data-me="nick">Studio Dana</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">Anonymous</span><span class="d">EP-27-0148</span><span class="tick"></span></span></label>
+        </div>
+      </div>
+      <div class="panel rv">
+        <div class="cert-lock"><img src="../img/cert-thumb.webp?v=1" alt="Small preview of the certificate of participation"><div><h3>Certificate of participation</h3><p class="small muted">Available to print once the results are published.</p></div></div>
+        <div class="field" style="margin-top:16px"><label for="certName">Name to appear on the certificate</label><input class="input" id="certName" data-me="full" value="Dana Levi"><small class="muted" style="display:block;margin-top:6px;font-size:13px">In Hebrew or in English, exactly as you want it written.</small></div>
+        <a class="btn btn-line btn-sm btn-block" style="margin-top:16px" href="certificate.html">Preview</a>
+      </div>
+    </div>
+  </div>
+
+  <form class="panel rv" id="details" onsubmit="return false">
+    <div class="panel-hd"><div><h2>My details</h2><p>Only you and the competition team can see these details.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="a1">First name</label><input class="input" id="a1" data-me="first" value="Dana"></div>
+      <div class="field"><label for="a2">Last name</label><input class="input" id="a2" data-me="last" value="Levi"></div>
+      <div class="field"><label for="a3">Email</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" value="dana@example.com"></div>
+      <div class="field"><label for="a4">Phone</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr" value="050-000-0000"></div>
+      <div class="field"><label for="a5">Country</label><select class="select" id="a5"><option>Israel</option><option>Other</option></select></div>
+      <div class="field"><label for="a6">Nickname for the results</label><input class="input" id="a6" data-me="nick" value="Studio Dana"></div>
+    </div>
+    <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" data-toast="Details saved">Save changes</button></div>
+  </form>
+</section>
+</main>
+<script src="../assets/app.en.js?v=6"></script>
+<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
+var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
+box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
+ if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';b.textContent='Awaiting review';w.querySelector('.msg').textContent='Your work was received and is being reviewed by the competition team.';ln.className='btn btn-line btn-sm';ln.textContent='View submission';
+  if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='The work submitted in the category '+c;mt.appendChild(im)}}
+ box.appendChild(w)});
+var n=M.cats.length;document.getElementById('plN').textContent=n===1?'One category':n+' categories';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
+if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
+<script>(function(){var c=document.getElementById('certName');function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v}setTimeout(ld,10);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('Certificate name saved')})})();</script>
+<script>document.getElementById('disp').addEventListener('change',function(){toast('Your choice was saved')})</script>
+</body>
+</html>

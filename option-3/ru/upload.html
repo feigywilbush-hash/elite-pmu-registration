@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отправка работы | Elite PMU</title>
+<script src="../assets/a11y.ru.js?v=3"></script>
+<link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.slot .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.slot .lab span{font-weight:400;color:var(--mute-dk);font-size:13px}
+.guide-list{counter-reset:g;display:grid;gap:0}
+.guide-list li{counter-increment:g;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line-dk)}
+.guide-list li:last-child{border-bottom:0}
+.guide-list li::before{content:counter(g,decimal-leading-zero);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guide-list b{display:block;font-size:16px}
+.guide-list span{font-size:14.5px;color:var(--mute-dk);line-height:1.55}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ex figure{display:flex;flex-direction:column;gap:10px}
+.ex .img{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-dk)}
+.ex .img img{width:100%;height:100%;object-fit:cover}
+.ex .mk{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.ex .good .mk{background:var(--ok);color:#03210F}
+.ex .bad .mk{background:var(--bad);color:#2A0505}
+.ex figcaption{font-size:13.5px;line-height:1.45;color:var(--mute-dk)}
+.ex figcaption b{display:block;color:#fff;font-size:14.5px}
+.ex .blur img{filter:blur(5px) saturate(.8)}
+.ex .filter img{filter:saturate(1.8) contrast(1.25) hue-rotate(-12deg) brightness(1.1)}
+.ex .wm .img::after{content:"@studio_dana";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:700;color:rgba(255,255,255,.7);transform:rotate(-20deg);letter-spacing:.06em}
+.sub-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk)}
+.sub-bar .prog{flex:1;min-width:200px;max-width:360px}
+.sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
+.cat-tabs{margin-bottom:22px}
+@media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.sub-bar .btn{width:100%}}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+</head>
+<body data-role="contestant" data-page="upload.html">
+<main id="main">
+<section class="ph-sec wrap">
+  <div class="ph-row">
+    <div>
+      <span class="kicker">Отправка работы · EP-27-0148</span>
+      <h1 class="rv">Ваша работа <span class="gd">в идеальной рамке.</span></h1>
+      <p class="lead rv" style="--d:.08s">Загрузите четыре фото для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление.</p>
+    </div>
+    <div class="tabs cat-tabs" role="tablist" aria-label="Выбор категории" id="catTabs">
+      <button role="tab" aria-selected="false" data-c="lips">Губы <span class="n">✓</span></button>
+      <button role="tab" aria-selected="true" data-c="liner">Айлайнер <span class="n">На исправление</span></button>
+      <button role="tab" aria-selected="false" data-c="powder">Пудровые брови</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec-gap stack" style="gap:24px">
+  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>Команда конкурса открыла работу для исправления.</b><br>Не хватает фото «после» при дневном свете. Замените отмеченное фото и отправьте снова.</div></div>
+
+  <form class="panel gold rv" onsubmit="return false" id="upForm">
+    <div class="panel-hd"><div><h2 id="catTitle">Айлайнер · Юниор</h2><p>JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото.</p></div><span class="badge warn" id="catBadge">Открыта для исправления</span></div>
+    <div class="slots">
+      <div class="slot"><div class="lab">До <span>обязательно</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="Фото до"><img class="prev" src="../img/real-liner.webp?v=21" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Перетащите сюда</b>или нажмите для выбора</label></div>
+      <div class="slot"><div class="lab">После · анфас <span>обязательно</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Фото после, анфас"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Перетащите сюда</b>или нажмите для выбора<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;display:inline-block;position:absolute;top:8px;bottom:auto;inset-inline-end:8px">Заменить</span></label></div>
+      <div class="slot"><div class="lab">После · крупный план <span>обязательно</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="Фото после, крупный план"><img class="prev" src="../img/real-liner.webp?v=21" alt="" style="object-position:30% 50%;transform:scale(1.5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Перетащите сюда</b>или нажмите для выбора</label></div>
+      <div class="slot"><div class="lab">После · сбоку <span>обязательно</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="Фото после, сбоку"><img class="prev" src="../img/real-liner.webp?v=21" alt="" style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Перетащите сюда</b>или нажмите для выбора</label></div>
+    </div>
+    <div class="form-grid" style="margin-top:22px">
+      <div class="field"><label for="tech">Техника и оборудование <span class="muted" style="font-weight:400">(необязательно)</span></label><input class="input" id="tech" placeholder="Например: роторная машинка, игла 1RL"></div>
+      <div class="field"><label for="pig">Пигмент <span class="muted" style="font-weight:400">(необязательно)</span></label><input class="input" id="pig" placeholder="Бренд и оттенок"></div>
+      <div class="field full"><span class="hint">Судьи не видят вашего имени. Не указывайте имя, логотип или опознавательные данные на фото и в полях.</span></div>
+    </div>
+    <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>Я подтверждаю, что работа выполнена мной, фото не обработаны и сняты без фильтров, и у меня есть согласие клиентки на их использование.</span></label>
+    <div class="sub-bar">
+      <div class="prog"><span id="progT">Фото: 3 из 4</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
+      <div class="row"><button class="btn btn-line" data-toast="Черновик сохранён">Сохранить черновик</button><button class="btn btn-gold" id="submitBtn">Отправить на проверку <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+  </form>
+
+  <div class="grid-side" id="guide">
+    <div class="panel rv">
+      <div class="panel-hd"><div><h2>Требования к работам</h2><p>Одинаковые требования для всех категорий. Полный текст: раздел <a href="terms.html" style="color:var(--gold-hi)">«Правила»</a>.</p></div></div>
+      <ol class="guide-list">
+        <li><div><b>Одна работа, одна клиентка</b><span>Все фото в категории сделаны с одной клиенткой и после одной процедуры.</span></div></li>
+        <li><div><b>Дневной свет, без вспышки</b><span>Мягкий естественный свет из окна. Без кольцевой лампы с бликами на коже.</span></div></li>
+        <li><div><b>Без обработки и фильтров</b><span>Можно только кадрировать и поворачивать. За сглаживание кожи, изменение цвета или ретушь работа дисквалифицируется.</span></div></li>
+        <li><div><b>Сразу после процедуры</b><span>Фото «после» делают сразу по окончании, до заживления. <span class="ph">[сверить с правилами]</span></span></div></li>
+        <li><div><b>Без опознавательных знаков</b><span>Без логотипа, водяного знака, названия студии и полного лица клиентки.</span></div></li>
+        <li><div><b>Чёткость и разрешение</b><span>Не менее 2000 пикселей по длинной стороне. Зона процедуры занимает большую часть кадра.</span></div></li>
+      </ol>
+    </div>
+    <div class="stack">
+      <div class="panel rv">
+        <h3>Обязательные ракурсы</h3>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tx"><b>До</b><span>Анфас, при том же свете, что и фото после</span></div></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tx"><b>После · анфас</b><span>Прямой взгляд, обе стороны в кадре</span></div></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div class="tx"><b>После · крупный план</b><span>Одна сторона, чёткие детали</span></div></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="tx"><b>После · сбоку</b><span>45 градусов, чтобы показать глубину</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel rv">
+    <div class="panel-hd"><div><h2>Примеры: что принимается, а что возвращается</h2><p>Изображения только для примера.</p></div></div>
+    <div class="ex">
+      <figure class="good"><div class="img"><img src="../img/real-lips.webp?v=21" alt="Пример подходящего фото" loading="lazy"><span class="mk">✓</span></div><figcaption><b>Подходит</b>Дневной свет, чёткость, зона занимает весь кадр.</figcaption></figure>
+      <figure class="bad blur"><div class="img"><img src="../img/real-micro.webp?v=21" alt="Пример размытого фото" loading="lazy"><span class="mk">✕</span></div><figcaption><b>Размыто</b>Судьи не видят линий и переходов.</figcaption></figure>
+      <figure class="bad filter"><div class="img"><img src="../img/real-powder.webp?v=21" alt="Пример фото с фильтром" loading="lazy"><span class="mk">✕</span></div><figcaption><b>Фильтр или обработка</b>Цвет не соответствует реальности. Дисквалификация.</figcaption></figure>
+      <figure class="bad wm"><div class="img"><img src="../img/real-hyper.webp?v=21" alt="Пример фото с водяным знаком" loading="lazy"><span class="mk">✕</span></div><figcaption><b>Водяной знак</b>Раскрывает вашу личность и нарушает слепое судейство.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<script src="../assets/app.ru.js?v=6"></script>
+<script>
+(function(){var f=document.getElementById('upForm');
+function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Фото: '+n+' из 4';document.getElementById('progB').style.width=n*25+'%'}
+f.addEventListener('change',function(){setTimeout(prog)});
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<4){toast('Не хватает фото: '+(4-n));return}if(!document.getElementById('decl').checked){toast('Подтвердите заявление');return}if(REAL){var im=f.querySelector('.drop.has img.prev'),th='';try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);th=cv.toDataURL('image/jpeg',.8)}catch(e){}W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){W[CUR]=1;localStorage.setItem('ep_works',JSON.stringify(W))}toast('Работа отправлена на проверку');setTimeout(function(){location.href='account.html'},1200);return}toast('Работа отправлена на проверку')});
+var CUR,REAL=false,W={};var T={lips:['Губы · Юниор','ok','Одобрена','real-lips'],liner:['Айлайнер · Юниор','warn','Открыта для исправления','real-liner'],powder:['Пудровые брови · Юниор','idle','Ещё не отправлена',''],micro:['Микроблейдинг · Юниор','idle','Ещё не отправлена',''],hyper:['Аппаратная волосковая техника · Юниор','idle','Ещё не отправлена','']};
+var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var NM=CAT;
+var REAL=!!(M&&M.cats&&M.cats.length),W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+if(REAL){Object.keys(T).forEach(function(k){var lv=LVL[M.lv]||LVL.junior;T[k]=W[k]?[NM[k]+' · '+lv,'gold','Ожидает проверки','']:[NM[k]+' · '+lv,'idle','Ещё не отправлена','']});var tb=document.getElementById('catTabs'),keys=M.cats;tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(W[k]?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');}
+function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[0];var b=document.getElementById('catBadge');b.className='badge '+t[1];b.textContent=t[2];document.getElementById('fixNote').hidden=REAL||c!=='liner';CUR=c;
+ document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.c===c)});
+ f.querySelectorAll('.drop').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
+  if(!t[3]||(!REAL&&c==='liner'&&i===1)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';p.style.cssText=i===2?'object-position:30% 50%;transform:scale(1.5)':i===3?'transform:scaleX(-1)':'';z.classList.add('has')}});
+ f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!W[c]:c==='lips'});prog()}
+document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+var q=new URLSearchParams(location.search).get('cat'),first=document.querySelector('#catTabs button');setCat(T[q]&&document.querySelector('#catTabs [data-c='+q+']')?q:(document.querySelector('#catTabs [data-c=liner]')?'liner':first.dataset.c));})();
+</script>
+</body>
+</html>

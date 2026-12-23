@@ -1,0 +1,19 @@
+/* English and Russian pages: left-to-right corrections on top of the shared styles */
+.btn svg.fw,.btn svg:has(use[href="#arrow"]),.zone a>svg,.js-top .round svg{transform:scaleX(-1)}
+.btn:hover svg.fw,.btn:hover svg:has(use[href="#arrow"]){transform:translateX(5px) scaleX(-1)}
+.input[dir=ltr]{text-align:left}
+.nav a::after{transform-origin:left}
+.about2 .ct b{text-align:left}
+.cs-more{transform:translateX(14px)}
+[lang=en] .en-w{display:none}
+.drawer:not(.on){transform:translateX(105%)}
+@media (max-width:760px){
+.h3-title .l1{font-size:6.7vw!important}.h3-title .l2{font-size:6.6vw!important;letter-spacing:.02em!important}
+[lang=ru] .h3-title .l1{font-size:6.4vw!important}[lang=ru] .h3-title .l2{font-size:5.2vw!important;letter-spacing:0!important}
+.team-cap h3{font-size:4.3vw!important}
+[lang=ru] .team-cap h3{font-size:3.5vw!important}
+.team-cap .sep{margin-inline:.2em!important}
+}
+.placard .big{text-align:start}
+@media (min-width:981px){.journey li.now::before{background:linear-gradient(to right,var(--gold) 45%,var(--line-dk) 45%)}}
+@media (max-width:760px){.slot .lab{flex-direction:column}[lang=ru] .opt.cat .t{font-size:14px}}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הרשמה לתחרות | Elite PMU</title>
-<script src="assets/a11y.js?v=1"></script>
+<script src="assets/a11y.js?v=3"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 <style>
 .reg{padding-bottom:max(80px,7vw)}
 .reg .stepper{margin:0 auto max(34px,3vw);max-width:760px}
@@ -98,21 +98,21 @@
         <h2>במה תתחרי?</h2>
         <p class="sub">אפשר לבחור עד שלוש קטגוריות. המחיר נקבע לפי מספר הקטגוריות.</p>
         <div class="blk" style="margin-top:26px">
-          <div class="blk-hd"><h3>קטגוריות</h3><span id="catCount">0 נבחרו</span></div>
+          <div class="blk-hd"><h3>קטגוריות</h3><span id="catCount">נבחרו: 0</span></div>
           <div class="opts c5" id="cats">
-            <label class="opt cat"><input type="checkbox" name="cat" value="שפתיים"><span class="in"><span class="pic"><img src="img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">שפתיים</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="אייליינר"><span class="in"><span class="pic"><img src="img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">אייליינר</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="גבות פודרה"><span class="in"><span class="pic"><img src="img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">גבות פודרה</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="מיקרובליידינג"><span class="in"><span class="pic"><img src="img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">מיקרובליידינג</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="היפראליזם"><span class="in"><span class="pic"><img src="img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">היפראליזם</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="lips" data-n="שפתיים"><span class="in"><span class="pic"><img src="img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">שפתיים</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="אייליינר"><span class="in"><span class="pic"><img src="img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">אייליינר</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="powder" data-n="גבות פודרה"><span class="in"><span class="pic"><img src="img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">גבות פודרה</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="micro" data-n="מיקרובליידינג"><span class="in"><span class="pic"><img src="img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">מיקרובליידינג</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="hyper" data-n="היפראליזם"><span class="in"><span class="pic"><img src="img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">היפראליזם</span><span class="tick"></span></span></label>
           </div>
           <p class="limit" id="limit" aria-live="polite"></p>
         </div>
         <div class="blk">
           <div class="blk-hd"><h3>רמה</h3><span>רמה אחת לכל הקטגוריות</span></div>
           <div class="opts c2">
-            <label class="opt"><input type="radio" name="level" value="ג'וניור" checked><span class="in"><span class="t">ג'וניור</span><span class="d">ניסיון של עד 3 שנים</span><span class="tick"></span></span></label>
-            <label class="opt"><input type="radio" name="level" value="מאסטר"><span class="in"><span class="t">מאסטר</span><span class="d">ניסיון של מעל 3 שנים, עבודות ברמה מתקדמת</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="level" value="junior" data-n="ג'וניור" checked><span class="in"><span class="t">ג'וניור</span><span class="d">ניסיון של עד 3 שנים</span><span class="tick"></span></span></label>
+            <label class="opt"><input type="radio" name="level" value="master" data-n="מאסטר"><span class="in"><span class="t">מאסטר</span><span class="d">ניסיון של מעל 3 שנים, עבודות ברמה מתקדמת</span><span class="tick"></span></span></label>
           </div>
         </div>
         <div class="nav-btns nav-first"><button type="button" class="btn btn-gold" data-next>להמשך <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -128,7 +128,7 @@
           <div class="field"><label for="em">אימייל</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" required></div>
           <div class="field"><label for="tel">טלפון</label><input class="input" id="tel" type="tel" dir="ltr" autocomplete="tel" required></div>
           <div class="field"><label for="cn">מדינה</label><select class="select" id="cn"><option>ישראל</option><option>ארצות הברית</option><option>רוסיה</option><option>אוקראינה</option><option>אחר</option></select></div>
-          <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs" aria-describedby="yrsHint"><option data-lv="ג'וניור">פחות משנה</option><option data-lv="ג'וניור">1–3 שנים</option><option data-lv="מאסטר">3–5 שנים</option><option data-lv="מאסטר">מעל 5 שנים</option></select><small class="muted yrs-hint" id="yrsHint"></small></div>
+          <div class="field"><label for="yrs">שנות ניסיון</label><select class="select" id="yrs" aria-describedby="yrsHint"><option data-lv="junior">פחות משנה</option><option data-lv="junior">1–3 שנים</option><option data-lv="master">3–5 שנים</option><option data-lv="master">מעל 5 שנים</option></select><small class="muted yrs-hint" id="yrsHint"></small></div>
           <div class="field full"><label for="ph">תמונה שלך</label><div class="ph-up"><span class="ph-prev" id="phPrev" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><label class="btn btn-line ph-btn" for="ph">העלאת תמונה</label><input id="ph" type="file" accept="image/*" class="sr-only"><span class="muted small" id="phName">JPG או PNG</span></div></div>
           <div class="field full"><label for="ig">אינסטגרם / אתר <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="ig" dir="ltr" placeholder="@studio"></div>
         </div>
@@ -170,8 +170,8 @@
             <dt>להעביר ל</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">העתקה</button></dd>
             <dt>סכום</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">העתקה</button></dd>
           </dl>
-          <a class="btn btn-gold bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">תשלום בביט <span id="bitBtnAmt">0 ₪</span></a>
-          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">הכפתור מעתיק את המספר ופותח את ביט. שם מדביקים את המספר, מקלידים את הסכום, ובהערה כותבים את השם המלא. אחרי ההעברה חוזרים לכאן ולוחצים על "הרשמה לתחרות".</p>
+          <a class="btn btn-bit bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">תשלום בביט <span id="bitBtnAmt">0 ₪</span></a>
+          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">הכפתור מעתיק את המספר ופותח את ביט. שם מדביקים את המספר, מקלידים את הסכום, ובהערה כותבים את השם המלא. אחרי ההעברה חוזרים לכאן ולוחצים על "להרשמה לתחרות".</p>
         </div>
 
         <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
@@ -191,7 +191,7 @@
           <label class="check"><input type="checkbox" id="agree"> <span>קראתי ואני מסכימה ל<a href="terms.html" target="_blank">תקנון התחרות</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>
           <label class="check"><input type="checkbox"> <span>אני מאשרת שהעבודות שאגיש בוצעו על ידי, ויש אישור מהמודליסטית לפרסום התמונות.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payLbl">הרשמה לתחרות</span> <span id="payAmt">500 ₪</span></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn">להרשמה לתחרות <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -220,7 +220,7 @@
   </div>
 </section>
 </main>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 <script>
 (function(){
  var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
@@ -242,24 +242,25 @@
  function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
  try{localStorage.removeItem('ep_works')}catch(e){} f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
- function upd(){var s=sel(),n=s.length;
+ function names(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.dataset.n})}
+ function upd(){var s=names(),n=s.length;
   cats.forEach(function(c){c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
-  document.getElementById('catCount').textContent=n+' נבחרו';
+  document.getElementById('catCount').textContent='נבחרו: '+n;
   document.getElementById('limit').textContent=n>=3?'בחרת את המקסימום, שלוש קטגוריות.':'';
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">טרם נבחרו</span>';
-  var lv=f.querySelector('input[name=level]:checked').value;document.getElementById('sLvl').textContent=lv;
-  var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lv;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
-  document.getElementById('yrsHint').textContent='ברמת '+lv+' אפשר לבחור רק '+(lv==='מאסטר'?'ניסיון של מעל 3 שנים':'ניסיון של עד 3 שנים')+'.';
+  var lr=f.querySelector('input[name=level]:checked'),lk=lr.value,lv=lr.dataset.n;document.getElementById('sLvl').textContent=lv;
+  var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lk;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
+  document.getElementById('yrsHint').textContent=lk==='master'?'ברמת מאסטר אפשר לבחור רק ניסיון של מעל 3 שנים.':'ברמת ג\'וניור אפשר לבחור רק ניסיון של עד 3 שנים.';
   var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
   document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
   document.getElementById('sWas').innerHTML=p?'במקום <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
-  document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
+  document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
   document.getElementById('bitBtnAmt').textContent=document.getElementById('bitAmt').textContent;
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent='הרשמה לתחרות';document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});

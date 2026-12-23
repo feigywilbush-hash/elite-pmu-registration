@@ -17,19 +17,25 @@ var NAV={
 var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש','שופטת 03','שופטת'],admin:['י','יוכי אשל','מנהלת']};
 /* demo: use the name entered at registration (saved in this browser) */
 var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+/* names by key: registration data is stored as keys, so it reads the same in every language */
+var CAT={lips:'שפתיים',liner:'אייליינר',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'},LVL={junior:'ג\'וניור',master:'מאסטר'};
+(function(){if(!ME)return;var O={'\u05e9\u05e4\u05ea\u05d9\u05d9\u05dd':'lips','\u05d0\u05d9\u05d9\u05dc\u05d9\u05d9\u05e0\u05e8':'liner','\u05d2\u05d1\u05d5\u05ea \u05e4\u05d5\u05d3\u05e8\u05d4':'powder','\u05de\u05d9\u05e7\u05e8\u05d5\u05d1\u05dc\u05d9\u05d9\u05d3\u05d9\u05e0\u05d2':'micro','\u05d4\u05d9\u05e4\u05e8\u05d0\u05dc\u05d9\u05d6\u05dd':'hyper','\u05d2\'\u05d5\u05e0\u05d9\u05d5\u05e8':'junior','\u05de\u05d0\u05e1\u05d8\u05e8':'master'};ME.cats=(ME.cats||[]).map(function(c){return O[c]||c}).filter(function(c){return CAT[c]});ME.lv=O[ME.lv]||ME.lv;try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}})();
 if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'מתמודדת'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
 function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
  document.querySelectorAll('[data-me]').forEach(function(el){var x=v[el.dataset.me];if(!x)return;if('value' in el&&el.tagName!=='SPAN'&&el.tagName!=='DIV')el.value=x;else el.textContent=x})}
 
+/* language switch: Hebrew pages live in the folder itself, the others in en/ and ru/ */
+var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.dataset.page||'index.html')+location.search,up=c==='he'?'':'../';
+ return '<nav class="lang" aria-label="בחירת שפה">'+[['he','HE',''],['en','EN','en/'],['ru','RU','ru/']].filter(function(l){return l[0]!==c}).map(function(l){return '<a href="'+up+l[2]+pg.replace(/"/g,'')+'" lang="'+l[0]+'" hreflang="'+l[0]+'">'+l[1]+'</a>'}).join('')+'</nav>'})();
 (function header(){
  var b=document.body,role=b.dataset.role||'public',cur=b.dataset.page||'';
  var h=document.createElement('header');h.className='hdr';h.id='hdr';
  var links=(NAV[role]||[]).map(function(n){return '<a href="'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
  var end='';
  var mini=b.hasAttribute('data-hdr-mini');if(mini)links='';
- if(role==='public'&&mini){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="login" href="login.html" aria-label="כניסה לאזור האישי" title="כניסה לאזור האישי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></a>'}
- else if(role==='public'){end='<nav class="lang" aria-label="בחירת שפה"><a href="#" lang="en">EN</a><a href="#" lang="ru">RU</a></nav><a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
+ if(role==='public'&&mini){end=''+LANGS+'<a class="login" href="login.html" aria-label="כניסה לאזור האישי" title="כניסה לאזור האישי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></a>'}
+ else if(role==='public'){end=''+LANGS+'<a class="btn btn-gold btn-sm" href="register.html">השתתפות בתחרות</a>'}
  else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="יציאה"><span><small>מחוברת</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></a>'}
  h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, לדף הבית"><img src="img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="ניווט ראשי">'+links+'</nav><div class="hdr-end">'+end+(mini?'':'<button class="burger" aria-label="תפריט" aria-expanded="false">'+IC.menu+'</button>')+'</div></div>';
  b.insertBefore(h,b.firstChild);

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сертификат участника | Elite PMU</title>
+<script src="../assets/a11y.ru.js?v=3"></script>
+<link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=4">
+<style>
+@font-face{font-family:"Playfair";src:url("../fonts/PlayfairDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
+.stage{display:grid;place-items:center;padding-block:10px max(90px,8vw)}
+.cert-frame{width:min(1100px,100%);padding:14px;background:linear-gradient(135deg,#F6E4B1,#B98F45 30%,#F0D9A0 52%,#8E6E2E 78%,#E2C27D);box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
+.cert{position:relative;aspect-ratio:297/210;background:radial-gradient(120% 90% at 50% 0%,#FFFDF7 0%,#F4EFE4 60%,#EDE5D3 100%);color:var(--ink);container-type:inline-size;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:2.2cqw;border:1px solid rgba(142,110,46,.55);box-shadow:inset 0 0 0 .5cqw #F4EFE4,inset 0 0 0 calc(.5cqw + 1px) rgba(142,110,46,.35)}
+.cert .in{position:absolute;inset:5cqw 7cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert .logo-c{width:9cqw}
+.cert .en{font-family:"Playfair",Georgia,serif;font-style:italic;font-size:2cqw;letter-spacing:.3em;color:var(--gold-dk);margin-top:1.4cqw;direction:ltr}
+.cert h1{font-size:5.6cqw;margin-top:.8cqw;letter-spacing:-.01em;line-height:1}
+.cert .pre{font-size:1.6cqw;color:var(--mute);margin-top:2.4cqw}
+.cert .name{font-size:6.4cqw;font-weight:700;line-height:1.05;margin-top:.6cqw;background:linear-gradient(135deg,#8E6E2E,#C49A4C 40%,#7A5A22 70%,#B58C44);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:2cqw;border-bottom:1px solid rgba(142,110,46,.4)}
+.cert .what{font-size:1.75cqw;line-height:1.55;margin-top:1.8cqw;max-width:62cqw;color:#2A3350}
+.cert .what b{color:var(--ink)}
+.cert .foot-c{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:3cqw}
+.cert .sigs{display:flex;gap:2cqw;justify-content:flex-start}
+.cert .sig{font-size:1.3cqw;color:var(--mute);min-width:11cqw;text-align:center}
+.cert .sig i{display:block;height:3.4cqw;border-bottom:1px solid rgba(11,21,48,.4);margin-bottom:.6cqw;font-family:"Playfair",Georgia,serif;font-size:2.4cqw;color:#2A3350;line-height:3.4cqw;direction:ltr;white-space:nowrap}
+.cert .sig b{display:block;color:var(--ink);font-size:1.4cqw}
+.cert .seal{width:12cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFF3CF,#D9B66E 45%,#8E6E2E 100%);box-shadow:0 1cqw 2cqw -1cqw rgba(0,0,0,.5),inset 0 0 0 .5cqw rgba(255,255,255,.3),inset 0 0 0 .7cqw rgba(142,110,46,.6)}
+.cert .seal img{width:62%}
+.cert .meta{font-size:1.3cqw;color:var(--mute);text-align:end;line-height:1.7}
+.cert .meta b{color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.cert .wm{position:absolute;left:50%;top:52%;width:52cqw;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.lockbar{max-width:1100px;margin:0 auto 22px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  .ph-sec,.actions,.lockbar{display:none!important}
+  .stage{padding:0}
+  .cert-frame{width:297mm;height:210mm;padding:0;box-shadow:none;background:none}
+  .cert{width:297mm;height:210mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=2"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+</head>
+<body data-role="contestant" data-page="certificate.html">
+<main id="main">
+<section class="ph-sec center wrap">
+  <span class="kicker">Сертификат участника</span>
+  <h1 class="rv">Ваш сертификат <span class="gd">готов к оформлению в рамку.</span></h1>
+  <p class="lead rv" style="--d:.08s">Сертификат можно будет скачать и распечатать после публикации результатов. Формат печати: A4, альбомный.</p>
+</section>
+<section class="wrap">
+  <div class="note info lockbar no-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>Это предпросмотр. Кнопки заработают после публикации результатов.</div></div>
+  <div class="stage">
+    <div class="cert-frame rv">
+      <div class="cert" id="cert">
+        <img class="wm" src="../img/logo-mark-v4.webp?v=1" alt="">
+        <div class="in">
+          <img class="logo-c" src="../img/logo-mark-v4.webp?v=1" alt="Elite PMU">
+          <div class="en">CERTIFICATE OF PARTICIPATION</div>
+          <h1>Сертификат участника</h1>
+          <p class="pre">Настоящим награждается</p>
+          <div class="name" data-me="full">Дана Леви</div>
+          <p class="what">за участие в международном конкурсе по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в категориях</span> <b id="cCats">Губы, Айлайнер и Пудровые брови</b> · уровень: <b id="cLv">Юниор</b></p>
+          <div class="foot-c">
+            <div class="sigs">
+              <div class="sig"><i>Y. Eshel</i><b>Йохи Эшель</b>Команда конкурса</div>
+              <div class="sig"><i>T. Yadai</i><b>Цофия Ядаи</b>Команда конкурса</div>
+              <div class="sig"><i>A. Sokolov</i><b>Элен Соколов</b>Команда конкурса</div>
+            </div>
+            <span></span>
+            <div class="meta">Номер участницы <b>EP-27-0148</b><br>Дата <b>[дата]</b><br>Проверка <b>elitepmu.com/v/0148</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn btn-gold" onclick="print()">Печать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg></button><button class="btn btn-line" onclick="print()">Скачать PDF</button></div>
+  </div>
+</section>
+</main>
+<script src="../assets/app.ru.js?v=6"></script>
+<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+setTimeout(function(){var cn=localStorage.getItem('ep_cert');if(cn)document.querySelector('.name').textContent=cn;
+if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
+if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
+</body>
+</html>

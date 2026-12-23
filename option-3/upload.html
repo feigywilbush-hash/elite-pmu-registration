@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הגשת עבודה | Elite PMU</title>
-<script src="assets/a11y.js?v=1"></script>
+<script src="assets/a11y.js?v=3"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 <style>
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .slot .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
@@ -73,7 +73,7 @@
     </div>
     <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>אני מאשרת שהעבודה בוצעה על ידי, שהתמונות לא עברו עריכה או פילטר, ושיש לי אישור הלקוחה לשימוש בהן.</span></label>
     <div class="sub-bar">
-      <div class="prog"><span id="progT">3 מתוך 4 תמונות</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
+      <div class="prog"><span id="progT">תמונות: 3 מתוך 4</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
       <div class="row"><button class="btn btn-line" data-toast="הטיוטה נשמרה">שמירת טיוטה</button><button class="btn btn-gold" id="submitBtn">שליחה לבדיקה <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </form>
@@ -112,16 +112,16 @@
   </div>
 </section>
 </main>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 <script>
 (function(){var f=document.getElementById('upForm');
-function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent=n+' מתוך 4 תמונות';document.getElementById('progB').style.width=n*25+'%'}
+function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='תמונות: '+n+' מתוך 4';document.getElementById('progB').style.width=n*25+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
-document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<4){toast('חסרות '+(4-n)+' תמונות');return}if(!document.getElementById('decl').checked){toast('צריך לאשר את ההצהרה');return}if(REAL){var im=f.querySelector('.drop.has img.prev'),th='';try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);th=cv.toDataURL('image/jpeg',.8)}catch(e){}W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){W[CUR]=1;localStorage.setItem('ep_works',JSON.stringify(W))}toast('העבודה נשלחה לבדיקה');setTimeout(function(){location.href='account.html'},1200);return}toast('העבודה נשלחה לבדיקה')});
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<4){toast('תמונות חסרות: '+(4-n));return}if(!document.getElementById('decl').checked){toast('צריך לאשר את ההצהרה');return}if(REAL){var im=f.querySelector('.drop.has img.prev'),th='';try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);th=cv.toDataURL('image/jpeg',.8)}catch(e){}W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){W[CUR]=1;localStorage.setItem('ep_works',JSON.stringify(W))}toast('העבודה נשלחה לבדיקה');setTimeout(function(){location.href='account.html'},1200);return}toast('העבודה נשלחה לבדיקה')});
 var CUR,REAL=false,W={};var T={lips:['שפתיים · ג\'וניור','ok','אושרה','real-lips'],liner:['אייליינר · ג\'וניור','warn','נפתחה לתיקון','real-liner'],powder:['גבות פודרה · ג\'וניור','idle','טרם הוגשה',''],micro:['מיקרובליידינג · ג\'וניור','idle','טרם הוגשה',''],hyper:['שיטת השערה במכשיר · ג\'וניור','idle','טרם הוגשה','']};
-var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var K={'שפתיים':'lips','אייליינר':'liner','גבות פודרה':'powder','מיקרובליידינג':'micro','היפראליזם':'hyper'},NM={lips:'שפתיים',liner:'אייליינר',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'};
+var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var NM=CAT;
 var REAL=!!(M&&M.cats&&M.cats.length),W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-if(REAL){Object.keys(T).forEach(function(k){T[k]=W[k]?[NM[k]+' · ג\'וניור','gold','ממתינה לבדיקה','']:[NM[k]+' · ג\'וניור','idle','טרם הוגשה','']});var tb=document.getElementById('catTabs'),keys=M.cats.map(function(c){return K[c]});tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(W[k]?' <span class="n">נשלחה</span>':'')+'</button>'}).join('');if(M.lv)Object.keys(T).forEach(function(k){T[k][0]=T[k][0].replace(/ג'וניור$/,M.lv)})}
+if(REAL){Object.keys(T).forEach(function(k){var lv=LVL[M.lv]||LVL.junior;T[k]=W[k]?[NM[k]+' · '+lv,'gold','ממתינה לבדיקה','']:[NM[k]+' · '+lv,'idle','טרם הוגשה','']});var tb=document.getElementById('catTabs'),keys=M.cats;tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(W[k]?' <span class="n">נשלחה</span>':'')+'</button>'}).join('');}
 function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[0];var b=document.getElementById('catBadge');b.className='badge '+t[1];b.textContent=t[2];document.getElementById('fixNote').hidden=REAL||c!=='liner';CUR=c;
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.c===c)});
  f.querySelectorAll('.drop').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
