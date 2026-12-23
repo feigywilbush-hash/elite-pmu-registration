@@ -20,9 +20,13 @@ var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME
 
 var CAT={lips:'Lip Blush',liner:'Smoky Eyeliner',powder:'Powder Brows',micro:'Microblading',hyper:'Machine Hairstrokes'},LVL={junior:'Junior',master:'Master'};
 (function(){if(!ME)return;var O={'\u05e9\u05e4\u05ea\u05d9\u05d9\u05dd':'lips','\u05d0\u05d9\u05d9\u05dc\u05d9\u05d9\u05e0\u05e8':'liner','\u05d2\u05d1\u05d5\u05ea \u05e4\u05d5\u05d3\u05e8\u05d4':'powder','\u05de\u05d9\u05e7\u05e8\u05d5\u05d1\u05dc\u05d9\u05d9\u05d3\u05d9\u05e0\u05d2':'micro','\u05d4\u05d9\u05e4\u05e8\u05d0\u05dc\u05d9\u05d6\u05dd':'hyper','\u05d2\'\u05d5\u05e0\u05d9\u05d5\u05e8':'junior','\u05de\u05d0\u05e1\u05d8\u05e8':'master'};ME.cats=(ME.cats||[]).map(function(c){return O[c]||c}).filter(function(c){return CAT[c]});ME.lv=O[ME.lv]||ME.lv;try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}})();
+
+function newSer(){var u=[];try{u=JSON.parse(localStorage.getItem('ep_sers')||'[]')}catch(e){}var s;do{s='EP-27-'+(1000+Math.floor(Math.random()*9000))}while(u.indexOf(s)>-1);u.push(s);try{localStorage.setItem('ep_sers',JSON.stringify(u))}catch(e){}return s}
+function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
+if(ME&&ME.fn&&!ME.ser){ME.ser=newSer();try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}}
 if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'Contestant'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
-function fillMe(){var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
+function fillMe(){fillSer(ME.ser);var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
  document.querySelectorAll('[data-me]').forEach(function(el){var x=v[el.dataset.me];if(!x)return;if('value' in el&&el.tagName!=='SPAN'&&el.tagName!=='DIV')el.value=x;else el.textContent=x})}
 
 

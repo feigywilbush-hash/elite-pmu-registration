@@ -42,6 +42,7 @@
 @media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
 </style>
+<style>.payc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.payc small{color:var(--mute-d,#AEB6CC);font-size:13px}</style>
 <link rel="stylesheet" href="../assets/ltr.css?v=2">
 </head>
 <body data-role="admin" data-page="admin.html">
@@ -128,7 +129,7 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Cancel</button><button class="btn btn-gold btn-sm" data-close data-toast="Reopened for correction, email sent" style="flex:1">Reopen and send</button></div>
   </div>
 </div>
-<script src="../assets/app.en.js?v=6"></script>
+<script src="../assets/app.en.js?v=7"></script>
 <script>
 (function(){
 var P=[['EP-27-0148','Dana Levi','Israel','Junior',['Lip Blush','Smoky Eyeliner','Powder Brows'],[1,1,0],'Paid','Nickname'],
@@ -139,12 +140,19 @@ var P=[['EP-27-0148','Dana Levi','Israel','Junior',['Lip Blush','Smoky Eyeliner'
 ['EP-27-0143','Sarah Miller','United States','Master',['Hairstrokes','Lip Blush','Smoky Eyeliner'],[3,0,0],'Paid','Nickname'],
 ['EP-27-0142','Noa Biton','Israel','Junior',['Microblading'],[0,1,0],'Paid','Full name'],
 ['EP-27-0141','Irina Sokol','Russia','Master',['Lip Blush','Powder Brows'],[1,1,0],'Paid','Anonymous']];
+
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+var M=null,WK={};try{M=JSON.parse(localStorage.getItem('ep_reg')||'null');WK=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+if(M&&M.fn&&M.pay&&M.cats&&M.cats.length)P.unshift([M.ser,esc(M.fn+' '+(M.ln||'')).trim(),['Israel','United States','Russia','Ukraine','Other'][M.cn]||'Other',LVL[M.lv]||LVL.junior,M.cats.map(function(c){return CAT[c]}),[0,M.cats.filter(function(c){return WK[c]}).length,0],M.pay.s==='paid'?'Paid':'Pending',{full:'Full name',nick:'Nickname',anon:'Anonymous'}[M.disp]||'Full name',esc(M.em),M.pay.m==='bit'?'Bit':'Bank transfer']);
 document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
  var st=fix?'<span class="badge warn">In correction</span>':pend?'<span class="badge gold">'+pend+' to approve</span>':'';
- return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Paid'?'<span class="badge ok">Paid</span>':'<span class="badge bad">Pending</span>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Details</button></div></td></tr>'}).join('');
+ return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[8]||(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com')+'</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Paid'?'<span class="badge ok">Paid</span>':'<div class="payc"><span class="badge bad">Pending</span><small>'+(p[9]||'Bank transfer')+'</small><button class="btn btn-gold btn-xs" data-pay>Approve payment</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Details</button></div></td></tr>'}).join('');
 var Q=[['#1031','Lip Blush','Master','real-lips',[1,1,1,1]],['#1038','Smoky Eyeliner','Junior','real-liner',[1,1,1,0]],['#1045','Powder Brows','Junior','real-powder',[1,1,1,1]],['#1052','Microblading','Master','real-micro',[1,1,1,1]],['#1059','Hairstrokes','Master','real-hyper',[1,1,1,1]],['#1066','Lip Blush','Junior','real-lips',[1,1,1,1]]];
 var L=['Before','Front','Close-up','Side'];
 document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="../img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">Send back</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="The work was approved and passed on to judging">Approve</button></div></article>'}).join('');
+document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;
+ if(b.closest('tr').cells[0].textContent===(M&&M.ser)){try{var o=JSON.parse(localStorage.getItem('ep_reg'));o.pay.s='paid';localStorage.setItem('ep_reg',JSON.stringify(o))}catch(x){}}
+ b.closest('td').innerHTML='<span class="badge ok">Paid</span>';toast('Payment approved. Submission is open and the contestant was emailed')});
 document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;document.getElementById('dwSer').textContent=tr.cells[0].textContent;document.getElementById('dwName').textContent=tr.querySelector('.person div').firstChild.textContent});
 document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
 })();

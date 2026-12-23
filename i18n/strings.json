@@ -2359,10 +2359,6 @@
   "We have emailed you a confirmation and sign-in details. This is your serial number. It is the only way the judges will know your works.",
   "Мы отправили подтверждение и данные для входа на почту. Это ваш порядковый номер. Судьи узнают ваши работы только по нему."
  ],
- "ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.": [
-  "The bank transfer is awaiting confirmation. Submitting works will open within one business day.",
-  "Банковский перевод ожидает подтверждения. Отправка работ откроется в течение одного рабочего дня."
- ],
  "שפתיים · ג'וניור": [
   "Lip Blush · Junior",
   "Губы · Юниор"
@@ -2422,10 +2418,6 @@
  "ברמת ג'וניור אפשר לבחור רק ניסיון של עד 3 שנים.": [
   "At Junior level you can choose only up to 3 years of experience.",
   "На уровне «Юниор» можно выбрать только опыт до 3 лет."
- ],
- "התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.": [
-  "The Bit payment is awaiting verification. Submitting works will open right after it is verified.",
-  "Оплата через Bit ожидает проверки. Отправка работ откроется сразу после подтверждения."
  ],
  "צריך לבחור לפחות קטגוריה אחת.": [
   "Please choose at least one category.",
@@ -2682,10 +2674,6 @@
  "הגשת עבודה | Elite PMU": [
   "Submit work | Elite PMU",
   "Отправка работы | Elite PMU"
- ],
- "הגשת עבודה · EP-27-0148": [
-  "Submit work · EP-27-0148",
-  "Отправка работы · EP-27-0148"
  ],
  "העבודה שלך,": [
   "Your work,",
@@ -2990,5 +2978,61 @@
  "הכפתור מעתיק את המספר ופותח את ביט. שם מדביקים את המספר, מקלידים את הסכום, ובהערה כותבים את השם המלא. אחרי ההעברה חוזרים לכאן ולוחצים על \"להרשמה לתחרות\".": [
   "The button copies the number and opens Bit. Paste the number there, type the amount, and write your full name in the note. After the transfer, come back here and click \"Register for the competition\".",
   "Кнопка копирует номер и открывает Bit. Вставьте там номер, введите сумму и укажите в комментарии полное имя. После перевода вернитесь сюда и нажмите «Регистрация на конкурс»."
+ ],
+ "התשלום בביט ממתין לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.": [
+  "Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.",
+  "Оплата через Bit ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения."
+ ],
+ "ההעברה הבנקאית ממתינה לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.": [
+  "Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.",
+  "Банковский перевод ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения."
+ ],
+ "התשלום שלך ממתין לאישור.": [
+  "Your payment is awaiting approval.",
+  "Ваша оплата ожидает подтверждения."
+ ],
+ "מנהלת התחרות בודקת שהתשלום התקבל. אחרי האישור נשלח לך מייל, וכאן תיפתח האפשרות להגיש עבודות.": [
+  "The competition manager is checking that the payment arrived. Once it is approved we will email you, and you will be able to submit works here.",
+  "Менеджер конкурса проверяет поступление оплаты. После подтверждения мы отправим вам письмо, и здесь откроется отправка работ."
+ ],
+ "שלב 1 מתוך 5": [
+  "Stage 1 of 5",
+  "Этап 1 из 5"
+ ],
+ "ממתין לאישור התשלום": [
+  "Awaiting payment approval",
+  "Ожидает подтверждения оплаты"
+ ],
+ "ייפתח אחרי אישור התשלום": [
+  "Opens after payment approval",
+  "Откроется после подтверждения оплаты"
+ ],
+ "ההגשה תיפתח אחרי אישור התשלום.": [
+  "Submission opens after the payment is approved.",
+  "Отправка откроется после подтверждения оплаты."
+ ],
+ "ממתינה לאישור תשלום": [
+  "Awaiting payment approval",
+  "Ожидает оплаты"
+ ],
+ "ההגשה עדיין סגורה: התשלום שלך ממתין לאישור.": [
+  "Submission is not open yet: your payment is awaiting approval.",
+  "Отправка пока закрыта: ваша оплата ожидает подтверждения."
+ ],
+ "אחרי שמנהלת התחרות תאשר את התשלום, נשלח לך מייל וטופס ההגשה ייפתח כאן. בינתיים אפשר לעבור על ההנחיות והדוגמאות.": [
+  "Once the competition manager approves the payment, we will email you and the submission form will open here. In the meantime you can go over the guidelines and examples.",
+  "Когда менеджер конкурса подтвердит оплату, мы отправим вам письмо, и форма откроется здесь. А пока можно посмотреть требования и примеры."
+ ],
+ "אישור תשלום": [
+  "Approve payment",
+  "Подтвердить"
+ ],
+ "התשלום אושר. ההגשה נפתחה והמתמודדת קיבלה מייל": [
+  "Payment approved. Submission is open and the contestant was emailed",
+  "Оплата подтверждена. Отправка открыта, участница получила письмо"
+ ],
+ "הגשת עבודה ·": [
+  "Submit work ·",
+  "Отправка работы ·"
  ]
 }

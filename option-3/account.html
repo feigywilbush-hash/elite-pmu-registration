@@ -38,7 +38,9 @@
 .count b{display:block;font-family:var(--display);font-size:32px;line-height:1}
 .count span{font-size:12px;color:var(--mute-dk)}
 .cert-lock{display:flex;gap:14px;align-items:center}
-.cert-lock img{width:96px;flex:none;border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7),0 0 0 1px rgba(233,196,111,.35)}
+.cert-th{position:relative;width:132px;flex:none}
+.cert-th b{position:absolute;inset-inline:8%;top:49%;transform:translateY(-50%);text-align:center;white-space:nowrap;line-height:1;font-size:9px;color:#8E6E2E}
+.cert-lock img{display:block;width:100%;border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7),0 0 0 1px rgba(233,196,111,.35)}
 @media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:minmax(0,1fr);gap:0}.journey li{padding:0 30px 22px 0;padding-inline:30px 0}.journey li::before{top:0;bottom:0;inset-inline-start:7px;inset-inline-end:auto;width:2px;height:auto}.journey li.now::before{background:linear-gradient(to bottom,var(--gold) 40%,var(--line-dk) 40%)}.journey .dot{top:0;inset-inline-start:0}}
 @media (max-width:760px){.me-head{grid-template-columns:minmax(0,1fr)}.me-head .placard{min-width:0}.works{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -52,13 +54,14 @@
       <h1 class="rv">שלום <span data-me="first">דנה</span>, <span class="gd">העבודות שלך בדרך לבמה.</span></h1>
       <p class="lead rv" style="--d:.08s">כאן מעלים עבודות, עוקבים אחרי השלבים ומורידים את תעודת ההשתתפות בסוף התחרות.</p>
     </div>
-    <div class="placard rv" style="--d:.12s"><span class="lbl">מספר מתמודדת</span><div class="big">EP-27-0148</div><p><span id="plLv">ג'וניור</span> · <span id="plN">3 קטגוריות</span> · השופטות רואות רק את המספר</p></div>
+    <div class="placard rv" style="--d:.12s"><span class="lbl">מספר מתמודדת</span><div class="big" data-ser>EP-27-0148</div><p><span id="plLv">ג'וניור</span> · <span id="plN">3 קטגוריות</span> · השופטות רואות רק את המספר</p></div>
   </div>
 </section>
 
 <section class="wrap sec-gap stack" style="gap:24px">
+  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>התשלום שלך ממתין לאישור.</b><br>מנהלת התחרות בודקת שהתשלום התקבל. אחרי האישור נשלח לך מייל, וכאן תיפתח האפשרות להגיש עבודות.</div></div>
   <div class="panel rv" aria-label="שלבי התחרות">
-    <div class="panel-hd"><div><h2>איפה את בתחרות</h2></div><span class="badge gold">שלב 2 מתוך 5</span></div>
+    <div class="panel-hd"><div><h2>איפה את בתחרות</h2></div><span class="badge gold" id="stg">שלב 2 מתוך 5</span></div>
     <ol class="journey">
       <li class="done"><i class="dot"></i><b>הרשמה ותשלום</b><span>הושלם · 12.01.27</span></li>
       <li class="now"><i class="dot"></i><b>הגשת עבודות</b><span>פתוח עד 28.02.27</span></li>
@@ -105,11 +108,11 @@
         <div class="opts" style="margin-top:16px" id="disp">
           <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">שם מלא</span><span class="d" data-me="full">דנה לוי</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="d" value="nick" checked><span class="in"><span class="t">כינוי</span><span class="d" data-me="nick">Studio Dana</span><span class="tick"></span></span></label>
-          <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">אנונימי</span><span class="d">EP-27-0148</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">אנונימי</span><span class="d" data-ser>EP-27-0148</span><span class="tick"></span></span></label>
         </div>
       </div>
       <div class="panel rv">
-        <div class="cert-lock"><img src="img/cert-thumb.webp?v=1" alt="תצוגה מוקטנת של תעודת ההשתתפות"><div><h3>תעודת השתתפות</h3><p class="small muted">תיפתח להדפסה עם פרסום התוצאות.</p></div></div>
+        <div class="cert-lock"><div class="cert-th"><img id="certTh" src="img/cert-thumb.webp?v=3" alt="תצוגה מוקטנת של תעודת ההשתתפות"><b id="certThN" data-me="full" aria-hidden="true">דנה לוי</b></div><div><h3>תעודת השתתפות</h3><p class="small muted">תיפתח להדפסה עם פרסום התוצאות.</p></div></div>
         <div class="field" style="margin-top:16px"><label for="certName">השם שיופיע על התעודה</label><input class="input" id="certName" data-me="full" value="דנה לוי"><small class="muted" style="display:block;margin-top:6px;font-size:13px">בעברית או באנגלית, בדיוק כפי שתרצי שייכתב.</small></div>
         <a class="btn btn-line btn-sm btn-block" style="margin-top:16px" href="certificate.html">תצוגה מקדימה</a>
       </div>
@@ -130,17 +133,25 @@
   </form>
 </section>
 </main>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=7"></script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+var PEND=!!(M.pay&&M.pay.s==='pending');
+if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='שלב 1 מתוך 5';
+ var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='ממתין לאישור התשלום';js[1].className='';js[1].querySelector('span').textContent='ייפתח אחרי אישור התשלום'}
+addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
 M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';b.textContent='ממתינה לבדיקה';w.querySelector('.msg').textContent='העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
   if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='העבודה שהוגשה בקטגוריית '+c;mt.appendChild(im)}}
+ if(PEND){ln.remove();w.querySelector('.msg').textContent='ההגשה תיפתח אחרי אישור התשלום.';w.querySelector('.badge').textContent='ממתינה לאישור תשלום'}
  box.appendChild(w)});
 var n=M.cats.length;document.getElementById('plN').textContent=n===1?'קטגוריה אחת':n+' קטגוריות';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
-<script>(function(){var c=document.getElementById('certName');function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v}setTimeout(ld,10);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('השם לתעודה נשמר')})})();</script>
+<script>(function(){var c=document.getElementById('certName');var t=document.getElementById('certThN'),l=document.documentElement.lang;if(l!=='he')document.getElementById('certTh').src='img/cert-thumb-'+l+'.webp?v=3';
+/* the small certificate shows the same name as the field, shrunk to fit */
+function th(){t.textContent=c.value.trim();t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'}
+function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v;th()}setTimeout(ld,10);c.addEventListener('input',th);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('השם לתעודה נשמר')})})();</script>
 <script>document.getElementById('disp').addEventListener('change',function(){toast('הבחירה נשמרה')})</script>
 </body>
 </html>

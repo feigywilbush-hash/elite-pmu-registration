@@ -151,7 +151,7 @@
         <p class="sub">После оплаты вы получите письмо с подтверждением, счёт и доступ в личный кабинет.</p>
         <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Способ оплаты">
           <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">Банковская карта</span><span class="d">Мгновенное подтверждение</span><span class="tick"></span></span></label>
-          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Мгновенное подтверждение</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Подтверждение за один рабочий день</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">Банковский перевод</span><span class="d">Подтверждение за один рабочий день</span><span class="tick"></span></span></label>
         </div>
 
@@ -201,8 +201,8 @@
           <img class="trophy" src="../img/trophy-cut.webp" alt="">
           <h2>Вы участвуете. <span class="gd">Удачи!</span></h2>
           <p class="sub" style="font-size:17px;margin-top:14px">Мы отправили подтверждение и данные для входа на почту. Это ваш порядковый номер. Судьи узнают ваши работы только по нему.</p>
-          <p class="note" id="doneNote" hidden style="margin-top:22px;text-align:start">Банковский перевод ожидает подтверждения. Отправка работ откроется в течение одного рабочего дня.</p>
-          <div class="placard"><span class="lbl">Номер участницы</span><div class="big">EP-27-0148</div><p id="doneCats">Губы · Юниор</p></div>
+          <p class="note" id="doneNote" hidden style="margin-top:22px;text-align:start"></p>
+          <div class="placard"><span class="lbl">Номер участницы</span><div class="big" data-ser></div><p id="doneCats">Губы · Юниор</p></div>
           <div class="row"><a class="btn btn-gold" href="account.html">В личный кабинет <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="upload.html">Требования к работам</a></div>
         </div>
       </div>
@@ -221,7 +221,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=6"></script>
+<script src="../assets/app.ru.js?v=7"></script>
 <script>
 (function(){
  var P={1:[500,800],2:[800,1200],3:[1100,1600]},step=1;
@@ -240,8 +240,11 @@
   var msg=url?'Номер скопирован, открываем Bit':'Номер скопирован. Откройте Bit на телефоне';
   if(!navigator.clipboard){toast(msg.replace('Номер скопирован','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
- function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
- try{localStorage.removeItem('ep_works')}catch(e){} f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
+ // Card payments are confirmed at once. Bit and bank transfers wait for the manager's approval (admin.html) before works can be submitted.
+ // Saved only when the registration is completed, so opening the form again never changes an existing registration.
+ var pay=null;
+ function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value,cn:document.getElementById('cn').selectedIndex};o.pay=pay;o.ser=newSer();fillSer(o.ser);localStorage.removeItem('ep_works');localStorage.removeItem('ep_cert');localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
+ f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
  function names(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.dataset.n})}
  function upd(){var s=names(),n=s.length;
@@ -261,7 +264,7 @@
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'Оплата через Bit ожидает проверки. Отправка работ откроется сразу после подтверждения.':'Банковский перевод ожидает подтверждения. Отправка работ откроется в течение одного рабочего дня.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'Оплата через Bit ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения.':'Банковский перевод ожидает подтверждения менеджером конкурса. Отправка работ откроется в личном кабинете сразу после подтверждения.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
@@ -273,6 +276,7 @@ if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventLi
    if(step===1&&!sel().length){document.getElementById('limit').textContent='Выберите хотя бы одну категорию.';return}
    if(step===2){var bad=['fn','ln','em','tel'].map(function(i){return document.getElementById(i)}).filter(function(x){var v=!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()));x.classList.toggle('err',v);x.setAttribute('aria-invalid',v);return v});var phI=document.getElementById('ph'),noPh=!phI.files.length;document.getElementById('phPrev').classList.toggle('err',noPh);if(bad.length||noPh){toast(bad.length?'Заполните обязательные поля':'Загрузите фото');(bad[0]||phI).focus();return}}
    if(step===3&&!document.getElementById('agree').checked){toast('Примите правила конкурса');return}
+   if(step===3){var pv=f.querySelector('input[name=pm]:checked').value;pay={m:pv,s:pv==='card'?'paid':'pending'};saveMe()}
    go(step+1)}
   if(e.target.closest('[data-prev]'))go(step-1)});
 

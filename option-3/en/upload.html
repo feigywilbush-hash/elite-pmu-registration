@@ -44,7 +44,7 @@
 <section class="ph-sec wrap">
   <div class="ph-row">
     <div>
-      <span class="kicker">Submit work · EP-27-0148</span>
+      <span class="kicker">Submit work · <span data-ser>EP-27-0148</span></span>
       <h1 class="rv">Your work, <span class="gd">perfectly framed.</span></h1>
       <p class="lead rv" style="--d:.08s">Upload four photos for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
     </div>
@@ -58,6 +58,8 @@
 
 <section class="wrap sec-gap stack" style="gap:24px">
   <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>The competition team reopened this submission for correction.</b><br>The "after" photo in daylight is missing. Replace the marked photo and send again.</div></div>
+
+  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Submission is not open yet: your payment is awaiting approval.</b><br>Once the competition manager approves the payment, we will email you and the submission form will open here. In the meantime you can go over the guidelines and examples.</div></div>
 
   <form class="panel gold rv" onsubmit="return false" id="upForm">
     <div class="panel-hd"><div><h2 id="catTitle">Smoky Eyeliner · Junior</h2><p>JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo.</p></div><span class="badge warn" id="catBadge">Reopened for correction</span></div>
@@ -113,7 +115,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/app.en.js?v=6"></script>
+<script src="../assets/app.en.js?v=7"></script>
 <script>
 (function(){var f=document.getElementById('upForm');
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Photos: '+n+' of 4';document.getElementById('progB').style.width=n*25+'%'}
@@ -129,6 +131,8 @@ function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[
   if(!t[3]||(!REAL&&c==='liner'&&i===1)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';p.style.cssText=i===2?'object-position:30% 50%;transform:scale(1.5)':i===3?'transform:scaleX(-1)':'';z.classList.add('has')}});
  f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!W[c]:c==='lips'});prog()}
 document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('catTabs').style.display='none'}
+addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
 var q=new URLSearchParams(location.search).get('cat'),first=document.querySelector('#catTabs button');setCat(T[q]&&document.querySelector('#catTabs [data-c='+q+']')?q:(document.querySelector('#catTabs [data-c=liner]')?'liner':first.dataset.c));})();
 </script>
 </body>
