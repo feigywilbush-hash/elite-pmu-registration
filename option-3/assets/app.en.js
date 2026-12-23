@@ -24,6 +24,10 @@ var CAT={lips:'Lip Blush',liner:'Smoky Eyeliner',powder:'Powder Brows',micro:'Mi
 function newSer(){var u=[];try{u=JSON.parse(localStorage.getItem('ep_sers')||'[]')}catch(e){}var s;do{s='EP-27-'+(1000+Math.floor(Math.random()*9000))}while(u.indexOf(s)>-1);u.push(s);try{localStorage.setItem('ep_sers',JSON.stringify(u))}catch(e){}return s}
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
 if(ME&&ME.fn&&!ME.ser){ME.ser=newSer();try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}}
+
+function regs(){try{return JSON.parse(localStorage.getItem('ep_regs')||'[]')}catch(e){return []}}
+function putReg(o){var l=regs(),i=l.map(function(r){return r.ser}).indexOf(o.ser);if(i<0)l.unshift(o);else l[i]=Object.assign(l[i],o);localStorage.setItem('ep_regs',JSON.stringify(l))}
+if(ME&&ME.fn&&ME.em&&ME.cats.length&&!regs().some(function(r){return r.ser===ME.ser}))try{putReg(Object.assign({pay:{m:'card',s:'paid'},photo:PH},ME))}catch(e){}
 if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'Contestant'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
 function fillMe(){fillSer(ME.ser);var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};

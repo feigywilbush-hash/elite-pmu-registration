@@ -34,7 +34,8 @@
 .drawer h2{font-size:30px;margin-top:6px}
 .dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;font-size:15px;margin-top:18px}
 .dl dt{color:var(--mute-dk)}
-.dl dd{margin:0}
+.dl dd{margin:0;overflow-wrap:anywhere}
+#dwPh{width:84px;height:84px;border-radius:50%;object-fit:cover;margin-top:14px}
 .dw-work{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dk)}
 .dw-work img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .dw-work b{display:block}
@@ -98,19 +99,11 @@
   <button class="close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <span class="kicker" id="dwSer">EP-27-0148</span>
   <h2 id="dwName">Дана Леви</h2>
-  <dl class="dl">
-    <dt>Эл. почта</dt><dd dir="ltr" style="text-align:left">dana@example.com</dd>
-    <dt>Телефон</dt><dd dir="ltr" style="text-align:left">050-000-0000</dd>
-    <dt>Страна</dt><dd>Израиль</dd>
-    <dt>Уровень</dt><dd>Юниор · 1–3 года</dd>
-    <dt>Отображение</dt><dd>Псевдоним: Studio Dana</dd>
-    <dt>Оплата</dt><dd>₪1,100 · 12.01.27 · <a href="#" style="color:var(--gold-hi)">Счёт</a></dd>
-  </dl>
+  <img id="dwPh" alt="" hidden>
+  <dl class="dl" id="dwDl"></dl>
   <div class="hr"></div>
   <h3 style="font-size:20px">Работы</h3>
-  <div class="dw-work"><img src="../img/real-lips.webp?v=21" alt=""><div><b>Губы</b><span class="small muted">Отправлена 02.02.27</span></div><span class="badge ok">Одобрена</span></div>
-  <div class="dw-work"><img src="../img/real-liner.webp?v=21" alt=""><div><b>Айлайнер</b><span class="small muted">Открыта для исправления 05.02.27</span></div><span class="badge warn">Исправляется</span></div>
-  <div class="dw-work"><span class="empty"></span><div><b>Пудровые брови</b><span class="small muted">Ещё не отправлена</span></div><span class="badge idle">Нет работы</span></div>
+  <div id="dwWorks"></div>
   <div class="field" style="margin-top:22px"><label for="msg">Сообщение участнице</label><textarea class="input" id="msg" placeholder="Что нужно исправить?"></textarea></div>
   <div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-toast="Форма открыта, участница получила письмо" style="flex:1">Открыть форму для исправления</button><button class="btn btn-gold btn-sm" data-toast="Письмо отправлено" style="flex:1">Отправить письмо</button></div>
 </aside>
@@ -129,7 +122,7 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Отмена</button><button class="btn btn-gold btn-sm" data-close data-toast="Открыто для исправления, письмо отправлено" style="flex:1">Открыть и отправить</button></div>
   </div>
 </div>
-<script src="../assets/app.ru.js?v=7"></script>
+<script src="../assets/app.ru.js?v=8"></script>
 <script>
 (function(){
 var P=[['EP-27-0148','Дана Леви','Израиль','Юниор',['Губы','Айлайнер','Пудровые брови'],[1,1,0],'Оплачено','Псевдоним'],
@@ -142,18 +135,33 @@ var P=[['EP-27-0148','Дана Леви','Израиль','Юниор',['Губ�
 ['EP-27-0141','Irina Sokol','Россия','Мастер',['Губы','Пудровые брови'],[1,1,0],'Оплачено','Анонимно']];
 
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
-var M=null,WK={};try{M=JSON.parse(localStorage.getItem('ep_reg')||'null');WK=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-if(M&&M.fn&&M.pay&&M.cats&&M.cats.length)P.unshift([M.ser,esc(M.fn+' '+(M.ln||'')).trim(),['Израиль','США','Россия','Украина','Другая'][M.cn]||'Другая',LVL[M.lv]||LVL.junior,M.cats.map(function(c){return CAT[c]}),[0,M.cats.filter(function(c){return WK[c]}).length,0],M.pay.s==='paid'?'Оплачено':'Ожидает',{full:'Полное имя',nick:'Псевдоним',anon:'Анонимно'}[M.disp]||'Полное имя',esc(M.em),M.pay.m==='bit'?'Bit':'Банковский перевод']);
+var WK={},R={};try{WK=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+var CN=['Израиль','США','Россия','Украина','Другая'],YR=['Менее года','1–3 года','3–5 лет','Более 5 лет'],DS={full:'Полное имя',nick:'Псевдоним',anon:'Анонимно'},PM={card:'Банковская карта',bit:'Bit',bank:'Банковский перевод'};
+P=regs().filter(function(m){return m.fn&&m.pay&&m.cats&&m.cats.length}).map(function(m){R[m.ser]=m;m.w=ME&&ME.ser===m.ser?WK:m.works||{};
+ return [m.ser,esc((m.fn+' '+(m.ln||'')).trim()),CN[m.cn]||'Другая',LVL[m.lv]||LVL.junior,m.cats.map(function(c){return CAT[c]}),[0,m.cats.filter(function(c){return m.w[c]}).length,0],m.pay.s==='paid'?'Оплачено':'Ожидает',DS[m.disp]||'Полное имя',esc(m.em),PM[m.pay.m]]}).concat(P);
+function mail(p){return p[8]||(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com'}
 document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
  var st=fix?'<span class="badge warn">Исправляется</span>':pend?'<span class="badge gold">'+pend+' на проверку</span>':'';
- return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+(p[8]||(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com')+'</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Оплачено'?'<span class="badge ok">Оплачено</span>':'<div class="payc"><span class="badge bad">Ожидает</span><small>'+(p[9]||'Банковский перевод')+'</small><button class="btn btn-gold btn-xs" data-pay>Подтвердить</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Данные</button></div></td></tr>'}).join('');
+ return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+mail(p)+'</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='Оплачено'?'<span class="badge ok">Оплачено</span>':'<div class="payc"><span class="badge bad">Ожидает</span><small>'+(p[9]||'Банковский перевод')+'</small><button class="btn btn-gold btn-xs" data-pay>Подтвердить</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Данные</button></div></td></tr>'}).join('');
 var Q=[['#1031','Губы','Мастер','real-lips',[1,1,1,1]],['#1038','Айлайнер','Юниор','real-liner',[1,1,1,0]],['#1045','Пудровые брови','Юниор','real-powder',[1,1,1,1]],['#1052','Микроблейдинг','Мастер','real-micro',[1,1,1,1]],['#1059','Волосковая техника','Мастер','real-hyper',[1,1,1,1]],['#1066','Губы','Юниор','real-lips',[1,1,1,1]]];
 var L=['До','Анфас','Крупный план','Сбоку'];
 document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="../img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="../img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">На исправление</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="Работа одобрена и передана судьям">Одобрить</button></div></article>'}).join('');
 document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;
- if(b.closest('tr').cells[0].textContent===(M&&M.ser)){try{var o=JSON.parse(localStorage.getItem('ep_reg'));o.pay.s='paid';localStorage.setItem('ep_reg',JSON.stringify(o))}catch(x){}}
- b.closest('td').innerHTML='<span class="badge ok">Оплачено</span>';toast('Оплата подтверждена. Отправка открыта, участница получила письмо')});
-document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;document.getElementById('dwSer').textContent=tr.cells[0].textContent;document.getElementById('dwName').textContent=tr.querySelector('.person div').firstChild.textContent});
+ var id=b.closest('tr').cells[0].textContent,m=R[id];
+ if(m){m.pay.s='paid';try{putReg({ser:id,pay:m.pay});if(ME&&ME.ser===id){ME.pay=m.pay;localStorage.setItem('ep_reg',JSON.stringify(ME))}}catch(x){}}
+ P.forEach(function(p){if(p[0]===id)p[6]='Оплачено'});
+ b.closest('td').innerHTML='<span class="badge ok">Оплачено</span>';toast('Оплата подтверждена, отправка работ открыта')});
+
+document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;var id=tr.cells[0].textContent,p=P.filter(function(x){return x[0]===id})[0],m=R[id],n=p[4].length;
+ document.getElementById('dwSer').textContent=id;document.getElementById('dwName').innerHTML=p[1];
+ var ph=document.getElementById('dwPh');ph.hidden=!(m&&m.photo);if(m&&m.photo)ph.src=m.photo;
+ var d=m&&m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):m?'':'12.01.27',sum=m&&m.sum||[0,500,800,1100][n];
+ var rows=[['Эл. почта',mail(p),1],['Телефон',m?esc(m.tel):'050-000-0000',1],['Страна',p[2]],['Уровень',p[3]],['Стаж',m?YR[m.yrs]:p[3]===LVL.master?YR[2]:YR[1]],['Категории',p[4].join(', ')],['Инстаграм / сайт',m?esc(m.ig):'',1],['Отображение',p[7]],['Псевдоним для результатов',m?esc(m.nick):''],['Дата регистрации',d],['Сумма','₪'+sum.toLocaleString('he-IL')],['Оплата',(p[9]||(p[6]==='Оплачено'?PM.card:PM.bank))+' · '+p[6]]];
+ document.getElementById('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">Не заполнено</span>')+'</dd>'}).join('');
+ var im=['real-lips','real-liner','real-powder','real-micro','real-hyper'],nm=[CAT.lips,CAT.liner,CAT.powder,CAT.micro,CAT.hyper],ST=[['ok','Одобрена'],['gold','Ожидает проверки'],['warn','Исправляется'],['idle','Ещё не отправлена']];
+ document.getElementById('dwWorks').innerHTML=p[4].map(function(c,i){var k=i<p[5][0]?0:i<p[5][0]+p[5][1]?1:i<p[5][0]+p[5][1]+p[5][2]?2:3,src='../img/'+(im[nm.indexOf(c)]||'real-hyper')+'.webp?v=21';
+  if(m){var w=m.w[m.cats[i]];k=w?1:3;src=typeof w==='string'&&w.indexOf('data:image/')===0?w:''}
+  return '<div class="dw-work">'+(k<3&&src?'<img src="'+src+'" alt="">':'<span class="empty"></span>')+'<div><b>'+c+'</b></div><span class="badge '+ST[k][0]+'">'+ST[k][1]+'</span></div>'}).join('')});
 document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
 })();
 </script>

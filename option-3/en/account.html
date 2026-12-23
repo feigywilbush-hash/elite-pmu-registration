@@ -127,14 +127,14 @@
       <div class="field"><label for="a2">Last name</label><input class="input" id="a2" data-me="last" value="Levi"></div>
       <div class="field"><label for="a3">Email</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" value="dana@example.com"></div>
       <div class="field"><label for="a4">Phone</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr" value="050-000-0000"></div>
-      <div class="field"><label for="a5">Country</label><select class="select" id="a5"><option>Israel</option><option>Other</option></select></div>
+      <div class="field"><label for="a5">Country</label><select class="select" id="a5"><option>Israel</option><option>United States</option><option>Russia</option><option>Ukraine</option><option>Other</option></select></div>
       <div class="field"><label for="a6">Nickname for the results</label><input class="input" id="a6" data-me="nick" value="Studio Dana"></div>
     </div>
-    <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" data-toast="Details saved">Save changes</button></div>
+    <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" id="saveDet">Save changes</button></div>
   </form>
 </section>
 </main>
-<script src="../assets/app.en.js?v=7"></script>
+<script src="../assets/app.en.js?v=8"></script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
@@ -153,6 +153,12 @@ if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)
 
 function th(){t.textContent=c.value.trim();t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'}
 function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v;th()}setTimeout(ld,10);c.addEventListener('input',th);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('Certificate name saved')})})();</script>
-<script>document.getElementById('disp').addEventListener('change',function(){toast('Your choice was saved')})</script>
+<script>(function(){function $(i){return document.getElementById(i)}
+function save(o){if(!ME)return;Object.assign(ME,o);try{localStorage.setItem('ep_reg',JSON.stringify(ME));putReg(Object.assign({ser:ME.ser},o))}catch(e){}}
+if(ME&&ME.cn>=0)$('a5').selectedIndex=ME.cn;if(ME&&!ME.nick)$('a6').value='';
+$('disp').addEventListener('change',function(e){save({disp:e.target.value});toast('Your choice was saved')});
+$('saveDet').addEventListener('click',function(){var v=function(i){return $(i).value.trim()};
+ if(!v('a1')||!v('a2')||!v('a4')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('a3'))){toast('Please fill in the required fields');return}
+ save({fn:v('a1'),ln:v('a2'),em:v('a3'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6')});if(ME)fillMe();toast('Details saved')})})();</script>
 </body>
 </html>
