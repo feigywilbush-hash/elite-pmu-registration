@@ -51,7 +51,7 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='Перейти к содержанию';b.insertBefore(sk,b.firstChild);
  var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный чемпионат по перманентному макияжу</span><nav aria-label="Правовая информация"><a href="terms.html">Правила</a><a href="accessibility.html">Доступность</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
+ if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный чемпионат по перманентному макияжу</span><nav aria-label="Правовая информация"><a href="terms.html">Правила участия</a><a href="accessibility.html">Доступность сайта</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
 

@@ -110,7 +110,7 @@ sh.innerHTML='<style>'
 +'<div class="body main"><h3>'+GROUPS[0][0]+'</h3><div class="size" role="group" aria-label="Размер текста"><span>Размер текста</span><button type="button" data-s="1" aria-label="Увеличить текст">+</button><b aria-live="polite"></b><button type="button" data-s="-1" aria-label="Уменьшить текст">−</button></div>'
 +GROUPS.map(function(g,i){return (i?'<h3>'+g[0]+'</h3>':'')+'<div class="grid" role="group" aria-label="'+g[0]+'">'+g[1].map(function(t){return '<button type="button" class="t" data-k="'+t[0]+'"'+(t[0]==='map'?'':' aria-pressed="false"')+'>'+svg(I[t[0]])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'}).join('')
 +'</div><div class="body map" hidden><button type="button" class="back">'+svg(I.chev)+'Назад к настройкам</button><nav aria-label="Структура страницы"></nav></div>'
-+'<div class="bot"><a href="accessibility.html">'+svg(I.doc)+'Доступность</a><button type="button" class="reset">'+svg(I.reset)+'Сбросить</button></div></div>'
++'<div class="bot"><a href="accessibility.html">'+svg(I.doc)+'Доступность сайта</a><button type="button" class="reset">'+svg(I.reset)+'Сбросить</button></div></div>'
 +'<div class="sr" role="status"></div>';
 function $(q){return sh.querySelector(q)}
 var fab=$('.fab'),panel=$('.panel'),veil=$('.veil'),line=$('.line'),main=$('.main'),map=$('.map'),say=$('.sr');
