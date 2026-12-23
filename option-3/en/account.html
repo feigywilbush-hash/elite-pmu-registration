@@ -7,7 +7,7 @@
 <script src="../assets/a11y.en.js?v=3"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=4">
+<link rel="stylesheet" href="../assets/app.css?v=5">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -44,7 +44,7 @@
 @media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:minmax(0,1fr);gap:0}.journey li{padding:0 30px 22px 0;padding-inline:30px 0}.journey li::before{top:0;bottom:0;inset-inline-start:7px;inset-inline-end:auto;width:2px;height:auto}.journey li.now::before{background:linear-gradient(to bottom,var(--gold) 40%,var(--line-dk) 40%)}.journey .dot{top:0;inset-inline-start:0}}
 @media (max-width:760px){.me-head{grid-template-columns:minmax(0,1fr)}.me-head .placard{min-width:0}.works{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=2">
+<link rel="stylesheet" href="../assets/ltr.css?v=3">
 </head>
 <body data-role="contestant" data-page="account.html">
 <main id="main">
@@ -134,16 +134,18 @@
   </form>
 </section>
 </main>
-<script src="../assets/app.en.js?v=8"></script>
+<script src="../assets/app.en.js?v=9"></script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+var REG=regs().filter(function(r){return r.ser===M.ser})[0]||{};
 var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='Stage 1 of 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='Awaiting payment approval';js[1].className='';js[1].querySelector('span').textContent='Opens after payment approval'}
-addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
+addEventListener('storage',function(e){if(e.key==='ep_reg'||e.key==='ep_regs')location.reload()});
 M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
- if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';b.textContent='Awaiting review';w.querySelector('.msg').textContent='Your work was received and is being reviewed by the competition team.';ln.className='btn btn-line btn-sm';ln.textContent='View submission';
+ if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Approved':'Awaiting review';w.querySelector('.msg').textContent=okd?'The work was approved and sent to the judges.':'Your work was received and is being reviewed by the competition team.';ln.className='btn btn-line btn-sm';ln.textContent='View submission';
+  if(ws==='fix'){b.className='badge warn';b.textContent='Reopened for correction';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='Correct the submission'}
   if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='The work submitted in the category '+c;mt.appendChild(im)}}
  if(PEND){ln.remove();w.querySelector('.msg').textContent='Submission opens after the payment is approved.';w.querySelector('.badge').textContent='Awaiting payment approval'}
  box.appendChild(w)});

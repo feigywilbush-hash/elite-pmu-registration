@@ -1,10 +1,12 @@
 -- Elite PMU: registrations, payments and submitted works (Supabase / PostgreSQL).
--- Every visitor signs in with a code sent to their email. Permissions are enforced here, not in the pages.
+-- Contestants sign in with email and password; a forgotten password is reset by an emailed link. Permissions are enforced here, not in the pages.
 
 -- Managers and judges, by email. Rows are added only from the Supabase dashboard.
 create table public.staff (
   email text primary key check (email = lower(email)),
-  role  text not null check (role in ('admin', 'judge'))
+  role  text not null check (role in ('admin', 'judge')),
+  categories text[] not null default '{}'  -- what a judge scores, chosen by the managers
+                check (categories <@ array['lips', 'liner', 'powder', 'micro', 'hyper'])
 );
 
 create function public.has_role(r text) returns boolean

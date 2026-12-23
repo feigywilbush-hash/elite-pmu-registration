@@ -7,7 +7,7 @@
 <script src="../assets/a11y.en.js?v=3"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=4">
+<link rel="stylesheet" href="../assets/app.css?v=5">
 <style>
 .auth{min-height:calc(100vh - 84px - 80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:max(30px,5vw);padding-block:max(50px,5vw)}
 .auth-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:520px}
@@ -18,10 +18,13 @@
 .card{max-width:520px;width:100%;justify-self:center}
 .card h1{font-size:max(40px,3.4vw)}
 .card .sub{color:var(--mute-dk);margin-top:12px}
-.card form{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.card form{margin-top:14px;display:flex;flex-direction:column;gap:18px}
+.card form .sub{margin-bottom:8px}
 .card .row.between a{font-size:14px;color:var(--gold-hi)}
-.code{display:flex;gap:10px;direction:ltr;justify-content:center}
-.code input{width:56px;height:64px;text-align:center;font-size:26px;font-weight:700;padding:0}
+.lnk{font-size:14px;font-weight:700;color:var(--gold-hi);align-self:center}
+.lnk:hover{text-decoration:underline}
+.card .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
+.card h1:focus{outline:none}
 .alt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk);font-size:15px;color:var(--mute-dk);text-align:center}
 .alt a{color:var(--gold-hi);font-weight:700}
 .roles{margin-top:30px}
@@ -31,27 +34,36 @@
 .roles .opt .t{font-size:15px}
 @media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth-art{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=2">
+<link rel="stylesheet" href="../assets/ltr.css?v=3">
 </head>
 <body data-role="public" data-page="login.html">
 <main id="main" class="wrap">
   <div class="auth">
     <div class="panel gold card rv">
       <span class="kicker">Personal area</span>
-      <h1 style="margin-top:14px">Welcome.</h1>
-      <p class="sub">Sign in with the email you registered with. We will send you a one-time code, no passwords.</p>
-
       <form id="f1" onsubmit="return false">
-        <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" dir="ltr" autocomplete="email" placeholder="name@email.com"></div>
-        <button class="btn btn-gold btn-block" id="send">Send sign-in code <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div><h1>Welcome.</h1><p class="sub">Sign in with the email and password you chose when registering.</p></div>
+        <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" dir="ltr" autocomplete="username" placeholder="name@email.com" required></div>
+        <div class="field"><div class="row between"><label for="pw">Password</label><button type="button" class="lnk" data-go="f2">Forgot password</button></div><div class="pw"><input class="input" id="pw" type="password" dir="ltr" autocomplete="current-password" required><button type="button" class="pw-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>
+        <button class="btn btn-gold btn-block">Sign in <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
 
       <form id="f2" onsubmit="return false" hidden>
-        <div class="field"><span class="lab" id="codeL">The code we emailed you</span>
-          <div class="code" role="group" aria-labelledby="codeL"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 1"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 2"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 3"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 4"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 5"><input class="input" maxlength="1" inputmode="numeric" aria-label="Digit 6"></div>
-        </div>
-        <a class="btn btn-gold btn-block" id="enter" href="account.html">Sign in</a>
-        <div class="row between"><button type="button" class="btn-ghost" style="padding:0;height:auto" id="back">Change email</button><a href="#" data-toast="We sent a new code">Send again</a></div>
+        <div><h1>Forgot your password?</h1><p class="sub">Enter the email you registered with and we will send a link to choose a new password.</p></div>
+        <div class="field"><label for="em2">Email</label><input class="input" id="em2" type="email" dir="ltr" autocomplete="username" placeholder="name@email.com" required></div>
+        <button class="btn btn-gold btn-block">Send link <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lnk" data-go="f1">Back to sign in</button>
+      </form>
+
+      <form id="f3" onsubmit="return false" hidden>
+        <div role="status"><h1 tabindex="-1">Check your email.</h1><p class="sub">If <bdi id="sentTo"></bdi> is registered with us, we will send it a link to choose a new password. Check the spam folder too.</p></div>
+        <button type="button" class="btn btn-line btn-block" data-go="f1">Back to sign in</button>
+      </form>
+
+      <form id="f4" onsubmit="return false" hidden>
+        <div><h1>New password.</h1><p class="sub">Choose a password of at least 8 characters.</p></div>
+        <div class="field"><label for="np">New password</label><div class="pw"><input class="input" id="np" type="password" dir="ltr" autocomplete="new-password" minlength="8" required><button type="button" class="pw-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>
+        <button class="btn btn-gold btn-block">Save and sign in <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
 
       <div class="roles">
@@ -68,13 +80,25 @@
     <div class="auth-art" aria-hidden="true"><img src="../img/cup-client.webp?v=2" alt=""><span class="cap">ELITE PMU · 2027</span></div>
   </div>
 </main>
-<script src="../assets/app.en.js?v=8"></script>
+<script src="../assets/app.en.js?v=9"></script>
 <script>
-(function(){var f1=document.getElementById('f1'),f2=document.getElementById('f2'),en=document.getElementById('enter');
-document.getElementById('send').addEventListener('click',function(){f1.hidden=true;f2.hidden=false;f2.querySelector('input').focus()});
-document.getElementById('back').addEventListener('click',function(){f2.hidden=true;f1.hidden=false});
-var ins=f2.querySelectorAll('.code input');ins.forEach(function(i,k){i.addEventListener('input',function(){if(i.value&&ins[k+1])ins[k+1].focus()});i.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!i.value&&ins[k-1])ins[k-1].focus()})});
-document.getElementById('roles').addEventListener('change',function(e){en.href=e.target.value});})();
+
+(function(){function $(i){return document.getElementById(i)}
+var F=['f1','f2','f3','f4'];
+function show(id){F.forEach(function(x){$(x).hidden=x!==id});var i=$(id).querySelector('input')||$(id).querySelector('h1');i.focus()}
+function ok(i){var v=i.value.trim(),bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(i.id==='np'&&i.value.length<8);i.classList.toggle('err',bad);i.setAttribute('aria-invalid',bad);return !bad}
+function enter(){
+ 
+ var m=$('em').value.trim().toLowerCase(),j=null;try{j=JSON.parse(localStorage.getItem('ep_judges')||'[]').filter(function(x){return x.email===m})[0]}catch(e){}
+ if(m&&j){localStorage.setItem('ep_judge',j.id);location.href='judge.html';return}
+ location.href=document.querySelector('#roles input:checked').value}
+F.forEach(function(x){$(x).noValidate=true});
+document.querySelector('.card').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='f2')$('em2').value=$('em').value;show(b.dataset.go)});
+document.querySelector('.card').addEventListener('input',function(e){if(e.target.classList.contains('err'))ok(e.target)});
+$('f1').addEventListener('submit',function(){var a=ok($('em')),b=ok($('pw'));if(a&&b)enter();else{toast('Please enter your email and password');(a?$('pw'):$('em')).focus()}});
+$('f2').addEventListener('submit',function(){if(!ok($('em2'))){toast('Please enter a valid email');return}$('sentTo').textContent=$('em2').value.trim();show('f3')});
+$('f4').addEventListener('submit',function(){if(!ok($('np'))){toast('The password must be at least 8 characters');return}enter()});
+if(new URLSearchParams(location.search).has('reset'))show('f4')})();
 </script>
 </body>
 </html>

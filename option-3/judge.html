@@ -7,7 +7,7 @@
 <script src="assets/a11y.js?v=3"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 <style>
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
 .piece{display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease)}
@@ -34,8 +34,9 @@
   <div class="ph-row">
     <div>
       <span class="kicker">ממשק שיפוט</span>
-      <h1 class="rv">האולם שלך. <span class="gd">42 עבודות מחכות.</span></h1>
+      <h1 class="rv">האולם שלך. <span class="gd">העבודות מחכות.</span></h1>
       <p class="lead rv" style="--d:.08s">כל עבודה מוצגת לפי מספר סידורי בלבד. אין שמות, אין פרטים מזהים. שופטים לפי הקריטריונים שנקבעו לכל קטגוריה.</p>
+      <p class="row" id="mine" style="margin-top:14px;gap:8px;flex-wrap:wrap"></p>
     </div>
     <div class="panel gold blind rv" style="--d:.12s;max-width:380px;padding:18px 20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2.1-2.6 3.4M6.4 7.4C4.4 8.8 3 10.8 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><div><b>שיפוט עיוור</b><p class="small muted">גם הציונים של שופטות אחרות מוסתרים ממך עד סוף השיפוט.</p></div></div>
   </div>
@@ -43,33 +44,38 @@
 
 <section class="wrap sec-gap">
   <div class="stats rv" style="margin-bottom:28px">
-    <div class="stat hl"><span class="l">נשפטו</span><div class="v">18/42</div><div class="bar" style="margin-top:12px"><i style="width:43%"></i></div></div>
-    <div class="stat"><span class="l">נשארו</span><div class="v">24</div></div>
-    <div class="stat"><span class="l">ממוצע הציונים שלך</span><div class="v">78.4</div></div>
-    <div class="stat"><span class="l">השיפוט נסגר</span><div class="v">15.03</div><div class="s" style="color:var(--warn)">עוד 12 ימים</div></div>
+    <div class="stat hl"><span class="l">נשפטו</span><div class="v" id="jDone"></div><div class="bar" style="margin-top:12px"><i id="jBar"></i></div></div>
+    <div class="stat"><span class="l">נשארו</span><div class="v" id="jLeft"></div></div>
+    <div class="stat"><span class="l">ממוצע הציונים שלך</span><div class="v" id="jAvg"></div></div>
+    <div class="stat"><span class="l">השיפוט נסגר</span><div class="v ph">[תאריך]</div></div>
   </div>
 
   <div class="toolbar">
     <div class="tabs" role="tablist" id="catT">
-      <button role="tab" aria-selected="true" data-c="all">הכל <span class="n">42</span></button>
-      <button role="tab" aria-selected="false" data-c="lips">שפתיים <span class="n">14</span></button>
-      <button role="tab" aria-selected="false" data-c="liner">אייליינר <span class="n">16</span></button>
-      <button role="tab" aria-selected="false" data-c="powder">גבות פודרה <span class="n">12</span></button>
     </div>
-    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="סינון לפי מצב" id="st"><option value="all">כל העבודות</option><option value="todo">ממתינות לשיפוט</option><option value="done">נשפטו</option></select><select class="select" style="height:46px;width:auto" aria-label="רמה"><option>כל הרמות</option><option>ג'וניור</option><option>מאסטר</option></select></div>
+    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="סינון לפי מצב" id="st"><option value="all">כל העבודות</option><option value="todo">ממתינות לשיפוט</option><option value="done">נשפטו</option></select><select class="select" style="height:46px;width:auto" aria-label="רמה" id="lv"><option value="all">כל הרמות</option><option value="junior">ג'וניור</option><option value="master">מאסטר</option></select><select class="select" style="height:46px;width:auto" aria-label="תצוגה בתור שופטת" id="who"></select></div>
   </div>
   <div class="gallery" id="gal"></div>
 </section>
 </main>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
+<script src="assets/scores.js?v=1"></script>
 <script>
-(function(){var C={lips:['שפתיים','real-lips'],liner:['אייליינר','real-liner'],powder:['גבות פודרה','real-powder']},keys=['lips','liner','powder'],L=["ג'וניור",'מאסטר'];
-var W=[];for(var i=0;i<24;i++){var c=keys[i%3];W.push({id:'#'+(1017+i*7),c:c,l:L[(i>>1)%2],s:i%3!==1&&i<14?Math.round(64+((i*37)%30)+((i*13)%7)/10*10)/1:null})}
-function draw(){var cat=document.querySelector('#catT [aria-selected=true]').dataset.c,st=document.getElementById('st').value;
- document.getElementById('gal').innerHTML=W.filter(function(w){return (cat==='all'||w.c===cat)&&(st==='all'||(st==='done')===(w.s!==null))}).map(function(w){
-  return '<a class="piece'+(w.s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.id)+'"><div class="frame"><div class="mat"><img src="img/'+C[w.c][1]+'.webp?v=21" alt="עבודה '+w.id+'" loading="lazy"></div></div><div class="placard"><div><b>'+w.id+'</b><span>'+C[w.c][0]+' · '+w.l+'</span></div>'+(w.s!==null?'<span class="sc">'+w.s+'</span>':'<span class="pend">לשיפוט ←</span>')+'</div></a>'}).join('')||'<p class="muted">אין עבודות בסינון הזה.</p>'}
-document.getElementById('catT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw()});
-document.getElementById('st').addEventListener('change',draw);draw()})();
+/* a judge sees only the approved works in the categories the managers gave her */
+(function(){function $(i){return document.getElementById(i)}
+var my=JUDGE?JUDGE.cats:[],jid=JUDGE?JUDGE.id:0,L=ALL.filter(function(w){return my.indexOf(w.c)>-1});
+var done=0,tot=0;L.forEach(function(w){var s=scoreOf(w,jid);if(s!==null){done++;tot+=s}});
+$('jDone').textContent=done+'/'+L.length;$('jBar').style.width=(L.length?done/L.length*100:0)+'%';$('jLeft').textContent=L.length-done;$('jAvg').textContent=done?(tot/done).toFixed(1):'–';
+$('mine').innerHTML=my.length?'<b>הקטגוריות שלך:</b>'+my.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join(''):'';
+tabs($('catT'),[['all','הכל',L.length]].concat(CATS.filter(function(c){return my.indexOf(c)>-1}).map(function(c){return [c,CAT[c],L.filter(function(w){return w.c===c}).length]})),'all');
+/* preview only: with real sign-in every judge enters with her own email */
+judges().forEach(function(j){$('who').add(new Option('תצוגה: '+j.name,j.id,false,j.id===jid))});$('who').hidden=judges().length<2;
+$('who').addEventListener('change',function(){localStorage.setItem('ep_judge',this.value);location.reload()});
+function draw(){var cat=picked($('catT')),st=$('st').value,lv=$('lv').value;
+ var X=L.filter(function(w){return (cat==='all'||w.c===cat)&&(lv==='all'||w.l===lv)&&(st==='all'||(st==='done')===(scoreOf(w,jid)!==null))});
+ $('gal').innerHTML=X.map(function(w){var s=scoreOf(w,jid);
+  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'עבודה '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">לשיפוט ←</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!JUDGE?'עוד לא נוספו שופטות. מוסיפים אותן בניהול, בלשונית "שופטות".':!L.length?'אין כרגע עבודות לשיפוט בקטגוריות שלך. הן יופיעו כאן אחרי אישור של מנהלת התחרות.':'אין עבודות בסינון הזה.')+'</p>'}
+onTab($('catT'),draw);$('st').addEventListener('change',draw);$('lv').addEventListener('change',draw);draw()})();
 </script>
 </body>
 </html>

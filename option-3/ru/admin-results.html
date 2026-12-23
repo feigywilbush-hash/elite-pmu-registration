@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=4">
+<link rel="stylesheet" href="../assets/app.css?v=5">
 <style>
 .judges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .jd{padding:14px 16px;border-radius:12px;background:rgba(6,11,26,.4);box-shadow:inset 0 0 0 1px var(--line-dk)}
@@ -51,7 +51,7 @@ tr.p1 td{background:rgba(217,182,110,.06)}
   .wrap{padding:0}
 }
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=2"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="admin" data-page="admin-results.html">
 <main id="main">
@@ -62,7 +62,7 @@ tr.p1 td{background:rgba(217,182,110,.06)}
       <h1 class="rv">Оценки складываются <span class="gd">в рейтинг.</span></h1>
       <p class="lead rv" style="--d:.08s">Оценки всех судей, средний балл и итоговый рейтинг по каждой категории и уровню. Когда всё готово, зафиксируйте результаты, опубликуйте их и распечатайте отчёт.</p>
     </div>
-    <div class="lockrow rv" style="--d:.12s"><button class="btn btn-line btn-sm" onclick="print()">Распечатать отчёт</button><button class="btn btn-line btn-sm" data-toast="Результаты зафиксированы">Зафиксировать результаты</button><button class="btn btn-gold btn-sm" data-open="#pub">Опубликовать на сайте</button></div>
+    <div class="lockrow rv" style="--d:.12s"><button class="btn btn-line btn-sm" onclick="print()">Распечатать отчёт</button><button class="btn btn-line btn-sm" id="lock"></button><button class="btn btn-gold btn-sm" data-open="#pub" id="pubBtn">Опубликовать на сайте</button><button class="btn btn-line btn-sm" id="unpub" hidden>Снять с публикации</button></div>
   </div>
 </section>
 
@@ -70,31 +70,20 @@ tr.p1 td{background:rgba(217,182,110,.06)}
   <div class="print-head"><div><h1>Отчёт о результатах · Elite PMU 2027</h1><p>Сформирован <span id="pd"></span> · Расчёт: средний балл судей, из 100</p></div><img src="../img/logo-mark-v4.webp?v=1" alt=""></div>
 
   <div class="panel judges-panel rv">
-    <div class="panel-hd"><div><h2>Прогресс судей</h2><p>344 работы · 5 судей</p></div><span class="badge warn">Судейство открыто до 15.03</span></div>
-    <div class="judges">
-      <div class="jd"><b>Судья 01</b><span>344/344 · завершено</span><div class="bar"><i style="width:100%"></i></div></div>
-      <div class="jd"><b>Судья 02</b><span>338/344</span><div class="bar"><i style="width:98%"></i></div></div>
-      <div class="jd"><b>Судья 03</b><span>301/344</span><div class="bar"><i style="width:87%"></i></div></div>
-      <div class="jd"><b>Судья 04</b><span>344/344 · завершено</span><div class="bar"><i style="width:100%"></i></div></div>
-      <div class="jd"><b>Судья 05</b><span>276/344</span><div class="bar"><i style="width:80%"></i></div></div>
+    <div class="panel-hd"><div><h2>Прогресс судей</h2><p id="jSum"></p></div><span class="badge" id="jState"></span></div>
+    <div class="judges" id="jds">
     </div>
   </div>
 
   <div class="panel rv">
     <div class="filters">
       <div class="tabs" role="tablist" id="cats">
-        <button role="tab" aria-selected="true">Губы</button><button role="tab" aria-selected="false">Айлайнер</button><button role="tab" aria-selected="false">Пудровые брови</button><button role="tab" aria-selected="false">Микроблейдинг</button><button role="tab" aria-selected="false">Волосковая техника</button>
       </div>
-      <div class="tabs" role="tablist" id="lvl"><button role="tab" aria-selected="false">Юниор</button><button role="tab" aria-selected="true">Мастер</button></div>
+      <div class="tabs" role="tablist" id="lvl"></div>
     </div>
     <div id="screenTbl">
-    <h2 id="tt" style="font-size:24px;margin-bottom:14px">Губы · Мастер</h2>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>Место</th><th>Номер</th><th>Участница</th><th class="sc">С-01</th><th class="sc">С-02</th><th class="sc">С-03</th><th class="sc">С-04</th><th class="sc">С-05</th><th class="sc">Среднее</th><th>Примечания</th></tr></thead>
-        <tbody id="res"></tbody>
-      </table>
-    </div>
+    <div class="row" style="margin-bottom:14px;gap:12px"><h2 id="tt" style="font-size:24px"></h2><span class="badge" id="gst"></span></div>
+    <div class="tbl-wrap" id="res"></div>
     </div>
     <div id="printAll"></div>
     <p class="small muted no-print" style="margin-top:14px">Расхождение более 15 баллов между судьями отмечается для проверки. Имена видны только менеджерам.</p>
@@ -106,23 +95,31 @@ tr.p1 td{background:rgba(217,182,110,.06)}
   <div class="box panel gold">
     <h2 id="pubT" style="font-size:26px">Опубликовать результаты?</h2>
     <p class="muted" style="margin-top:8px;font-size:15px">На публичной странице появятся победительницы в каждой категории в том виде, который выбрала каждая участница. Все участницы получат письмо, а сертификаты станут доступны для скачивания.</p>
-    <div class="row" style="margin-top:22px"><button class="btn btn-line btn-sm" data-close style="flex:1">Пока нет</button><a class="btn btn-gold btn-sm" href="results.html" style="flex:1">Опубликовать</a></div>
+    <p id="pubInfo" style="margin-top:12px;font-size:15px"></p>
+    <div class="row" style="margin-top:22px"><button class="btn btn-line btn-sm" data-close style="flex:1">Пока нет</button><button class="btn btn-gold btn-sm" id="doPub" style="flex:1">Опубликовать</button></div>
   </div>
 </div>
-<script src="../assets/app.ru.js?v=8"></script>
+<script src="../assets/app.ru.js?v=9"></script>
+<script src="../assets/scores.ru.js?v=1"></script>
 <script>
 (function(){document.getElementById('pd').textContent=new Date().toLocaleDateString('he-IL');
-var N=['Sarah Miller','Михаль Коэн','Irina Sokol','Anna Petrova','Рони Шемеш','Studio Lux','Анонимно','Леа Грин','Maria Lopez'];
-function gen(seed){var r=[];for(var i=0;i<9;i++){var b=94-i*3.4-(seed%3),s=[];for(var j=0;j<5;j++){var v=Math.round(b+((i*7+j*11+seed*5)%9)-4);if(i===4&&j===2)v-=17;s.push(Math.min(100,v))}r.push({id:'#'+(1031+i*7+seed),n:N[(i+seed)%9],s:s})}
- r.forEach(function(x){x.a=x.s.reduce(function(a,b){return a+b},0)/5});r.sort(function(a,b){return b.a-a.a});return r}
-function rows(seed){return gen(seed).map(function(x,i){var sp=Math.max.apply(0,x.s)-Math.min.apply(0,x.s);return '<tr class="'+(i<3?'p'+(i+1):'')+'"><td><span class="rank">'+(i+1)+'</span></td><td class="serial">'+x.id+'</td><td>'+x.n+'</td>'+x.s.map(function(v){return '<td class="sc">'+v+'</td>'}).join('')+'<td class="avg">'+x.a.toFixed(1)+'</td><td>'+(sp>15?'<span class="spread">Разница '+sp+' б., проверить</span>':'')+'</td></tr>'}).join('')}
-var HD=document.querySelector('#screenTbl thead').outerHTML;
-addEventListener('beforeprint',function(){var c=[].map.call(document.querySelectorAll('#cats button'),function(b){return b.textContent}),l=[].map.call(document.querySelectorAll('#lvl button'),function(b){return b.textContent}),h='';
- c.forEach(function(cn,ci){l.forEach(function(ln,li){h+='<div class="blk"><h2>'+cn+' · '+ln+'</h2><div class="tbl-wrap"><table class="tbl">'+HD+'<tbody>'+rows(ci*2+li)+'</tbody></table></div></div>'})});document.getElementById('printAll').innerHTML=h});
-function draw(){var ci=[].indexOf.call(document.querySelectorAll('#cats button'),document.querySelector('#cats [aria-selected=true]')),li=[].indexOf.call(document.querySelectorAll('#lvl button'),document.querySelector('#lvl [aria-selected=true]'));
- document.getElementById('tt').textContent=document.querySelector('#cats [aria-selected=true]').textContent+' · '+document.querySelector('#lvl [aria-selected=true]').textContent;
- document.getElementById('res').innerHTML=rows(ci*2+li)}
-['cats','lvl'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw()})});draw()})();
+function $(i){return document.getElementById(i)}
+tabs($('cats'),CATTABS,'lips');tabs($('lvl'),LVTABS,'master');
+var J=judges();$('jSum').textContent='Работы: '+ALL.length+' · Судьи: '+J.length;
+$('jds').innerHTML=J.map(function(j){var X=ALL.filter(function(w){return j.cats.indexOf(w.c)>-1}),n=X.filter(function(w){return scoreOf(w,j.id)!==null}).length;return '<div class="jd"><b>'+esc(j.name)+'</b><span>С-'+jcode(j)+' · '+n+'/'+X.length+(X.length&&n===X.length?' · Готово':'')+'</span><div class="bar"><i style="width:'+(X.length?n/X.length*100:0)+'%"></i></div></div>'}).join('')||'<p class="muted">Судьи ещё не добавлены. <a href="admin.html#judges" style="color:var(--gold-hi)">Добавить судей</a></p>';
+function table(c,l){var G=group(c,l),g=G.rows,pl=places(g.map(function(x){return x.a}));if(!g.length)return '<p class="muted" style="padding:18px 0">В этой категории пока нет одобренных работ.</p>';
+ return '<table class="tbl"><thead><tr><th>Место</th><th>Номер</th><th>Участница</th>'+G.judges.map(function(j){return '<th class="sc" title="'+esc(j.name)+'">С-'+jcode(j)+'</th>'}).join('')+'<th class="sc">Среднее</th><th>Примечания</th></tr></thead><tbody>'+g.map(function(x,i){var d=x.s.filter(function(v){return v!==null}),sp=d.length?Math.max.apply(0,d)-Math.min.apply(0,d):0;
+  return '<tr class="'+(x.all&&pl[i]<4?'p'+pl[i]:'')+'"><td><span class="rank">'+(x.a===null?'–':pl[i])+'</span></td><td class="serial">'+x.w.id+'</td><td>'+(esc(x.w.n)||'Анонимно')+'</td>'+x.s.map(function(v){return '<td class="sc">'+(v===null?'–':v)+'</td>'}).join('')+'<td class="avg">'+(x.a===null?'–':x.a.toFixed(1))+'</td><td>'+(!G.judges.length?'<span class="muted small">Нет судьи в категории</span>':!x.all?'<span class="muted small">Ожидает оценок</span>':sp>15?'<span class="spread">Разница '+sp+' б., проверить</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
+addEventListener('beforeprint',function(){var h='';CATS.forEach(function(c){LVS.forEach(function(l){if(group(c,l).rows.length)h+='<div class="blk"><h2>'+CAT[c]+' · '+LVL[l]+'</h2><div class="tbl-wrap">'+table(c,l)+'</div></div>'})});$('printAll').innerHTML=h||'<p>Результатов пока нет.</p>'});
+function draw(){var c=picked($('cats')),l=picked($('lvl')),G=group(c,l),ok=G.all;$('tt').textContent=CAT[c]+' · '+LVL[l];$('gst').className='badge '+(ok?'ok':'warn');$('gst').textContent=ok?'Готово к публикации':'Судейство не завершено';$('gst').hidden=!G.rows.length;$('res').innerHTML=table(c,l)}
+onTab($('cats'),draw);onTab($('lvl'),draw);draw();
+function state(){var p=published(),L=!!jget('ep_lock',0);$('lock').textContent=L?'Снять фиксацию':'Зафиксировать результаты';$('lock').hidden=!!p;$('jState').className='badge '+(L?'ok':'warn');$('jState').textContent=L?'Судейство закрыто':'Судейство открыто';$('unpub').hidden=!p;$('pubBtn').textContent=p?'Обновить публикацию':'Опубликовать на сайте';
+ var y=[],n=[];CATS.forEach(function(c){LVS.forEach(function(l){var g=group(c,l);if(g.rows.length)(g.all?y:n).push(CAT[c]+' · '+LVL[l])})});
+ $('pubInfo').innerHTML=(y.length?'<b>Будут опубликованы:</b> '+y.join(', '):'<b>Пока нет категории, которую оценили все судьи.</b>')+(n.length?'<br><b>Пока нет, судейство не завершено:</b> '+n.join(', '):'');$('doPub').disabled=!y.length}
+state();
+$('lock').addEventListener('click',function(){var L=!jget('ep_lock',0);if(L)jset('ep_lock',1);else localStorage.removeItem('ep_lock');state();toast(L?'Результаты зафиксированы':'Фиксация снята, судьи могут менять оценки')});
+$('doPub').addEventListener('click',function(){publish();location.href='results.html'});
+$('unpub').addEventListener('click',function(){localStorage.removeItem('ep_pub');localStorage.removeItem('ep_lock');state();toast('Публикация снята, на странице снова"Результаты скоро"')})})();
 </script>
 </body>
 </html>

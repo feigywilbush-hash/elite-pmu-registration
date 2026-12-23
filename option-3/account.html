@@ -7,7 +7,7 @@
 <script src="assets/a11y.js?v=3"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -133,16 +133,18 @@
   </form>
 </section>
 </main>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
+var REG=regs().filter(function(r){return r.ser===M.ser})[0]||{};
 var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='שלב 1 מתוך 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='ממתין לאישור התשלום';js[1].className='';js[1].querySelector('span').textContent='ייפתח אחרי אישור התשלום'}
-addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
+addEventListener('storage',function(e){if(e.key==='ep_reg'||e.key==='ep_regs')location.reload()});
 M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
- if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';b.textContent='ממתינה לבדיקה';w.querySelector('.msg').textContent='העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
+ if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'אושרה':'ממתינה לבדיקה';w.querySelector('.msg').textContent=okd?'העבודה אושרה ועברה לשיפוט.':'העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
+  if(ws==='fix'){b.className='badge warn';b.textContent='נפתחה לתיקון';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='לתיקון ההגשה'}
   if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='העבודה שהוגשה בקטגוריית '+c;mt.appendChild(im)}}
  if(PEND){ln.remove();w.querySelector('.msg').textContent='ההגשה תיפתח אחרי אישור התשלום.';w.querySelector('.badge').textContent='ממתינה לאישור תשלום'}
  box.appendChild(w)});

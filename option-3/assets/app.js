@@ -14,7 +14,9 @@ var NAV={
  judge:[['judge.html','עבודות לשיפוט'],['judge-score.html','מסך שיפוט']],
  admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']]
 };
-var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש','שופטת 03','שופטת'],admin:['י','יוכי אשל','מנהלת']};
+/* the signed-in judge, from the list the managers keep */
+var JUDGE=null;try{var jl=JSON.parse(localStorage.getItem('ep_judges')||'[]'),ji=+localStorage.getItem('ep_judge');JUDGE=jl.filter(function(j){return j.id===ji})[0]||jl[0]||null}catch(e){}
+var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש',JUDGE?JUDGE.name.replace(/[&<>"]/g,''):'שופטת','שופטת'],admin:['י','יוכי אשל','מנהלת']};
 /* demo: use the name entered at registration (saved in this browser) */
 var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 /* names by key: registration data is stored as keys, so it reads the same in every language */
@@ -60,6 +62,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 /* toast */
 function toast(msg){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
 
+/* show or hide a password */
+document.addEventListener('click',function(e){var b=e.target.closest('.pw-eye');if(!b)return;var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
 /* drawers & modals: [data-open="#id"], [data-close] */
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
 function closeAll(){document.querySelectorAll('.drawer.on,.modal.on').forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on')}

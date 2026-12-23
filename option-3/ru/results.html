@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=4">
+<link rel="stylesheet" href="../assets/app.css?v=5">
 <style>
 .r-hero{position:relative;text-align:center;padding-block:max(60px,5vw) max(30px,2vw);overflow:hidden}
 .r-hero::before{content:"";position:absolute;left:50%;top:-30%;width:min(1100px,120vw);height:120%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(243,223,168,.12) 175deg,rgba(255,255,255,.18) 180deg,rgba(243,223,168,.12) 185deg,transparent 200deg);filter:blur(18px);pointer-events:none}
@@ -43,46 +43,60 @@
  .pd .placard b{font-size:19px}.first .placard b{font-size:24px}
  .medal{width:52px;height:52px;font-size:22px;margin-top:-40px}
 }
+.podium.few{display:flex;justify-content:center}.podium.few .pd{flex:0 1 360px}
+.soon-cup{display:block;width:min(300px,60%);margin:34px auto 0;position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.r-hero .share{position:relative;margin-top:34px}
+@media (max-width:760px){#cats{max-width:100%;overflow-x:auto;justify-content:flex-start}}
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=2"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=3"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
 </head>
 <body data-role="public" data-page="results.html">
 <main id="main">
 <section class="r-hero wrap">
-  <span class="kicker">Elite PMU 2027 · Официальные результаты</span>
-  <h1 class="rv">Победительницы <span class="gd">на сцене.</span></h1>
-  <p class="lead rv" style="--d:.08s">Все работы прошли слепое судейство только по порядковому номеру. Имена показаны так, как выбрала каждая участница: полное имя, псевдоним или номер.</p>
+  <span class="kicker" id="rk">Elite PMU 2027 · Официальные результаты</span>
+  <div id="soon">
+    <h1 class="rv">Результаты <span class="gd">уже скоро.</span></h1>
+    <p class="lead rv" style="--d:.08s">Судьи ещё оценивают работы вслепую, только по порядковому номеру. Победительницы появятся здесь сразу после публикации результатов.</p>
+    <img class="soon-cup" src="../img/cup-client.webp?v=2" alt="">
+    <div class="share"><a class="btn btn-gold" href="login.html">Вход в личный кабинет</a><a class="btn btn-line" href="index.html">На главную</a></div>
+  </div>
+  <div id="live" hidden>
+    <h1>Победительницы <span class="gd">на сцене.</span></h1>
+    <p class="lead">Все работы прошли слепое судейство только по порядковому номеру. Имена показаны так, как выбрала каждая участница: полное имя, псевдоним или номер.</p>
+  </div>
 </section>
 
-<section class="wrap sec-gap">
+<section class="wrap sec-gap" id="res" hidden>
   <div class="filters">
-    <div class="tabs" role="tablist" id="cats">
-      <button role="tab" aria-selected="true" data-i="0">Губы</button><button role="tab" aria-selected="false" data-i="1">Айлайнер</button><button role="tab" aria-selected="false" data-i="2">Пудровые брови</button><button role="tab" aria-selected="false" data-i="3">Микроблейдинг</button><button role="tab" aria-selected="false" data-i="4">Волосковая техника</button>
-    </div>
-    <div class="tabs" role="tablist" id="lvl"><button role="tab" aria-selected="false" data-i="0">Юниор</button><button role="tab" aria-selected="true" data-i="1">Мастер</button></div>
+    <div class="tabs" role="tablist" id="cats"></div>
+    <div class="tabs" role="tablist" id="lvl"></div>
   </div>
-
+  <p class="lead" id="later" style="text-align:center;margin-inline:auto" hidden>Судейство в этой категории ещё не завершено. Результаты появятся здесь позже.</p>
   <div class="podium" id="podium" aria-live="polite"></div>
-
-  <div class="board">
+  <div class="board" id="full">
     <h2>Полный рейтинг</h2>
     <div id="board"></div>
   </div>
-  <div class="share"><a class="btn btn-line" href="#" data-toast="Ссылка скопирована">Поделиться результатами</a><a class="btn btn-gold" href="register.html">Регистрация на следующий конкурс</a></div>
+  <div class="share"><button class="btn btn-line" id="shr">Поделиться результатами</button><a class="btn btn-gold" href="register.html">Регистрация на следующий конкурс</a></div>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=8"></script>
+<script src="../assets/app.ru.js?v=9"></script>
+<script src="../assets/scores.ru.js?v=1"></script>
 <script>
-(function(){var IMG=['real-lips','real-liner','real-powder','real-micro','real-hyper'];
-var N=[['Sarah Miller','США'],['Studio Lux','Израиль'],['#1052',''],['Михаль Коэн','Израиль'],['Irina Sokol','Россия'],['#1073',''],['Anna Petrova','Россия'],['Леа Грин','Израиль'],['Maria Lopez','Испания'],['Рони Шемеш','Израиль']];
-function nm(x){return x[0][0]==='#'?'<i class="anon">'+x[0]+'</i>':x[0]}
-function draw(){var c=+document.querySelector('#cats [aria-selected=true]').dataset.i,l=+document.querySelector('#lvl [aria-selected=true]').dataset.i,k=c*2+l;
- var L=N.slice(k%10).concat(N.slice(0,k%10)),S=L.map(function(_,i){return (96.4-i*2.3-(k%3)*.4).toFixed(1)});
- var cat=document.querySelector('#cats [aria-selected=true]').textContent+' · '+document.querySelector('#lvl [aria-selected=true]').textContent;
- var cell=function(i,cls,m){return '<div class="pd '+cls+' rv in"><div class="frame"><div class="mat"><img src="../img/'+IMG[c]+'.webp?v=21" alt="Работа, занявшая место '+m+'" '+(i===1?'style="transform:scaleX(-1)"':i===2?'style="filter:saturate(.9) brightness(1.04)"':'')+'></div></div><span class="medal">'+m+'</span><div class="placard"><b>'+nm(L[i])+'</b><div class="s">'+(L[i][1]?L[i][1]+' · ':'')+cat+'</div><div class="sc">'+S[i]+'</div></div></div>'};
- document.getElementById('podium').innerHTML=cell(1,'second',2)+cell(0,'first',1)+cell(2,'third',3);
- document.getElementById('board').innerHTML=L.map(function(x,i){return '<div class="brow"><span class="n">'+(i+1)+'</span><div><b>'+nm(x)+'</b><br><span>'+(x[1]||'Указана под номером')+'</span></div><span class="sc">'+S[i]+'</span></div>'}).join('')}
-['cats','lvl'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw()})});draw()})();
+
+(function(){function $(i){return document.getElementById(i)}
+var P=published();if(!P||!Object.keys(P.groups).length){$('rk').textContent='Elite PMU 2027';return}
+$('soon').hidden=true;$('live').hidden=false;$('res').hidden=false;
+var first=(P.groups['lips|master']?'lips|master':Object.keys(P.groups)[0]).split('|');
+tabs($('cats'),CATTABS,first[0]);tabs($('lvl'),LVTABS,first[1]);
+function nm(w){return w.n?esc(w.n):'<i class="anon">'+w.id+'</i>'}
+function draw(){var c=picked($('cats')),l=picked($('lvl')),L=(P.groups[c+'|'+l]||[]).map(function(r){return {w:workBy(r[0]),a:r[1]}}).filter(function(x){return x.w}),pl=places(L.map(function(x){return x.a})),cat=CAT[c]+' · '+LVL[l];
+ $('later').hidden=!!L.length;$('full').hidden=!L.length;
+ function cell(i,cls){var x=L[i];if(!x)return '';var w=x.w,cn=COUNTRY[w.cn];return '<div class="pd '+cls+'"><div class="frame"><div class="mat">'+pic(w.p,'Работа, занявшая место '+pl[i])+'</div></div><span class="medal">'+pl[i]+'</span><div class="placard"><b>'+nm(w)+'</b><div class="s">'+(w.n&&cn?cn+' · ':'')+cat+'</div><div class="sc">'+x.a.toFixed(1)+'</div></div></div>'}
+ $('podium').innerHTML=cell(1,'second')+cell(0,'first')+cell(2,'third');$('podium').classList.toggle('few',L.length<3);
+ $('board').innerHTML=L.map(function(x,i){return '<div class="brow"><span class="n">'+pl[i]+'</span><div><b>'+nm(x.w)+'</b><br><span>'+(x.w.n?COUNTRY[x.w.cn]||'':'Указана под номером')+'</span></div><span class="sc">'+x.a.toFixed(1)+'</span></div>'}).join('')}
+onTab($('cats'),draw);onTab($('lvl'),draw);draw();
+$('shr').addEventListener('click',function(){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Ссылка скопирована')},function(){toast(u)})})})();
 </script>
 </body>
 </html>

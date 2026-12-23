@@ -7,7 +7,7 @@
 <script src="../assets/a11y.en.js?v=3"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=4">
+<link rel="stylesheet" href="../assets/app.css?v=5">
 <style>
 @font-face{font-family:"Playfair";src:url("../fonts/PlayfairDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
 .stage{display:grid;place-items:center;padding-block:10px max(90px,8vw)}
@@ -42,21 +42,22 @@
   .cert{width:297mm;height:210mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
-<link rel="stylesheet" href="../assets/ltr.css?v=2">
+<style>.cert .draft{display:none;position:absolute;inset:0;place-items:center;font:700 11cqw var(--display);color:rgba(142,110,46,.16);transform:rotate(-18deg);pointer-events:none}.locked .cert .draft{display:grid}@media print{.locked .cert-frame{display:none!important}.locked .stage::after{content:attr(data-locked);font-size:20px;color:#000}}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=3">
 </head>
 <body data-role="contestant" data-page="certificate.html">
 <main id="main">
 <section class="ph-sec center wrap">
   <span class="kicker">Certificate of participation</span>
-  <h1 class="rv">Your certificate, <span class="gd">ready to frame.</span></h1>
-  <p class="lead rv" style="--d:.08s">The certificate can be downloaded and printed once the results are published. It prints on A4, landscape.</p>
+  <h1 class="rv">Your certificate <span class="gd" id="cH">will wait here.</span></h1>
+  <p class="lead rv" style="--d:.08s"><span id="cP">Everyone who submits a work receives a certificate of participation. It opens for printing at the end of the competition, when the results are published.</span></p>
 </section>
 <section class="wrap">
-  <div class="note info lockbar no-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>This is a preview. The buttons will work after the results are published.</div></div>
-  <div class="stage">
+  <div class="note info lockbar no-print" id="lockNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span id="cL">This is a preview. Printing and downloading open when the results are published.</span></div></div>
+  <div class="stage" data-locked="The certificate opens for printing when the results are published">
     <div class="cert-frame rv">
       <div class="cert" id="cert">
-        <img class="wm" src="../img/logo-mark-v4.webp?v=1" alt="">
+        <div class="draft" aria-hidden="true">Preview</div><img class="wm" src="../img/logo-mark-v4.webp?v=1" alt="">
         <div class="in">
           <img class="logo-c" src="../img/logo-mark-v4.webp?v=1" alt="Elite PMU">
           <div class="en">CERTIFICATE OF PARTICIPATION</div>
@@ -80,7 +81,15 @@
   </div>
 </section>
 </main>
-<script src="../assets/app.en.js?v=8"></script>
+<script src="../assets/app.en.js?v=9"></script>
+<script src="../assets/scores.en.js?v=1"></script>
+<script>
+
+(function(){var pub=!!published(),w=ME?worksOf(ME):null,sent=!ME||(ME.cats||[]).some(function(c){return w[c]}),open=pub&&sent;
+document.body.classList.toggle('locked',!open);document.querySelectorAll('.actions button').forEach(function(b){b.disabled=!open});
+if(open){document.getElementById('lockNote').hidden=true;document.getElementById('cH').textContent='is ready to frame.';document.getElementById('cP').textContent='You can download and print it. Prints on A4, landscape.'}
+else if(pub)document.getElementById('cL').textContent='The certificate is given to those who submitted at least one work, and we found no submission of yours.'})();
+</script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 setTimeout(function(){var cn=localStorage.getItem('ep_cert');if(cn)document.querySelector('.name').textContent=cn;
 if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'in the category':'in the categories';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' and '+c[c.length-1]:c[0]}

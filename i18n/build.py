@@ -56,7 +56,7 @@ RU_FONT = ''.join('@font-face{font-family:"%s";src:url("../fonts/Polin-%s.woff2"
 pages = {}
 for i, lang in enumerate(('en', 'ru')):
     other = 'ru' if lang == 'en' else 'en'
-    for name in ('app.js', 'a11y.js'):
+    for name in ('app.js', 'a11y.js', 'scores.js'):
         s = tr_js((ROOT / 'assets' / name).read_text('utf-8'), name, i)
         pages[ROOT / 'assets' / name.replace('.js', '.%s.js' % lang)] = paths(s).replace('direction:rtl', 'direction:ltr').replace('text-align:right', 'text-align:left')
     for f in sorted(ROOT.glob('*.html')):
@@ -66,9 +66,9 @@ for i, lang in enumerate(('en', 'ru')):
         s = s.replace('<a href="en/index.html" lang="en" hreflang="en">EN</a><a href="ru/index.html" lang="ru" hreflang="ru">RU</a>',
                       '<a href="../index.html" lang="he" hreflang="he">HE</a><a href="../%s/index.html" lang="%s" hreflang="%s">%s</a>' % (other, other, other, other.upper()))
         s = tr_html(s, f.name, i)
-        s = re.sub(r'assets/(app|a11y)\.js', r'assets/\1.%s.js' % lang, s)
+        s = re.sub(r'assets/(app|a11y|scores)\.js', r'assets/\1.%s.js' % lang, s)
         s = paths(s).replace('style="text-align:right"', 'style="text-align:left"')
-        head = '<link rel="stylesheet" href="../assets/ltr.css?v=2">' + ('<style>%s</style>' % RU_FONT if lang == 'ru' else '')
+        head = '<link rel="stylesheet" href="../assets/ltr.css?v=3">' + ('<style>%s</style>' % RU_FONT if lang == 'ru' else '')
         s = s.replace('</head>', head + '\n</head>', 1)
         if lang == 'ru': s = re.sub(r'<link rel="preload" href="\.\./fonts/SimonaPro-(\w+)\.woff2"', r'<link rel="preload" href="../fonts/Polin-\1.woff2"', s)
         pages[ROOT / lang / f.name] = s

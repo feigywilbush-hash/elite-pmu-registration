@@ -17,3 +17,5 @@
 .placard .big{text-align:start}
 @media (min-width:981px){.journey li.now::before{background:linear-gradient(to right,var(--gold) 45%,var(--line-dk) 45%)}}
 @media (max-width:760px){.slot .lab{flex-direction:column}[lang=ru] .opt.cat .t{font-size:14px}}
+
+@media (max-width:760px){[lang=ru] .r-hero h1{font-size:max(34px,10vw)}}

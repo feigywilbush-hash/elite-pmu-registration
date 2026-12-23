@@ -7,7 +7,7 @@
 <script src="assets/a11y.js?v=3"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 <style>
 .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -42,6 +42,15 @@
 .dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
 @media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-dk)}
+.jrow b{font-size:18px}.jrow small{display:block;color:var(--mute-dk);font-size:13px;overflow-wrap:anywhere}
+.jrow .row{gap:6px;flex-wrap:wrap;margin-top:10px}
+#jForm{display:flex;flex-direction:column;gap:18px}
+#jc{border:0;padding:0;margin:0;gap:12px}#jc legend{margin-bottom:10px;padding:0}
+.input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
+.dw-work .btn{grid-column:2/-1;justify-self:start}
+@media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.payc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.payc small{color:var(--mute-d,#AEB6CC);font-size:13px}</style>
 </head>
@@ -54,28 +63,29 @@
       <h1 class="rv">מאחורי <span class="gd">הקלעים.</span></h1>
       <p class="lead rv" style="--d:.08s">כל המתמודדות והעבודות במקום אחד: צפייה בפרטים ובהגשות, אישור עבודות ופתיחת טפסים לתיקון.</p>
     </div>
-    <div class="row rv" style="--d:.12s"><button class="btn btn-line btn-sm" data-toast="הקובץ ירד (תצוגה)">ייצוא לאקסל</button><a class="btn btn-gold btn-sm" href="admin-results.html">לממשק התוצאות</a></div>
+    <div class="row rv" style="--d:.12s"><button class="btn btn-line btn-sm" id="csv">ייצוא לאקסל</button><a class="btn btn-gold btn-sm" href="admin-results.html">לממשק התוצאות</a></div>
   </div>
 </section>
 
 <section class="wrap sec-gap">
   <div class="stats rv" style="margin-bottom:28px">
-    <div class="stat hl"><span class="l">נרשמו</span><div class="v">148</div><div class="s">+12 השבוע</div></div>
-    <div class="stat"><span class="l">הכנסות</span><div class="v">₪118K</div></div>
-    <div class="stat"><span class="l">עבודות שהוגשו</span><div class="v">212<span class="muted" style="font-size:.45em">/344</span></div></div>
-    <div class="stat"><span class="l">ממתינות לאישור</span><div class="v" style="color:var(--warn)">23</div></div>
-    <div class="stat"><span class="l">פתוחות לתיקון</span><div class="v">6</div></div>
+    <div class="stat hl"><span class="l">נרשמו</span><div class="v" id="sReg"></div><div class="s" id="sWeek"></div></div>
+    <div class="stat"><span class="l">הכנסות</span><div class="v" id="sInc"></div><div class="s" id="sWait"></div></div>
+    <div class="stat"><span class="l">עבודות שהוגשו</span><div class="v" id="sSub"></div></div>
+    <div class="stat"><span class="l">ממתינות לאישור</span><div class="v" style="color:var(--warn)" id="sRev"></div></div>
+    <div class="stat"><span class="l">פתוחות לתיקון</span><div class="v" id="sFix"></div></div>
   </div>
 
   <div class="toolbar">
     <div class="tabs" role="tablist" data-tabs>
-      <button role="tab" aria-selected="true" aria-controls="t1">מתמודדות <span class="n">148</span></button>
-      <button role="tab" aria-selected="false" aria-controls="t2">עבודות לאישור <span class="n">23</span></button>
+      <button role="tab" aria-selected="true" aria-controls="t1">מתמודדות <span class="n" id="n1"></span></button>
+      <button role="tab" aria-selected="false" aria-controls="t2">עבודות לאישור <span class="n" id="n2"></span></button>
+      <button role="tab" aria-selected="false" aria-controls="t3" id="jTab">שופטות <span class="n" id="n3"></span></button>
     </div>
-    <div class="row">
+    <div class="row" id="flt">
       <label class="search"><span class="vh">חיפוש</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" placeholder="שם, מייל או מספר" id="q"></label>
-      <select class="select" aria-label="קטגוריה"><option>כל הקטגוריות</option><option>שפתיים</option><option>אייליינר</option><option>גבות פודרה</option><option>מיקרובליידינג</option><option>היפראליזם</option></select>
-      <select class="select" aria-label="רמה"><option>כל הרמות</option><option>ג'וניור</option><option>מאסטר</option></select>
+      <select class="select" aria-label="קטגוריה" id="fc"><option value="">כל הקטגוריות</option></select>
+      <select class="select" aria-label="רמה" id="fl"><option value="">כל הרמות</option></select>
     </div>
   </div>
 
@@ -91,6 +101,19 @@
   <div id="t2" hidden>
     <div class="queue" id="queue"></div>
   </div>
+
+  <div id="t3" hidden>
+    <div class="jgrid">
+      <div class="panel"><h2 style="font-size:24px">השופטות</h2><p class="muted small" style="margin-top:6px">כל שופטת רואה ומנקדת רק עבודות מהקטגוריות שלה.</p><div id="jList"></div></div>
+      <form class="panel gold" id="jForm" novalidate onsubmit="return false">
+        <h2 style="font-size:24px" id="jfT">הוספת שופטת</h2>
+        <div class="field"><label for="jn">שם מלא</label><input class="input" id="jn" autocomplete="off"></div>
+        <div class="field"><label for="je">אימייל</label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">עם האימייל הזה היא נכנסת לאזור השופטות.</span></div>
+        <fieldset class="field" id="jc"><legend class="lab">קטגוריות לשיפוט</legend></fieldset>
+        <div class="row" style="gap:10px"><button class="btn btn-gold btn-sm" style="flex:1" id="jSave">הוספה</button><button type="button" class="btn btn-line btn-sm" id="jCancel" hidden>ביטול</button></div>
+      </form>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -103,65 +126,94 @@
   <div class="hr"></div>
   <h3 style="font-size:20px">הגשות</h3>
   <div id="dwWorks"></div>
-  <div class="field" style="margin-top:22px"><label for="msg">הודעה למתמודדת</label><textarea class="input" id="msg" placeholder="מה צריך לתקן?"></textarea></div>
-  <div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-toast="הטופס נפתח לעריכה והמתמודדת קיבלה מייל" style="flex:1">פתיחת טופס לתיקון</button><button class="btn btn-gold btn-sm" data-toast="נשלח מייל" style="flex:1">שליחת מייל</button></div>
+  <div class="field" style="margin-top:22px"><label for="msg">הודעה למתמודדת</label><textarea class="input" id="msg" placeholder="ההודעה תיפתח בתוכנת המייל שלך"></textarea></div>
+  <a class="btn btn-gold btn-sm btn-block" id="dwMail" style="margin-top:14px" href="#">כתיבת מייל למתמודדת</a>
 </aside>
 
 <div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
   <div class="box panel gold">
     <h2 id="fixT" style="font-size:26px">פתיחה לתיקון</h2>
-    <p class="muted small" style="margin-top:6px">המתמודדת תקבל מייל ותוכל להחליף תמונות עד שתאשרי שוב.</p>
+    <p class="muted small" style="margin-top:6px">המתמודדת תראה את ההערות באזור האישי, תחליף תמונות ותשלח שוב.</p>
     <div class="opts" style="margin-top:18px;gap:8px">
-      <label class="check"><input type="checkbox" checked> <span>חסרה תמונה או זווית</span></label>
+      <label class="check"><input type="checkbox"> <span>חסרה תמונה או זווית</span></label>
       <label class="check"><input type="checkbox"> <span>תמונה לא חדה או חשוכה</span></label>
       <label class="check"><input type="checkbox"> <span>נראה פילטר או עריכה</span></label>
       <label class="check"><input type="checkbox"> <span>יש פרט מזהה (לוגו, שם)</span></label>
     </div>
-    <div class="field" style="margin-top:16px"><label for="fx">הערה</label><textarea class="input" id="fx" style="min-height:90px">חסרה תמונת "אחרי" בתאורת יום.</textarea></div>
-    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-gold btn-sm" data-close data-toast="נפתח לתיקון, נשלח מייל" style="flex:1">פתיחה ושליחה</button></div>
+    <div class="field" style="margin-top:16px"><label for="fx">הערה</label><textarea class="input" id="fx" style="min-height:90px"></textarea></div>
+    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">פתיחה לתיקון</button></div>
   </div>
 </div>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
+<script src="assets/scores.js?v=1"></script>
 <script>
-(function(){
-var P=[['EP-27-0148','דנה לוי','ישראל','ג\'וניור',['שפתיים','אייליינר','גבות פודרה'],[1,1,0],'שולם','כינוי'],
-['EP-27-0147','Anna Petrova','רוסיה','מאסטר',['מיקרובליידינג','היפראליזם'],[2,0,0],'שולם','שם מלא'],
-['EP-27-0146','מיכל כהן','ישראל','מאסטר',['שפתיים'],[1,0,0],'שולם','שם מלא'],
-['EP-27-0145','Olena Koval','אוקראינה','ג\'וניור',['אייליינר','גבות פודרה'],[0,0,1],'שולם','אנונימי'],
-['EP-27-0144','רחל אברהם','ישראל','ג\'וניור',['גבות פודרה'],[0,0,0],'ממתין','שם מלא'],
-['EP-27-0143','Sarah Miller','ארצות הברית','מאסטר',['היפראליזם','שפתיים','אייליינר'],[3,0,0],'שולם','כינוי'],
-['EP-27-0142','נועה ביטון','ישראל','ג\'וניור',['מיקרובליידינג'],[0,1,0],'שולם','שם מלא'],
-['EP-27-0141','Irina Sokol','רוסיה','מאסטר',['שפתיים','גבות פודרה'],[1,1,0],'שולם','אנונימי']];
-/* registrations made in this browser come first; approving a payment opens submissions in the personal area */
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
-var WK={},R={};try{WK=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-var CN=['ישראל','ארצות הברית','רוסיה','אוקראינה','אחר'],YR=['פחות משנה','1–3 שנים','3–5 שנים','מעל 5 שנים'],DS={full:'שם מלא',nick:'כינוי',anon:'אנונימי'},PM={card:'כרטיס אשראי',bit:'ביט',bank:'העברה בנקאית'};
-P=regs().filter(function(m){return m.fn&&m.pay&&m.cats&&m.cats.length}).map(function(m){R[m.ser]=m;m.w=ME&&ME.ser===m.ser?WK:m.works||{};
- return [m.ser,esc((m.fn+' '+(m.ln||'')).trim()),CN[m.cn]||'אחר',LVL[m.lv]||LVL.junior,m.cats.map(function(c){return CAT[c]}),[0,m.cats.filter(function(c){return m.w[c]}).length,0],m.pay.s==='paid'?'שולם':'ממתין',DS[m.disp]||'שם מלא',esc(m.em),PM[m.pay.m]]}).concat(P);
-function mail(p){return p[8]||(p[1].charCodeAt(0)<200?p[1].split(' ')[0].toLowerCase():'user')+'@example.com'}
-document.getElementById('rows').innerHTML=P.map(function(p){var n=p[4].length,ok=p[5][0],pend=p[5][1],fix=p[5][2],sub=ok+pend+fix;
- var st=fix?'<span class="badge warn">בתיקון</span>':pend?'<span class="badge gold">'+pend+' לאישור</span>':'';
- return '<tr><td class="serial">'+p[0]+'</td><td><div class="person"><span class="av">'+p[1].trim()[0]+'</span><div>'+p[1]+'<small>'+mail(p)+'</small></div></div></td><td>'+p[2]+'</td><td>'+p[3]+'</td><td><div class="cats">'+p[4].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+st+'</div></td><td>'+(p[6]==='שולם'?'<span class="badge ok">שולם</span>':'<div class="payc"><span class="badge bad">ממתין</span><small>'+(p[9]||'העברה בנקאית')+'</small><button class="btn btn-gold btn-xs" data-pay>אישור תשלום</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+p[7]+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">פרטים</button></div></td></tr>'}).join('');
-var Q=[['#1031','שפתיים','מאסטר','real-lips',[1,1,1,1]],['#1038','אייליינר','ג\'וניור','real-liner',[1,1,1,0]],['#1045','גבות פודרה','ג\'וניור','real-powder',[1,1,1,1]],['#1052','מיקרובליידינג','מאסטר','real-micro',[1,1,1,1]],['#1059','היפראליזם','מאסטר','real-hyper',[1,1,1,1]],['#1066','שפתיים','ג\'וניור','real-lips',[1,1,1,1]]];
-var L=['לפני','חזית','תקריב','צד'];
-document.getElementById('queue').innerHTML=Q.map(function(q){var full=q[4].every(Boolean);return '<article class="qcard"><div class="pics"><img src="img/'+q[3]+'.webp?v=21" alt="" loading="lazy"><img src="img/'+q[3]+'.webp?v=21" alt="" style="transform:scale(1.6)" loading="lazy"><img src="img/'+q[3]+'.webp?v=21" alt="" style="transform:scaleX(-1)" loading="lazy"></div><div class="hd"><b>'+q[0]+'</b><span>'+q[1]+' · '+q[2]+'</span></div><div class="chk">'+q[4].map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+L[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix">לתיקון</button><button class="btn btn-gold btn-sm'+(full?'':' off')+'" data-toast="העבודה אושרה ועברה לשיפוט">אישור</button></div></article>'}).join('');
-document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;
- var id=b.closest('tr').cells[0].textContent,m=R[id];
- if(m){m.pay.s='paid';try{putReg({ser:id,pay:m.pay});if(ME&&ME.ser===id){ME.pay=m.pay;localStorage.setItem('ep_reg',JSON.stringify(ME))}}catch(x){}}
- P.forEach(function(p){if(p[0]===id)p[6]='שולם'});
- b.closest('td').innerHTML='<span class="badge ok">שולם</span>';toast('התשלום אושר והגשת העבודות נפתחה')});
-/* details drawer: everything entered at registration; the sample rows show sample values */
-document.getElementById('dw').addEventListener('opened',function(e){var tr=e.detail.closest('tr');if(!tr)return;var id=tr.cells[0].textContent,p=P.filter(function(x){return x[0]===id})[0],m=R[id],n=p[4].length;
- document.getElementById('dwSer').textContent=id;document.getElementById('dwName').innerHTML=p[1];
- var ph=document.getElementById('dwPh');ph.hidden=!(m&&m.photo);if(m&&m.photo)ph.src=m.photo;
- var d=m&&m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):m?'':'12.01.27',sum=m&&m.sum||[0,500,800,1100][n];
- var rows=[['אימייל',mail(p),1],['טלפון',m?esc(m.tel):'050-000-0000',1],['מדינה',p[2]],['רמה',p[3]],['שנות ניסיון',m?YR[m.yrs]:p[3]===LVL.master?YR[2]:YR[1]],['קטגוריות',p[4].join(', ')],['אינסטגרם / אתר',m?esc(m.ig):'',1],['תצוגה',p[7]],['כינוי לתוצאות',m?esc(m.nick):''],['תאריך הרשמה',d],['סכום','₪'+sum.toLocaleString('he-IL')],['תשלום',(p[9]||(p[6]==='שולם'?PM.card:PM.bank))+' · '+p[6]]];
- document.getElementById('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">לא מולא</span>')+'</dd>'}).join('');
- var im=['real-lips','real-liner','real-powder','real-micro','real-hyper'],nm=[CAT.lips,CAT.liner,CAT.powder,CAT.micro,CAT.hyper],ST=[['ok','אושרה'],['gold','ממתינה לבדיקה'],['warn','בתיקון'],['idle','טרם הוגשה']];
- document.getElementById('dwWorks').innerHTML=p[4].map(function(c,i){var k=i<p[5][0]?0:i<p[5][0]+p[5][1]?1:i<p[5][0]+p[5][1]+p[5][2]?2:3,src='img/'+(im[nm.indexOf(c)]||'real-hyper')+'.webp?v=21';
-  if(m){var w=m.w[m.cats[i]];k=w?1:3;src=typeof w==='string'&&w.indexOf('data:image/')===0?w:''}
-  return '<div class="dw-work">'+(k<3&&src?'<img src="'+src+'" alt="">':'<span class="empty"></span>')+'<div><b>'+c+'</b></div><span class="badge '+ST[k][0]+'">'+ST[k][1]+'</span></div>'}).join('')});
-document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0})});
+/* All numbers and rows come from the registrations themselves (assets/scores.js) */
+(function(){function $(i){return document.getElementById(i)}
+var CN=['ישראל','ארצות הברית','רוסיה','אוקראינה','אחר'],YR=['פחות משנה','1–3 שנים','3–5 שנים','מעל 5 שנים'],DS={full:'שם מלא',nick:'כינוי',anon:'אנונימי'},PM={card:'כרטיס אשראי',bit:'ביט',bank:'העברה בנקאית'},SL=['לפני','חזית','תקריב','צד'];
+var ST={none:['idle','טרם הוגשה'],review:['gold','ממתינה לבדיקה'],fix:['warn','בתיקון'],approved:['ok','אושרה']};
+var R=[],FIX=null,EDIT=0;
+function load(){R=regs().filter(function(m){return m.fn&&m.pay&&m.cats&&m.cats.length});R.forEach(function(m){m.w=worksOf(m);m.wst=m.wst||{}})}
+function by(id){return R.filter(function(m){return m.ser===id})[0]}
+function st(m,c){return !m.w[c]?'none':m.wst[c]||'review'}
+function full(m){return (m.fn+' '+(m.ln||'')).trim()}
+function amount(m){return m.sum||[0,500,800,1100][m.cats.length]||0}
+function money(n){return '₪'+n.toLocaleString('he-IL')}
+function count(s){return R.reduce(function(a,m){return a+m.cats.filter(function(c){return s==='sent'?m.w[c]:st(m,c)===s}).length},0)}
+CATS.forEach(function(c){$('fc').add(new Option(CAT[c],c))});LVS.forEach(function(l){$('fl').add(new Option(LVL[l],l))});
+$('jc').insertAdjacentHTML('beforeend',CATS.map(function(c){return '<label class="check"><input type="checkbox" value="'+c+'"> <span>'+CAT[c]+'</span></label>'}).join(''));
+function draw(){load();
+ var paid=R.filter(function(m){return m.pay.s==='paid'}),wait=R.filter(function(m){return m.pay.s!=='paid'}),week=R.filter(function(m){return m.at&&Date.now()-new Date(m.at)<6048e5}).length;
+ function total(l){return l.reduce(function(a,m){return a+amount(m)},0)}
+ $('sReg').textContent=R.length;$('sWeek').textContent=week?'+'+week+' השבוע':'';$('sInc').textContent=money(total(paid));$('sWait').textContent=wait.length?'ממתין לאישור: '+money(total(wait)):'';
+ $('sSub').innerHTML=count('sent')+'<span class="muted" style="font-size:.45em">/'+R.reduce(function(a,m){return a+m.cats.length},0)+'</span>';$('sRev').textContent=count('review');$('sFix').textContent=count('fix');
+ $('n1').textContent=R.length;$('n2').textContent=count('review');$('n3').textContent=judges().length;
+ var q=$('q').value.trim().toLowerCase(),fc=$('fc').value,fl=$('fl').value;
+ var X=R.filter(function(m){return (!fc||m.cats.indexOf(fc)>-1)&&(!fl||m.lv===fl)&&(!q||[m.ser,full(m),m.em,m.tel,m.nick].join(' ').toLowerCase().indexOf(q)>-1)});
+ $('rows').innerHTML=X.map(function(m){var n=m.cats.length,sub=m.cats.filter(function(c){return m.w[c]}).length,rv=m.cats.filter(function(c){return st(m,c)==='review'}).length,fx=m.cats.some(function(c){return st(m,c)==='fix'});
+  return '<tr data-id="'+esc(m.ser)+'"><td class="serial">'+esc(m.ser)+'</td><td><div class="person"><span class="av">'+(okImg(m.photo)?'<img src="'+m.photo+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(full(m)[0]))+'</span><div>'+esc(full(m))+'<small>'+esc(m.em)+'</small></div></div></td><td>'+(CN[m.cn]||'–')+'</td><td>'+(LVL[m.lv]||'–')+'</td><td><div class="cats">'+m.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+(fx?'<span class="badge warn">בתיקון</span>':rv?'<span class="badge gold">'+rv+' לאישור</span>':'')+'</div></td><td>'+(m.pay.s==='paid'?'<span class="badge ok">שולם</span>':'<div class="payc"><span class="badge bad">ממתין</span><small>'+(PM[m.pay.m]||'')+'</small><button class="btn btn-gold btn-xs" data-pay>אישור תשלום</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+(DS[m.disp]||DS.full)+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">פרטים</button></div></td></tr>'}).join('')||'<tr><td colspan="9" class="muted" style="padding:34px;text-align:center">'+(R.length?'לא נמצאו מתמודדות בסינון הזה.':'עוד אין הרשמות. כל הרשמה חדשה תופיע כאן.')+'</td></tr>';
+ var Q=[];R.forEach(function(m){m.cats.forEach(function(c){if(st(m,c)==='review')Q.push([m,c])})});
+ $('queue').innerHTML=Q.map(function(x){var m=x[0],c=x[1],p=(m.w['_'+c]||['',m.w[c],'','']).map(okImg),k=' data-id="'+esc(m.ser)+'" data-c="'+c+'"';
+  return '<article class="qcard"><div class="pics">'+[p[1],p[0],p[2]].map(function(i){return i?'<img src="'+i+'" alt="">':'<span></span>'}).join('')+'</div><div class="hd"><b>#'+esc(m.ser.slice(-4))+'</b><span>'+CAT[c]+' · '+LVL[m.lv]+'</span></div><div class="chk">'+p.map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+SL[i]+'</span>'}).join('')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix"'+k+'>לתיקון</button><button class="btn btn-gold btn-sm" data-ok'+k+'>אישור</button></div></article>'}).join('')||'<p class="muted" style="grid-column:1/-1">אין עבודות שממתינות לאישור.</p>';
+ $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div><b>'+esc(j.name)+'</b><small>ש-'+jcode(j)+' · <bdi dir="ltr">'+esc(j.email)+'</bdi></small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></div><div class="row"><button class="btn btn-line btn-xs" data-je>עריכה</button><button class="btn btn-line btn-xs" data-jx>הסרה</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">עוד לא נוספו שופטות.</p>'}
+draw();
+['q','fc','fl'].forEach(function(i){$(i).addEventListener('input',draw)});
+addEventListener('storage',draw);
+document.querySelector('[data-tabs]').addEventListener('tab',function(e){$('flt').hidden=e.detail.getAttribute('aria-controls')!=='t1'});
+if(location.hash==='#judges')setTimeout(function(){$('jTab').click()});
+/* payment approval opens submissions in the personal area */
+$('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);m.pay.s='paid';putReg({ser:m.ser,pay:m.pay});if(ME&&ME.ser===m.ser){ME.pay=m.pay;jset('ep_reg',ME)}draw();toast('התשלום אושר והגשת העבודות נפתחה')});
+function mark(m,c,s,note){var n=m.wnote||{};m.wst[c]=s;n[c]=note||'';putReg({ser:m.ser,wst:m.wst,wnote:n});draw()}
+$('queue').addEventListener('click',function(e){var b=e.target.closest('[data-ok]');if(!b)return;mark(by(b.dataset.id),b.dataset.c,'approved');toast('העבודה אושרה ועברה לשיפוט')});
+$('fix').addEventListener('opened',function(e){FIX=e.detail.dataset;$('fx').value='';document.querySelectorAll('#fix input').forEach(function(i){i.checked=false})});
+$('doFix').addEventListener('click',function(){var t=[].filter.call(document.querySelectorAll('#fix input'),function(i){return i.checked}).map(function(i){return i.parentNode.textContent.trim()});if($('fx').value.trim())t.push($('fx').value.trim());
+ if(!t.length){toast('צריך לסמן סיבה או לכתוב הערה');return}
+ mark(by(FIX.id),FIX.c,'fix',t.join('. '));document.querySelector('#fix [data-close]').click();toast('העבודה נפתחה לתיקון')});
+/* details drawer: everything entered at registration */
+$('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('tr').dataset.id),ph=okImg(m.photo);
+ $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
+ var rows=[['אימייל',esc(m.em),1],['טלפון',esc(m.tel),1],['מדינה',CN[m.cn]],['רמה',LVL[m.lv]],['שנות ניסיון',YR[m.yrs]],['קטגוריות',m.cats.map(function(c){return CAT[c]}).join(', ')],['אינסטגרם / אתר',esc(m.ig),1],['תצוגה',DS[m.disp]],['כינוי לתוצאות',esc(m.nick)],['תאריך הרשמה',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['סכום',money(amount(m))],['תשלום',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'שולם':'ממתין')]];
+ $('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">לא מולא</span>')+'</dd>'}).join('');
+ $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span></div>'}).join('');mailTo(m)});
+function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
+$('msg').addEventListener('input',function(){var m=by($('dwSer').textContent);if(m)mailTo(m)});
+/* judges */
+function jform(j){EDIT=j?j.id:0;$('jn').value=j?j.name:'';$('je').value=j?j.email:'';document.querySelectorAll('#jc input').forEach(function(i){i.checked=!!j&&j.cats.indexOf(i.value)>-1});$('jfT').textContent=j?'עריכת שופטת':'הוספת שופטת';$('jSave').textContent=j?'שמירה':'הוספה';$('jCancel').hidden=!j;['jn','je'].forEach(function(i){$(i).classList.remove('err')})}
+$('jForm').addEventListener('submit',function(){var n=$('jn').value.trim(),em=$('je').value.trim().toLowerCase(),c=[].filter.call(document.querySelectorAll('#jc input'),function(i){return i.checked}).map(function(i){return i.value}),l=judges(),okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+ $('jn').classList.toggle('err',!n);$('je').classList.toggle('err',!okE);
+ if(!n||!okE){toast('צריך למלא שם ואימייל תקין');return}if(!c.length){toast('צריך לבחור לפחות קטגוריה אחת');return}
+ if(l.some(function(j){return j.email===em&&j.id!==EDIT})){toast('כבר יש שופטת עם האימייל הזה');return}
+ if(EDIT)l=l.map(function(j){return j.id===EDIT?{id:EDIT,name:n,email:em,cats:c}:j});else{var id=jget('ep_jseq',0)+1;jset('ep_jseq',id);l.push({id:id,name:n,email:em,cats:c})}
+ jset('ep_judges',l);toast(EDIT?'הפרטים נשמרו':'השופטת נוספה');jform();draw()});
+$('jCancel').addEventListener('click',function(){jform()});
+$('jList').addEventListener('click',function(e){var r=e.target.closest('[data-j]');if(!r)return;var id=+r.dataset.j,j=judges().filter(function(x){return x.id===id})[0],x=e.target.closest('[data-jx]');
+ if(e.target.closest('[data-je]')){jform(j);$('jForm').scrollIntoView({behavior:'smooth',block:'center'});$('jn').focus({preventScroll:true})}
+ else if(x&&!x.dataset.sure){x.dataset.sure=1;x.textContent='בטוח? הסרה';setTimeout(function(){if(x.isConnected){delete x.dataset.sure;x.textContent='הסרה'}},4000)}
+ else if(x){jset('ep_judges',judges().filter(function(y){return y.id!==id}));if(EDIT===id)jform();draw();toast('השופטת הוסרה')}});
+/* Excel opens this file directly; a leading apostrophe keeps typed text from running as a formula */
+$('csv').addEventListener('click',function(){if(!R.length){toast('עוד אין הרשמות לייצוא');return}
+ var T=[['מספר','שם פרטי','שם משפחה','אימייל','טלפון','מדינה','רמה','שנות ניסיון','קטגוריות','אינסטגרם / אתר','תצוגה','כינוי לתוצאות','תאריך הרשמה','סכום','אמצעי תשלום','תשלום','עבודות שהוגשו']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'שולם':'ממתין',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));
+ var t='\ufeff'+T.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n'),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='elite-pmu-registrations.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});
 })();
 </script>
 </body>

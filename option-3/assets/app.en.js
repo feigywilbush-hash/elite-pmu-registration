@@ -14,7 +14,9 @@ var NAV={
  judge:[['judge.html','Works to judge'],['judge-score.html','Scoring screen']],
  admin:[['admin.html','Contestants and works'],['admin-results.html','Results and report'],['results.html','Public page']]
 };
-var WHO={contestant:['D','Dana Levi','Contestant'],judge:['J','Judge 03','Judge'],admin:['Y','Yochi Eshel','Manager']};
+
+var JUDGE=null;try{var jl=JSON.parse(localStorage.getItem('ep_judges')||'[]'),ji=+localStorage.getItem('ep_judge');JUDGE=jl.filter(function(j){return j.id===ji})[0]||jl[0]||null}catch(e){}
+var WHO={contestant:['D','Dana Levi','Contestant'],judge:['J',JUDGE?JUDGE.name.replace(/[&<>"]/g,''):'Judge','Judge'],admin:['Y','Yochi Eshel','Manager']};
 
 var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 
@@ -60,6 +62,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 
 function toast(msg){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
 
+
+document.addEventListener('click',function(e){var b=e.target.closest('.pw-eye');if(!b)return;var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
 
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
 function closeAll(){document.querySelectorAll('.drawer.on,.modal.on').forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on')}
