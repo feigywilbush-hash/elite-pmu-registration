@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הרשמה לתחרות | Elite PMU</title>
+<script src="assets/a11y.js?v=1"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css?v=3">
@@ -169,8 +170,8 @@
             <dt>להעביר ל</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">העתקה</button></dd>
             <dt>סכום</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">העתקה</button></dd>
           </dl>
-          <a class="btn btn-line bit-open" id="bitOpen" href="#" hidden target="_blank" rel="noopener">פתיחת ביט לתשלום</a>
-          <p class="small muted" style="margin-top:12px">מעבירים בביט את הסכום למספר הזה, ובהערה כותבים את השם המלא. ההרשמה נפתחת אחרי שהתשלום מאומת.</p>
+          <a class="btn btn-gold bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">תשלום בביט <span id="bitBtnAmt">0 ₪</span></a>
+          <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">הכפתור מעתיק את המספר ופותח את ביט. שם מדביקים את המספר, מקלידים את הסכום, ובהערה כותבים את השם המלא. אחרי ההעברה חוזרים לכאן ולוחצים על "הרשמה לתחרות".</p>
         </div>
 
         <div class="pay-box" data-pm="bank" style="margin-top:16px" hidden>
@@ -190,7 +191,7 @@
           <label class="check"><input type="checkbox" id="agree"> <span>קראתי ואני מסכימה ל<a href="terms.html" target="_blank">תקנון התחרות</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>
           <label class="check"><input type="checkbox"> <span>אני מאשרת שהעבודות שאגיש בוצעו על ידי, ויש אישור מהמודליסטית לפרסום התמונות.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payLbl">תשלום</span> <span id="payAmt">500 ₪</span></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payLbl">הרשמה לתחרות</span> <span id="payAmt">500 ₪</span></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -228,6 +229,16 @@
  // Bit business payment link (from "bit לעסקים" / the clearing provider). Leave empty until the client supplies it. {amount} is replaced with the sum.
  var BIT_LINK='';
  document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('הועתק')},function(){toast(t)})});
+ // Bit has no public link that pre-fills a private phone number and a sum, so the button copies the number and opens the app (or its store page).
+ document.getElementById('bitOpen').addEventListener('click',function(e){e.preventDefault();
+  var n=sel().length,ua=navigator.userAgent,store='https://play.google.com/store/apps/details?id=com.bnhp.payments.paymentsapp',url='';
+  if(BIT_LINK)url=BIT_LINK.replace('{amount}',P[n]?P[n][0]:0);
+  else if(/Android/i.test(ua))url='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bnhp.payments.paymentsapp;S.browser_fallback_url='+encodeURIComponent(store)+';end';
+  else if(/iPhone|iPad|iPod/i.test(ua))url='https://apps.apple.com/il/app/id1182007739';
+  function leave(){if(url)location.href=url}
+  var msg=url?'המספר הועתק, פותחים את ביט':'המספר הועתק. את ביט פותחים בטלפון';
+  if(!navigator.clipboard){toast(msg.replace('המספר הועתק','054-787-9961'));leave();return}
+  navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  function saveMe(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var o={fn:g('fn'),ln:g('ln'),em:g('em'),tel:g('tel'),nick:g('nick'),cats:sel(),lv:(f.querySelector('input[name=level]:checked')||{}).value,disp:(f.querySelector('input[name=disp]:checked')||{}).value};localStorage.setItem('ep_reg',JSON.stringify(o))}catch(e){}}
  try{localStorage.removeItem('ep_works')}catch(e){} f.addEventListener('input',saveMe);f.addEventListener('change',saveMe);f.addEventListener('input',function(e){if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
@@ -244,11 +255,11 @@
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
   document.getElementById('sWas').innerHTML=p?'במקום <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
   document.getElementById('payAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
-  if(BIT_LINK){var bo=document.getElementById('bitOpen');bo.hidden=false;bo.href=BIT_LINK.replace('{amount}',p?p[0]:0)}
+  document.getElementById('bitBtnAmt').textContent=document.getElementById('bitAmt').textContent;
   document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent={card:'תשלום',bit:'סיום הרשמה',bank:'סיום הרשמה'}[m];document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('payAmt').textContent;document.getElementById('payLbl').textContent='הרשמה לתחרות';document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.hidden=m==='card';dn.textContent=m==='bit'?'התשלום בביט ממתין לאימות. הגישה להגשת העבודות תיפתח מיד אחרי האימות.':'ההעברה הבנקאית ממתינה לאישור. הגישה להגשת העבודות תיפתח תוך יום עסקים.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':''});
