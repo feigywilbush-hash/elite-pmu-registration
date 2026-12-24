@@ -80,13 +80,13 @@
           <div class="frame"><div class="mat"><img src="../img/real-lips.webp?v=21" alt="The work submitted in the Lip Blush category"></div></div>
           <div class="meta"><h3>Lip Blush</h3><span class="badge ok">Approved</span></div>
           <p class="msg">The work was approved and passed on to judging. It can no longer be edited.</p>
-          <a class="btn btn-line btn-sm" href="upload.html?cat=lips">View submission</a>
+          <a class="btn btn-line btn-sm" href="upload.html?cat=lips#work">View submission</a>
         </article>
         <article class="work" data-cat="Smoky Eyeliner">
           <div class="frame"><div class="mat"><img src="../img/real-liner.webp?v=21" alt="The work submitted in the Smoky Eyeliner category"></div></div>
           <div class="meta"><h3>Smoky Eyeliner</h3><span class="badge warn">Reopened for correction</span></div>
           <p class="msg"><b>Note from the team:</b> The "after" photo in daylight is missing. You can replace it and send again.</p>
-          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner">Correct submission</a>
+          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner#work">Correct submission</a>
         </article>
         <article class="work" data-cat="Powder Brows" data-tpl>
           <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>The frame is waiting<br>for your work</div></div></div></div>
@@ -143,7 +143,7 @@ var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='Stage 1 of 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='Awaiting payment approval';js[1].className='';js[1].querySelector('span').textContent='Opens after payment approval'}
 addEventListener('storage',function(e){if(e.key==='ep_reg'||e.key==='ep_regs')location.reload()});
-M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Approved':'Awaiting review';w.querySelector('.msg').textContent=okd?'The work was approved and sent to the judges.':'Your work was received and is being reviewed by the competition team.';ln.className='btn btn-line btn-sm';ln.textContent='View submission';
   if(ws==='fix'){b.className='badge warn';b.textContent='Reopened for correction';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='Correct the submission'}
   if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='The work submitted in the category '+c;mt.appendChild(im)}}

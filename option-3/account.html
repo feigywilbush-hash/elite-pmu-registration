@@ -79,13 +79,13 @@
           <div class="frame"><div class="mat"><img src="img/real-lips.webp?v=21" alt="העבודה שהוגשה בקטגוריית שפתיים"></div></div>
           <div class="meta"><h3>שפתיים</h3><span class="badge ok">אושרה</span></div>
           <p class="msg">העבודה אושרה ועברה לשיפוט. אי אפשר לערוך אותה יותר.</p>
-          <a class="btn btn-line btn-sm" href="upload.html?cat=lips">צפייה בהגשה</a>
+          <a class="btn btn-line btn-sm" href="upload.html?cat=lips#work">צפייה בהגשה</a>
         </article>
         <article class="work" data-cat="אייליינר">
           <div class="frame"><div class="mat"><img src="img/real-liner.webp?v=21" alt="העבודה שהוגשה בקטגוריית אייליינר"></div></div>
           <div class="meta"><h3>אייליינר</h3><span class="badge warn">נפתחה לתיקון</span></div>
           <p class="msg"><b>הערת הצוות:</b> חסרה תמונת "אחרי" בתאורת יום. אפשר להחליף ולשלוח שוב.</p>
-          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner">תיקון ההגשה</a>
+          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner#work">תיקון ההגשה</a>
         </article>
         <article class="work" data-cat="גבות פודרה" data-tpl>
           <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>המסגרת מחכה<br>לעבודה שלך</div></div></div></div>
@@ -142,7 +142,7 @@ var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='שלב 1 מתוך 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='ממתין לאישור התשלום';js[1].className='';js[1].querySelector('span').textContent='ייפתח אחרי אישור התשלום'}
 addEventListener('storage',function(e){if(e.key==='ep_reg'||e.key==='ep_regs')location.reload()});
-M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k;
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'אושרה':'ממתינה לבדיקה';w.querySelector('.msg').textContent=okd?'העבודה אושרה ועברה לשיפוט.':'העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
   if(ws==='fix'){b.className='badge warn';b.textContent='נפתחה לתיקון';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='לתיקון ההגשה'}
   if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='העבודה שהוגשה בקטגוריית '+c;mt.appendChild(im)}}

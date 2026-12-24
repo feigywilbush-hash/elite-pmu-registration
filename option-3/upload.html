@@ -33,7 +33,7 @@
 .sub-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk)}
 .sub-bar .prog{flex:1;min-width:200px;max-width:360px}
 .sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
-.cat-tabs{margin-bottom:22px}
+.work-top{margin-top:20px}
 @media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.sub-bar .btn{width:100%}}
 </style>
@@ -47,38 +47,12 @@
       <h1 class="rv">העבודה שלך, <span class="gd">במסגרת מושלמת.</span></h1>
       <p class="lead rv" style="--d:.08s">מעלים ארבע תמונות לכל קטגוריה. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.</p>
     </div>
-    <div class="tabs cat-tabs" role="tablist" aria-label="בחירת קטגוריה" id="catTabs">
-      <button role="tab" aria-selected="false" data-c="lips">שפתיים <span class="n">✓</span></button>
-      <button role="tab" aria-selected="true" data-c="liner">אייליינר <span class="n">לתיקון</span></button>
-      <button role="tab" aria-selected="false" data-c="powder">גבות פודרה</button>
-    </div>
+    <a class="btn btn-line" id="toForm" href="#work">מעבר לטופס ההעלאה</a>
   </div>
 </section>
 
 <section class="wrap sec-gap stack" style="gap:24px">
-  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>ההגשה נפתחה לתיקון על ידי צוות התחרות.</b><br><span id="fixTxt">חסרה תמונת "אחרי" בתאורת יום.</span> מחליפים את התמונות שצריך ושולחים שוב.</div></div>
-
   <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>ההגשה עדיין סגורה: התשלום שלך ממתין לאישור.</b><br>אחרי שמנהלת התחרות תאשר את התשלום, נשלח לך מייל וטופס ההגשה ייפתח כאן. בינתיים אפשר לעבור על ההנחיות והדוגמאות.</div></div>
-
-  <form class="panel gold rv" onsubmit="return false" id="upForm">
-    <div class="panel-hd"><div><h2 id="catTitle">אייליינר · ג'וניור</h2><p>JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה.</p></div><span class="badge warn" id="catBadge">נפתחה לתיקון</span></div>
-    <div class="slots">
-      <div class="slot"><div class="lab">לפני <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת לפני"><img class="prev" src="img/real-liner.webp?v=21" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
-      <div class="slot"><div class="lab">אחרי · חזית <span>חובה</span></div><label class="drop"><input type="file" accept="image/*" aria-label="תמונת אחרי חזית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;display:inline-block;position:absolute;top:8px;bottom:auto;inset-inline-end:8px">להחלפה</span></label></div>
-      <div class="slot"><div class="lab">אחרי · תקריב <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת אחרי תקריב"><img class="prev" src="img/real-liner.webp?v=21" alt="" style="object-position:30% 50%;transform:scale(1.5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
-      <div class="slot"><div class="lab">אחרי · זווית צד <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת אחרי זווית צד"><img class="prev" src="img/real-liner.webp?v=21" alt="" style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
-    </div>
-    <div class="form-grid" style="margin-top:22px">
-      <div class="field"><label for="tech">טכניקה וציוד <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="tech" placeholder="למשל: מכונה רוטרית, מחט 1RL"></div>
-      <div class="field"><label for="pig">פיגמנט <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="pig" placeholder="שם החברה והגוון"></div>
-      <div class="field full"><span class="hint">השופטות לא רואות את השם שלך. אין לכתוב שם, לוגו או פרטים מזהים בתמונות או בשדות.</span></div>
-    </div>
-    <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>אני מאשרת שהעבודה בוצעה על ידי, שהתמונות לא עברו עריכה או פילטר, ושיש לי אישור הלקוחה לשימוש בהן.</span></label>
-    <div class="sub-bar">
-      <div class="prog"><span id="progT">תמונות: 3 מתוך 4</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
-      <div class="row"><button class="btn btn-line" data-toast="הטיוטה נשמרה">שמירת טיוטה</button><button class="btn btn-gold" id="submitBtn">שליחה לבדיקה <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    </div>
-  </form>
 
   <div class="grid-side" id="guide">
     <div class="panel rv">
@@ -112,6 +86,36 @@
       <figure class="bad wm"><div class="img"><img src="img/real-hyper.webp?v=21" alt="דוגמה לתמונה עם סימן מים" loading="lazy"><span class="mk">✕</span></div><figcaption><b>סימן מים</b>חושף את זהותך ופוגע בשיפוט העיוור.</figcaption></figure>
     </div>
   </div>
+
+  <div id="work" class="work-top">
+    <div class="tabs cat-tabs" role="tablist" aria-label="בחירת קטגוריה" id="catTabs">
+      <button role="tab" aria-selected="false" data-c="lips">שפתיים <span class="n">✓</span></button>
+      <button role="tab" aria-selected="true" data-c="liner">אייליינר <span class="n">לתיקון</span></button>
+      <button role="tab" aria-selected="false" data-c="powder">גבות פודרה</button>
+    </div>
+  </div>
+
+  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>ההגשה נפתחה לתיקון על ידי צוות התחרות.</b><br><span id="fixTxt">חסרה תמונת "אחרי" בתאורת יום.</span> מחליפים את התמונות שצריך ושולחים שוב.</div></div>
+
+  <form class="panel gold rv" onsubmit="return false" id="upForm">
+    <div class="panel-hd"><div><h2 id="catTitle">אייליינר · ג'וניור</h2><p>JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה.</p></div><span class="badge warn" id="catBadge">נפתחה לתיקון</span></div>
+    <div class="slots">
+      <div class="slot"><div class="lab">לפני <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת לפני"><img class="prev" src="img/real-liner.webp?v=21" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
+      <div class="slot"><div class="lab">אחרי · חזית <span>חובה</span></div><label class="drop"><input type="file" accept="image/*" aria-label="תמונת אחרי חזית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;display:inline-block;position:absolute;top:8px;bottom:auto;inset-inline-end:8px">להחלפה</span></label></div>
+      <div class="slot"><div class="lab">אחרי · תקריב <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת אחרי תקריב"><img class="prev" src="img/real-liner.webp?v=21" alt="" style="object-position:30% 50%;transform:scale(1.5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
+      <div class="slot"><div class="lab">אחרי · זווית צד <span>חובה</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="תמונת אחרי זווית צד"><img class="prev" src="img/real-liner.webp?v=21" alt="" style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div>
+    </div>
+    <div class="form-grid" style="margin-top:22px">
+      <div class="field"><label for="tech">טכניקה וציוד <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="tech" placeholder="למשל: מכונה רוטרית, מחט 1RL"></div>
+      <div class="field"><label for="pig">פיגמנט <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="pig" placeholder="שם החברה והגוון"></div>
+      <div class="field full"><span class="hint">השופטות לא רואות את השם שלך. אין לכתוב שם, לוגו או פרטים מזהים בתמונות או בשדות.</span></div>
+    </div>
+    <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>אני מאשרת שהעבודה בוצעה על ידי, שהתמונות לא עברו עריכה או פילטר, ושיש לי אישור הלקוחה לשימוש בהן.</span></label>
+    <div class="sub-bar">
+      <div class="prog"><span id="progT">תמונות: 3 מתוך 4</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
+      <div class="row"><button class="btn btn-line" data-toast="הטיוטה נשמרה">שמירת טיוטה</button><button class="btn btn-gold" id="submitBtn">שליחה לבדיקה <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+  </form>
 </section>
 </main>
 <script src="assets/app.js?v=11"></script>
@@ -133,7 +137,7 @@ function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[
  if(REAL&&W[c])f.querySelectorAll('.drop').forEach(function(z,i){var u=(W['_'+c]||[])[i];if(typeof u!=='string'||u.indexOf('data:image/')!==0)return;var p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p);z.classList.add('has')});
  f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!sent(c):c==='lips'});prog()}
 document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
-if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('catTabs').style.display='none'}
+if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}
 addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
 var q=new URLSearchParams(location.search).get('cat'),first=document.querySelector('#catTabs button');setCat(T[q]&&document.querySelector('#catTabs [data-c='+q+']')?q:(document.querySelector('#catTabs [data-c=liner]')?'liner':first.dataset.c));})();
 </script>
