@@ -51,7 +51,7 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='Skip to content';b.insertBefore(sk,b.firstChild);
  var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · International Permanent Makeup Competition</span><nav aria-label="Legal links"><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility statement</a><a href="privacy.html">Privacy policy</a></nav></div>';b.appendChild(f)}
+ if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · International Permanent Makeup Competition</span><span class="tels">Contact: <a class="tel" dir="ltr" href="tel:+972504173604">+972-50-417-3604</a> <a class="tel" dir="ltr" href="tel:+972548867109">+972-54-886-7109</a> <a class="tel" dir="ltr" href="tel:+972547879961">+972-54-787-9961</a></span><nav aria-label="Legal links"><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility statement</a><a href="privacy.html">Privacy policy</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
 

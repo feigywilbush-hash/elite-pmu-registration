@@ -73,6 +73,8 @@ for i, lang in enumerate(('en', 'ru')):
         if lang == 'ru': s = re.sub(r'<link rel="preload" href="\.\./fonts/SimonaPro-(\w+)\.woff2"', r'<link rel="preload" href="../fonts/Polin-\1.woff2"', s)
         if lang == 'ru': s = re.sub(r'(?<![\d,])(\d),(\d{3})(?=</span>| ₪)', '\\1\u00a0\\2', s)  # Russian prices: 1 100, not 1,100
         pages[ROOT / lang / f.name] = s
+# Visitors of the English and Russian pages may call from abroad
+pages = {p: re.sub(r'(href="tel:\+972\d+">)0', r'\1+972-', s) for p, s in pages.items()}
 if missing:
     print('Missing translations (%d):' % len(missing))
     print(json.dumps(missing, ensure_ascii=False, indent=0))

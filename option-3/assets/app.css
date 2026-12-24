@@ -265,6 +265,8 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;line-height:1.6;re
 .foot .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot a:hover{color:#fff}
+.foot .tels{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tel{white-space:nowrap}
 
 /* drawer / modal */
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(3,6,15,.62);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
