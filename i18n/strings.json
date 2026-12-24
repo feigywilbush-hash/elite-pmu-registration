@@ -963,22 +963,6 @@
   "Details",
   "Данные"
  ],
- "לפני": [
-  "Before",
-  "До"
- ],
- "חזית": [
-  "Front",
-  "Анфас"
- ],
- "תקריב": [
-  "Close-up",
-  "Крупный план"
- ],
- "צד": [
-  "Side",
-  "Сбоку"
- ],
  "לתיקון": [
   "Send back",
   "На исправление"
@@ -1315,17 +1299,9 @@
   "Next work",
   "Следующая работа"
  ],
- "אחרי · חזית": [
-  "After · front",
-  "После · анфас"
- ],
  "אחרי · תקריב": [
   "After · close-up",
-  "После · крупный план"
- ],
- "אחרי · זווית צד": [
-  "After · side angle",
-  "После · сбоку"
+  "После · крупно"
  ],
  "העבודה בתצוגה מוגדלת": [
   "The work, enlarged",
@@ -2319,14 +2295,6 @@
   "One work per category, of one client and one treatment.",
   "Одна работа в категории: одна клиентка и одна процедура."
  ],
- "חובה להגיש ארבע תמונות: לפני, אחרי בחזית, אחרי בתקריב ואחרי בזווית צד.": [
-  "Four photos are required: before, after from the front, after in close-up and after from the side.",
-  "Обязательны четыре фото: до, после анфас, после крупным планом и после сбоку."
- ],
- "אסור לערוך את התמונות או להשתמש בפילטרים. מותר לחתוך ולסובב בלבד.": [
-  "Editing the photos or using filters is not allowed. Only cropping and rotating are permitted.",
-  "Запрещено обрабатывать фото и использовать фильтры. Можно только кадрировать и поворачивать."
- ],
  "אסור לכלול בתמונות שם, לוגו, סימן מים או כל פרט מזהה.": [
   "The photos must not include a name, logo, watermark or any identifying detail.",
   "На фото не должно быть имени, логотипа, водяного знака или других опознавательных данных."
@@ -2403,10 +2371,6 @@
   "perfectly framed.",
   "в идеальной рамке."
  ],
- "מעלים ארבע תמונות לכל קטגוריה. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.": [
-  "Upload four photos for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.",
-  "Загрузите четыре фото для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление."
- ],
  "בחירת קטגוריה": [
   "Choose a category",
   "Выбор категории"
@@ -2414,18 +2378,6 @@
  "ההגשה נפתחה לתיקון על ידי צוות התחרות.": [
   "The competition team reopened this submission for correction.",
   "Команда чемпионата открыла работу для исправления."
- ],
- "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה.": [
-  "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo.",
-  "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото."
- ],
- "חובה": [
-  "required",
-  "обязательно"
- ],
- "תמונת לפני": [
-  "Before photo",
-  "Фото до"
  ],
  "גררי לכאן": [
   "Drag here",
@@ -2435,21 +2387,9 @@
   "or click to choose",
   "или нажмите для выбора"
  ],
- "תמונת אחרי חזית": [
-  "After photo, front",
-  "Фото после, анфас"
- ],
  "להחלפה": [
   "Replace",
   "Заменить"
- ],
- "תמונת אחרי תקריב": [
-  "After photo, close-up",
-  "Фото после, крупный план"
- ],
- "תמונת אחרי זווית צד": [
-  "After photo, side angle",
-  "Фото после, сбоку"
  ],
  "טכניקה וציוד": [
   "Technique and equipment",
@@ -2475,10 +2415,6 @@
   "I confirm that I did this work myself, that the photos have not been edited or filtered, and that I have the client's permission to use them.",
   "Я подтверждаю, что работа выполнена мной, фото не обработаны и сняты без фильтров, и у меня есть согласие клиентки на их использование."
  ],
- "תמונות: 3 מתוך 4": [
-  "Photos: 3 of 4",
-  "Фото: 3 из 4"
- ],
  "שמירת טיוטה": [
   "Save draft",
   "Сохранить черновик"
@@ -2495,73 +2431,13 @@
   "One work, one client",
   "Одна работа, одна клиентка"
  ],
- "כל התמונות בקטגוריה הן של אותה לקוחה ואותו טיפול.": [
-  "All photos in a category are of the same client and the same treatment.",
-  "Все фото в категории сделаны с одной клиенткой и после одной процедуры."
- ],
- "תאורת יום, בלי פלאש": [
-  "Daylight, no flash",
-  "Дневной свет, без вспышки"
- ],
- "אור טבעי ורך מהחלון. בלי טבעת אור שמשקפת על העור.": [
-  "Soft natural light from a window. No ring light reflecting on the skin.",
-  "Мягкий естественный свет из окна. Без кольцевой лампы с бликами на коже."
- ],
  "בלי עריכה ובלי פילטרים": [
   "No editing and no filters",
   "Без обработки и фильтров"
  ],
- "מותר לחתוך ולסובב בלבד. החלקת עור, שינוי צבע או רטוש פוסלים את העבודה.": [
-  "Only cropping and rotating are allowed. Skin smoothing, color changes or retouching disqualify the work.",
-  "Можно только кадрировать и поворачивать. За сглаживание кожи, изменение цвета или ретушь работа дисквалифицируется."
- ],
- "מיד אחרי הטיפול": [
-  "Right after the treatment",
-  "Сразу после процедуры"
- ],
- "התמונות \"אחרי\" מצולמות מיד בסיום, לפני ריפוי.": [
-  "The \"after\" photos are taken immediately at the end, before healing.",
-  "Фото «после» делают сразу по окончании, до заживления."
- ],
- "[לאשר מול התקנון]": [
-  "[to be checked against the terms]",
-  "[сверить с правилами]"
- ],
  "בלי סימנים מזהים": [
   "No identifying marks",
   "Без опознавательных знаков"
- ],
- "בלי לוגו, סימן מים, שם הסטודיו או פנים מלאות של הלקוחה.": [
-  "No logo, watermark, studio name or full face of the client.",
-  "Без логотипа, водяного знака, названия студии и полного лица клиентки."
- ],
- "חדות ורזולוציה": [
-  "Sharpness and resolution",
-  "Чёткость и разрешение"
- ],
- "לפחות 2000 פיקסלים בצד הארוך. האזור המטופל ממלא את רוב הפריים.": [
-  "At least 2000 pixels on the long side. The treated area fills most of the frame.",
-  "Не менее 2000 пикселей по длинной стороне. Зона процедуры занимает большую часть кадра."
- ],
- "הזוויות הנדרשות": [
-  "Required angles",
-  "Обязательные ракурсы"
- ],
- "חזית, באותה תאורה של אחרי": [
-  "Front view, in the same light as the after photo",
-  "Анфас, при том же свете, что и фото после"
- ],
- "מבט ישר, שני הצדדים בפריים": [
-  "Straight on, both sides in the frame",
-  "Прямой взгляд, обе стороны в кадре"
- ],
- "צד אחד, הפרטים חדים": [
-  "One side, with sharp details",
-  "Одна сторона, чёткие детали"
- ],
- "45 מעלות, להראות עומק": [
-  "45 degrees, to show depth",
-  "45 градусов, чтобы показать глубину"
  ],
  "דוגמאות: מה עובר ומה חוזר": [
   "Examples: what passes and what is returned",
@@ -2618,22 +2494,6 @@
  "חושף את זהותך ופוגע בשיפוט העיוור.": [
   "Reveals your identity and undermines blind judging.",
   "Раскрывает вашу личность и нарушает слепое судейство."
- ],
- "תמונות:": [
-  "Photos:",
-  "Фото:"
- ],
- "מתוך 4": [
-  "of 4",
-  "из 4"
- ],
- "תמונות חסרות:": [
-  "Photos missing:",
-  "Не хватает фото:"
- ],
- "צריך לאשר את ההצהרה": [
-  "Please confirm the declaration",
-  "Подтвердите заявление"
  ],
  "העבודה נשלחה לבדיקה": [
   "Your work was sent for review",
@@ -3230,5 +3090,229 @@
  "מעבר לטופס ההעלאה": [
   "Go to the upload form",
   "К форме загрузки"
+ ],
+ "פנים לפני": [
+  "Face before",
+  "Лицо до"
+ ],
+ "פנים אחרי": [
+  "Face after",
+  "Лицо после"
+ ],
+ "תקריב לפני": [
+  "Close-up before",
+  "Крупно до"
+ ],
+ "תקריב אחרי": [
+  "Close-up after",
+  "Крупно после"
+ ],
+ "ימין לפני": [
+  "Right before",
+  "Справа до"
+ ],
+ "שמאל לפני": [
+  "Left before",
+  "Слева до"
+ ],
+ "ימין אחרי": [
+  "Right after",
+  "Справа после"
+ ],
+ "שמאל אחרי": [
+  "Left after",
+  "Слева после"
+ ],
+ "בשכיבה": [
+  "Lying down",
+  "Лёжа"
+ ],
+ "הסרטון ארוך מ-30 שניות": [
+  "The video is longer than 30 seconds",
+  "Видео длиннее 30 секунд"
+ ],
+ "סרטון": [
+  "Video",
+  "Видео"
+ ],
+ "חובה להגיש תשע תמונות וסרטון: כל הפנים, תקריב וצד ימין ושמאל, לפני ואחרי ובישיבה, תמונה אחת בשכיבה וסרטון בשכיבה עד 30 שניות.": [
+  "Nine photos and a video are required: full face, close-up, and right and left sides, before and after, sitting; one photo lying down; and a video lying down of up to 30 seconds.",
+  "Необходимо отправить девять фотографий и видео: лицо полностью, крупный план, правая и левая стороны — до и после, сидя; одно фото лёжа и видео лёжа до 30 секунд."
+ ],
+ "הצילומים ללא איפור, קונסילר, לחות, גלוס או וזלין.": [
+  "The photos must be without makeup, concealer, moisturizer, gloss or petroleum jelly.",
+  "Съёмка без макияжа, консилера, увлажняющих средств, блеска и вазелина."
+ ],
+ "אסור לערוך את התמונות או להשתמש בפילטרים. עבודה כזו תיפסל.": [
+  "Photos may not be edited or filtered. Such a work will be disqualified.",
+  "Нельзя редактировать фотографии или использовать фильтры. Такая работа будет дисквалифицирована."
+ ],
+ "אסור לפרסם את התמונות ברשת עד פרסום תוצאות התחרות.": [
+  "The photos may not be published online until the competition results are published.",
+  "Нельзя публиковать фотографии в интернете до объявления результатов чемпионата."
+ ],
+ "כל התמונות והסרטון בקטגוריה הם של אותה לקוחה ואותו טיפול.": [
+  "All the photos and the video in a category are of the same client and the same treatment.",
+  "Все фото и видео в категории — одной клиентки и одной процедуры."
+ ],
+ "תמונות באיכות גבוהה, בפלאפון": [
+  "High-quality photos, taken on a phone",
+  "Фото высокого качества, на телефон"
+ ],
+ "באור יום ובלי פלאש, לפחות 2000 פיקסלים בצד הארוך.": [
+  "In daylight and without flash, at least 2000 pixels on the long side.",
+  "При дневном свете и без вспышки, не менее 2000 пикселей по длинной стороне."
+ ],
+ "בישיבה, לפני ואחרי": [
+  "Sitting, before and after",
+  "Сидя, до и после"
+ ],
+ "כל התמונות מצולמות בישיבה, חוץ מהתמונה האחרונה ומהסרטון שמצולמים בשכיבה.": [
+  "All the photos are taken sitting, except the last photo and the video, which are taken lying down.",
+  "Все фото делаются сидя, кроме последнего фото и видео — они снимаются лёжа."
+ ],
+ "בלי קונסילר ובלי איפור": [
+  "No concealer and no makeup",
+  "Без консилера и макияжа"
+ ],
+ "גם בלי לחות, גלוס או וזלין.": [
+  "Also no moisturizer, gloss or petroleum jelly.",
+  "А также без увлажняющих средств, блеска и вазелина."
+ ],
+ "קל לזהות איפור, עריכה או פילטר, ובמקרה כזה העבודה תיפסל.": [
+  "Makeup, editing and filters are easy to spot, and the work will be disqualified.",
+  "Макияж, обработку и фильтры легко заметить, и такая работа будет дисквалифицирована."
+ ],
+ "סרטון עד 30 שניות": [
+  "A video of up to 30 seconds",
+  "Видео до 30 секунд"
+ ],
+ "בשכיבה ומקרוב, רק של האזור המטופל.": [
+  "Lying down and close up, of the treated area only.",
+  "Лёжа, крупным планом, только обработанная зона."
+ ],
+ "בלי לוגו, סימן מים או שם הסטודיו. העבודה מזוהה לפי מספר סידורי בלבד.": [
+  "No logo, watermark or studio name. The work is identified by serial number only.",
+  "Без логотипа, водяного знака и названия студии. Работа определяется только по порядковому номеру."
+ ],
+ "לא מפרסמים לפני התוצאות": [
+  "No publishing before the results",
+  "Не публиковать до результатов"
+ ],
+ "אסור להעלות את התמונות לרשת עד פרסום תוצאות התחרות.": [
+  "The photos may not be posted online until the competition results are published.",
+  "Нельзя выкладывать фотографии в интернет до объявления результатов чемпионата."
+ ],
+ "מה מעלים": [
+  "What to upload",
+  "Что загрузить"
+ ],
+ "כל הפנים": [
+  "Full face",
+  "Лицо полностью"
+ ],
+ "לפני ואחרי, בישיבה": [
+  "Before and after, sitting",
+  "До и после, сидя"
+ ],
+ "תקריב של האזור המטופל": [
+  "Close-up of the treated area",
+  "Обработанная зона крупно"
+ ],
+ "לפני ואחרי, בישיבה, עם עדשה": [
+  "Before and after, sitting, with a lens",
+  "До и после, сидя, с линзой"
+ ],
+ "כל צד, ימין ושמאל": [
+  "Each side, right and left",
+  "Каждая сторона, правая и левая"
+ ],
+ "תמונה בשכיבה": [
+  "Photo lying down",
+  "Фото лёжа"
+ ],
+ "באיכות גבוהה": [
+  "High quality",
+  "Высокое качество"
+ ],
+ "סרטון בשכיבה": [
+  "Video lying down",
+  "Видео лёжа"
+ ],
+ "עד 30 שניות, מקרוב, רק האזור המטופל": [
+  "Up to 30 seconds, close up, treated area only",
+  "До 30 секунд, крупно, только обработанная зона"
+ ],
+ "לפני · כל הפנים": [
+  "Before · full face",
+  "До · лицо"
+ ],
+ "בישיבה": [
+  "Sitting",
+  "Сидя"
+ ],
+ "אחרי · כל הפנים": [
+  "After · full face",
+  "После · лицо"
+ ],
+ "לפני · תקריב": [
+  "Before · close-up",
+  "До · крупно"
+ ],
+ "בישיבה, עם עדשה": [
+  "Sitting, with a lens",
+  "Сидя, с линзой"
+ ],
+ "לפני · צד ימין": [
+  "Before · right side",
+  "До · справа"
+ ],
+ "לפני · צד שמאל": [
+  "Before · left side",
+  "До · слева"
+ ],
+ "אחרי · צד ימין": [
+  "After · right side",
+  "После · справа"
+ ],
+ "אחרי · צד שמאל": [
+  "After · left side",
+  "После · слева"
+ ],
+ "עד 30 שניות": [
+  "Up to 30 seconds",
+  "До 30 секунд"
+ ],
+ "אני מאשרת לתחרות לפרסם את התמונות והסרטון ברשת, ומתחייבת לא לפרסם אותם בעצמי לפני פרסום התוצאות.": [
+  "I allow the competition to publish the photos and the video online, and I undertake not to publish them myself before the results are published.",
+  "Я разрешаю чемпионату публиковать фото и видео в интернете и обязуюсь не публиковать их самостоятельно до объявления результатов."
+ ],
+ "קבצים: 0 מתוך 10": [
+  "Files: 0 of 10",
+  "Файлы: 0 из 10"
+ ],
+ "קבצים:": [
+  "Files:",
+  "Файлы:"
+ ],
+ "מתוך 10": [
+  "of 10",
+  "из 10"
+ ],
+ "קבצים חסרים:": [
+  "Missing files:",
+  "Не хватает файлов:"
+ ],
+ "צריך לאשר את שתי ההצהרות": [
+  "Please confirm both declarations",
+  "Нужно подтвердить оба заявления"
+ ],
+ "מעלים תשע תמונות וסרטון קצר לכל קטגוריה. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.": [
+  "Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.",
+  "Загрузите девять фото и короткое видео для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление."
+ ],
+ "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה. סרטון עד 30 שניות.": [
+  "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. Video up to 30 seconds.",
+  "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео до 30 секунд."
  ]
 }

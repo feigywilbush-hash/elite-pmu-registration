@@ -11,6 +11,10 @@
 <style>
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .slot .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.slot .lab{gap:8px;flex-wrap:wrap}.slot .drop>svg{width:44px;height:44px;flex:none}
+.slot:nth-last-child(-n+2){grid-column:span 2}.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:210px}
+.drop .vn{display:none}.drop.vid.has .vn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:absolute;inset:0;padding:16px;background:#0B1530;color:#fff;font-size:14px;overflow-wrap:anywhere}
+.lrow .num{font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold-hi)}.lrow .ic svg{width:26px;height:26px}
 .slot .lab span{font-weight:400;color:var(--mute-dk);font-size:13px}
 .guide-list{counter-reset:g;display:grid;gap:0}
 .guide-list li{counter-increment:g;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line-dk)}
@@ -35,7 +39,8 @@
 .sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
 .work-top{margin-top:20px}
 @media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.sub-bar .btn{width:100%}}
+@media (max-width:980px){.slot:nth-last-child(-n+2){grid-column:auto}.slot:nth-last-child(-n+2) .drop{aspect-ratio:4/3;height:auto}}
+@media (max-width:760px){.slot{display:flex;flex-direction:column}.slot .lab{flex:1;flex-direction:column;justify-content:flex-end;gap:0}.slot .drop,.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:auto;min-height:150px;padding:14px 10px;line-height:1.35}.sub-bar .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="../assets/ltr.css?v=6">
 </head>
@@ -46,7 +51,7 @@
     <div>
       <span class="kicker">Submit work · <span data-ser>EP-27-0148</span></span>
       <h1 class="rv">Your work, <span class="gd">perfectly framed.</span></h1>
-      <p class="lead rv" style="--d:.08s">Upload four photos for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
+      <p class="lead rv" style="--d:.08s">Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
     </div>
     <a class="btn btn-line" id="toForm" href="#work">Go to the upload form</a>
   </div>
@@ -59,21 +64,24 @@
     <div class="panel rv">
       <div class="panel-hd"><div><h2>Submission guidelines</h2><p>The same guidelines apply to all categories. The full text is in the <a href="terms.html" style="color:var(--gold-hi)">terms</a>.</p></div></div>
       <ol class="guide-list">
-        <li><div><b>One work, one client</b><span>All photos in a category are of the same client and the same treatment.</span></div></li>
-        <li><div><b>Daylight, no flash</b><span>Soft natural light from a window. No ring light reflecting on the skin.</span></div></li>
-        <li><div><b>No editing and no filters</b><span>Only cropping and rotating are allowed. Skin smoothing, color changes or retouching disqualify the work.</span></div></li>
-        <li><div><b>Right after the treatment</b><span>The "after" photos are taken immediately at the end, before healing. <span class="ph">[to be checked against the terms]</span></span></div></li>
-        <li><div><b>No identifying marks</b><span>No logo, watermark, studio name or full face of the client.</span></div></li>
-        <li><div><b>Sharpness and resolution</b><span>At least 2000 pixels on the long side. The treated area fills most of the frame.</span></div></li>
+        <li><div><b>One work, one client</b><span>All the photos and the video in a category are of the same client and the same treatment.</span></div></li>
+        <li><div><b>High-quality photos, taken on a phone</b><span>In daylight and without flash, at least 2000 pixels on the long side.</span></div></li>
+        <li><div><b>Sitting, before and after</b><span>All the photos are taken sitting, except the last photo and the video, which are taken lying down.</span></div></li>
+        <li><div><b>No concealer and no makeup</b><span>Also no moisturizer, gloss or petroleum jelly.</span></div></li>
+        <li><div><b>No editing and no filters</b><span>Makeup, editing and filters are easy to spot, and the work will be disqualified.</span></div></li>
+        <li><div><b>A video of up to 30 seconds</b><span>Lying down and close up, of the treated area only.</span></div></li>
+        <li><div><b>No identifying marks</b><span>No logo, watermark or studio name. The work is identified by serial number only.</span></div></li>
+        <li><div><b>No publishing before the results</b><span>The photos may not be posted online until the competition results are published.</span></div></li>
       </ol>
     </div>
     <div class="stack">
       <div class="panel rv">
-        <h3>Required angles</h3>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tx"><b>Before</b><span>Front view, in the same light as the after photo</span></div></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tx"><b>After · front</b><span>Straight on, both sides in the frame</span></div></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div class="tx"><b>After · close-up</b><span>One side, with sharp details</span></div></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="tx"><b>After · side angle</b><span>45 degrees, to show depth</span></div></div>
+        <h3>What to upload</h3>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-8 5-13 12-13s12 5 12 13c0 10-6 20-12 20S12 30 12 20Z"/><path d="M17.500 21.500h4M26.500 21.500h4M21.500 32.500h5M24 23v4"/></svg></span><div class="tx"><b>Full face</b><span>Before and after, sitting</span></div><span class="num" dir="ltr">1–2</span></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V9h6M34 9h6v6M40 33v6h-6M14 39H8v-6"/><path d="M12 24c3.500-5 7.500-7 12-7s8.500 2 12 7c-3.500 5-7.500 7-12 7s-8.500-2-12-7Z"/><circle cx="24" cy="24" r="3.500"/></svg></span><div class="tx"><b>Close-up of the treated area</b><span>Before and after, sitting, with a lens</span></div><span class="num" dir="ltr">3–4</span></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></svg></span><div class="tx"><b>Each side, right and left</b><span>Before and after, sitting</span></div><span class="num" dir="ltr">5–6</span></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v25M5 35h38M43 35v4"/><circle cx="12" cy="25" r="5.500"/><path d="M21 31c0-4.500 2.500-7 6-7h7c5 0 8 3 8 7Z"/></svg></span><div class="tx"><b>Photo lying down</b><span>High quality</span></div><span class="num" dir="ltr">7</span></div>
+        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg></span><div class="tx"><b>Video lying down</b><span>Up to 30 seconds, close up, treated area only</span></div><span class="num" dir="ltr">+</span></div>
       </div>
     </div>
   </div>
@@ -99,12 +107,18 @@
   <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>The competition team reopened this submission for correction.</b><br><span id="fixTxt">The "after" photo in daylight is missing.</span> Replace the photos that need it and send again.</div></div>
 
   <form class="panel gold rv" onsubmit="return false" id="upForm">
-    <div class="panel-hd"><div><h2 id="catTitle">Smoky Eyeliner · Junior</h2><p>JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo.</p></div><span class="badge warn" id="catBadge">Reopened for correction</span></div>
+    <div class="panel-hd"><div><h2 id="catTitle">Smoky Eyeliner · Junior</h2><p>JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. Video up to 30 seconds.</p></div><span class="badge warn" id="catBadge">Reopened for correction</span></div>
     <div class="slots">
-      <div class="slot"><div class="lab">Before <span>required</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="Before photo"><img class="prev" src="../img/real-liner.webp?v=21" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drag here</b>or click to choose</label></div>
-      <div class="slot"><div class="lab">After · front <span>required</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After photo, front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drag here</b>or click to choose<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;display:inline-block;position:absolute;top:8px;bottom:auto;inset-inline-end:8px">Replace</span></label></div>
-      <div class="slot"><div class="lab">After · close-up <span>required</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="After photo, close-up"><img class="prev" src="../img/real-liner.webp?v=21" alt="" style="object-position:30% 50%;transform:scale(1.5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drag here</b>or click to choose</label></div>
-      <div class="slot"><div class="lab">After · side angle <span>required</span></div><label class="drop has"><input type="file" accept="image/*" aria-label="After photo, side angle"><img class="prev" src="../img/real-liner.webp?v=21" alt="" style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>Before · full face</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · full face"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-8 5-13 12-13s12 5 12 13c0 10-6 20-12 20S12 30 12 20Z"/><path d="M17.500 21.500h4M26.500 21.500h4M21.500 32.500h5M24 23v4"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>After · full face</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · full face"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-8 5-13 12-13s12 5 12 13c0 10-6 20-12 20S12 30 12 20Z"/><path d="M17.500 21.500h4M26.500 21.500h4M21.500 32.500h5M24 23v4"/></svg><b>Drag here</b>or click to choose<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;top:8px;bottom:auto;inset-inline-end:8px">Replace</span></label></div>
+      <div class="slot"><div class="lab"><b>Before · close-up</b><span>Sitting, with a lens</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · close-up"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V9h6M34 9h6v6M40 33v6h-6M14 39H8v-6"/><path d="M12 24c3.500-5 7.500-7 12-7s8.500 2 12 7c-3.500 5-7.500 7-12 7s-8.500-2-12-7Z"/><circle cx="24" cy="24" r="3.500"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>After · close-up</b><span>Sitting, with a lens</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · close-up"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V9h6M34 9h6v6M40 33v6h-6M14 39H8v-6"/><path d="M12 24c3.500-5 7.500-7 12-7s8.500 2 12 7c-3.500 5-7.500 7-12 7s-8.500-2-12-7Z"/><circle cx="24" cy="24" r="3.500"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>Before · right side</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · right side"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>Before · left side</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · left side"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 48 0)"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></g></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>After · right side</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · right side"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>After · left side</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · left side"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 48 0)"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></g></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>Photo lying down</b><span>High quality</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Photo lying down"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v25M5 35h38M43 35v4"/><circle cx="12" cy="25" r="5.500"/><path d="M21 31c0-4.500 2.500-7 6-7h7c5 0 8 3 8 7Z"/></svg><b>Drag here</b>or click to choose</label></div>
+      <div class="slot"><div class="lab"><b>Video lying down</b><span>Up to 30 seconds</span></div><label class="drop vid"><input type="file" accept="video/*" aria-label="Video lying down"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg><b>Drag here</b>or click to choose<span class="vn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg><bdi></bdi></span></label></div>
     </div>
     <div class="form-grid" style="margin-top:22px">
       <div class="field"><label for="tech">Technique and equipment <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="tech" placeholder="For example: rotary machine, 1RL needle"></div>
@@ -112,19 +126,20 @@
       <div class="field full"><span class="hint">The judges do not see your name. Do not include a name, logo or identifying details in the photos or fields.</span></div>
     </div>
     <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>I confirm that I did this work myself, that the photos have not been edited or filtered, and that I have the client's permission to use them.</span></label>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="decl2"> <span>I allow the competition to publish the photos and the video online, and I undertake not to publish them myself before the results are published.</span></label>
     <div class="sub-bar">
-      <div class="prog"><span id="progT">Photos: 3 of 4</span><div class="bar"><i id="progB" style="width:75%"></i></div></div>
+      <div class="prog"><span id="progT">Files: 0 of 10</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
       <div class="row"><button class="btn btn-line" data-toast="Draft saved">Save draft</button><button class="btn btn-gold" id="submitBtn">Send for review <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </form>
 </section>
 </main>
-<script src="../assets/app.en.js?v=11"></script>
+<script src="../assets/app.en.js?v=12"></script>
 <script>
 (function(){var f=document.getElementById('upForm');
-function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Photos: '+n+' of 4';document.getElementById('progB').style.width=n*25+'%'}
+function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Files: '+n+' of 10';document.getElementById('progB').style.width=n*10+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
-document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<4){toast('Photos missing: '+(4-n));return}if(!document.getElementById('decl').checked){toast('Please confirm the declaration');return}if(REAL){var ph=[].map.call(f.querySelectorAll('.drop.has img.prev'),function(im){try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);return cv.toDataURL('image/jpeg',.8)}catch(e){return ''}}),th=ph[1];W['_'+CUR]=ph;REG.wst[CUR]='review';putReg({ser:M.ser,wst:REG.wst});W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){delete W['_'+CUR];localStorage.setItem('ep_works',JSON.stringify(W))}toast('Your work was sent for review');setTimeout(function(){location.href='account.html'},1200);return}toast('Your work was sent for review')});
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('Missing files: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Please confirm both declarations');return}if(REAL){var ph=[].map.call(f.querySelectorAll('.drop.has img.prev'),function(im){try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);return cv.toDataURL('image/jpeg',.8)}catch(e){return ''}}),th=ph[3];W['_'+CUR]=ph;W['v_'+CUR]=f.querySelector('.vid bdi').textContent;REG.wst[CUR]='review';putReg({ser:M.ser,wst:REG.wst});W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){delete W['_'+CUR];localStorage.setItem('ep_works',JSON.stringify(W))}toast('Your work was sent for review');setTimeout(function(){location.href='account.html'},1200);return}toast('Your work was sent for review')});
 var CUR,REAL=false,W={};var T={lips:['Lip Blush · Junior','ok','Approved','real-lips'],liner:['Smoky Eyeliner · Junior','warn','Reopened for correction','real-liner'],powder:['Powder Brows · Junior','idle','Not submitted yet',''],micro:['Microblading · Junior','idle','Not submitted yet',''],hyper:['Machine Hairstrokes · Junior','idle','Not submitted yet','']};
 var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var NM=CAT;
 var REAL=!!(M&&M.cats&&M.cats.length),W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
@@ -132,10 +147,11 @@ var REG=REAL?regs().filter(function(r){return r.ser===M.ser})[0]||{}:{};REG.wst=
 if(REAL){Object.keys(T).forEach(function(k){var lv=LVL[M.lv]||LVL.junior;T[k]=W[k]?REG.wst[k]==='fix'?[NM[k]+' · '+lv,'warn','Reopened for correction','']:REG.wst[k]==='approved'?[NM[k]+' · '+lv,'ok','Approved','']:[NM[k]+' · '+lv,'gold','Awaiting review','']:[NM[k]+' · '+lv,'idle','Not submitted yet','']});var tb=document.getElementById('catTabs'),keys=M.cats;tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(sent(k)?' <span class="n">Sent</span>':'')+'</button>'}).join('');}
 function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[0];var b=document.getElementById('catBadge');b.className='badge '+t[1];b.textContent=t[2];var fx=REAL&&REG.wst[c]==='fix';document.getElementById('fixNote').hidden=REAL?!fx:c!=='liner';if(fx)document.getElementById('fixTxt').textContent=(REG.wnote||{})[c]||'';CUR=c;
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.c===c)});
- f.querySelectorAll('.drop').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
-  if(!t[3]||(!REAL&&c==='liner'&&i===1)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';p.style.cssText=i===2?'object-position:30% 50%;transform:scale(1.5)':i===3?'transform:scaleX(-1)':'';z.classList.add('has')}});
+ f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
+  if(!t[3]||(i!==2&&i!==3)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';z.classList.add('has')}});
  
- if(REAL&&W[c])f.querySelectorAll('.drop').forEach(function(z,i){var u=(W['_'+c]||[])[i];if(typeof u!=='string'||u.indexOf('data:image/')!==0)return;var p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p);z.classList.add('has')});
+ var ps=W['_'+c]||[],vd=f.querySelector('.vid'),vn=REAL&&W['v_'+c]||'';vd.classList.toggle('has',!!vn);vd.querySelector('bdi').textContent=vn;
+ if(REAL&&W[c]&&ps.length===9)f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var u=ps[i];if(typeof u!=='string'||u.indexOf('data:image/')!==0)return;var p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p);z.classList.add('has')});
  f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!sent(c):c==='lips'});prog()}
 document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
 if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}

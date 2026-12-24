@@ -50,7 +50,8 @@ create table public.works (
   registration_id uuid not null references public.registrations (id),
   category        text not null check (category in ('lips', 'liner', 'powder', 'micro', 'hyper')),
   status          text not null default 'review' check (status in ('review', 'fix', 'approved')),
-  photos          text[] not null check (cardinality(photos) = 4),  -- before, front, close-up, side
+  photos          text[] not null check (cardinality(photos) = 9),  -- in the order of SHOTS in option-3/assets/app.js
+  video           text not null,
   technique       text check (length(technique) <= 300),
   pigment         text check (length(pigment) <= 300),
   fix_note        text,
@@ -110,7 +111,7 @@ begin
 end $$;
 
 -- Opens only after the payment was approved. A sent work is locked until a manager reopens it.
-create function public.submit_work(cat text, photo_paths text[], tech text, pig text) returns void
+create function public.submit_work(cat text, photo_paths text[], video_path text, tech text, pig text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare r public.registrations;
 begin
@@ -118,12 +119,12 @@ begin
   if r.id is null then raise exception 'not registered'; end if;
   if r.pay_status <> 'paid' then raise exception 'payment not approved'; end if;
   if not cat = any (r.categories) then raise exception 'not registered to this category'; end if;
-  if exists (select 1 from unnest(photo_paths) p where p is null or p not like auth.uid()::text || '/%') then
+  if exists (select 1 from unnest(photo_paths || video_path) p where p is null or p not like auth.uid()::text || '/%') then
     raise exception 'bad photo path'; end if;
-  insert into public.works as w (registration_id, category, photos, technique, pigment)
-  values (r.id, cat, photo_paths, tech, pig)
+  insert into public.works as w (registration_id, category, photos, video, technique, pigment)
+  values (r.id, cat, photo_paths, video_path, tech, pig)
   on conflict (registration_id, category) do update
-    set photos = excluded.photos, technique = excluded.technique, pigment = excluded.pigment,
+    set photos = excluded.photos, video = excluded.video, technique = excluded.technique, pigment = excluded.pigment,
         status = 'review', fix_note = null, submitted_at = now()
     where w.status = 'fix';
   if not found then raise exception 'work is locked'; end if;
@@ -139,12 +140,12 @@ end $$;
 
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.has_role(text), public.my_role(), public.register(jsonb), public.set_payment(uuid, boolean),
-  public.submit_work(text, text[], text, text), public.review_work(uuid, text, text) to authenticated;
+  public.submit_work(text, text[], text, text, text), public.review_work(uuid, text, text) to authenticated;
 
 -- Private file storage: each contestant writes to a folder named by their user id.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
   ('photos', 'photos', false, 5242880,  array['image/jpeg', 'image/png', 'image/webp']),
-  ('works',  'works',  false, 15728640, array['image/jpeg', 'image/png']);
+  ('works',  'works',  false, 104857600, array['image/jpeg', 'image/png', 'video/mp4', 'video/quicktime', 'video/webm']);
 create policy "own folder or admin reads" on storage.objects for select to authenticated
   using (bucket_id in ('photos', 'works')
          and ((storage.foldername(name))[1] = (select auth.uid())::text or (select public.has_role('admin'))));
