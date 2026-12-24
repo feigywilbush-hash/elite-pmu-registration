@@ -8,9 +8,11 @@ var IC={
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
+/* the certificate appears in the personal area only after the results are published */
+var RESULTS=!!localStorage.getItem('ep_pub');
 var NAV={
  public:[['index.html','דף הבית'],['results.html','תוצאות'],['login.html','כניסה']],
- contestant:[['account.html','האזור שלי'],['upload.html','הגשת עבודה'],['certificate.html','תעודת השתתפות'],['account.html#details','הפרטים שלי']],
+ contestant:[['account.html','האזור שלי'],['upload.html','הגשת עבודה']].concat(RESULTS?[['certificate.html','תעודת השתתפות']]:[],[['account.html#details','הפרטים שלי']]),
  judge:[['judge.html','עבודות לשיפוט'],['judge-score.html','מסך שיפוט']],
  admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']]
 };
@@ -21,6 +23,8 @@ var WHO={contestant:['ד','דנה לוי','מתמודדת'],judge:['ש',JUDGE?JU
 var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
 /* names by key: registration data is stored as keys, so it reads the same in every language */
 var CAT={lips:'שפתיים',liner:'אייליינר',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'},LVL={junior:'ג\'וניור',master:'מאסטר'};
+/* a name in English letters, for the certificate */
+var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
 (function(){if(!ME)return;var O={'\u05e9\u05e4\u05ea\u05d9\u05d9\u05dd':'lips','\u05d0\u05d9\u05d9\u05dc\u05d9\u05d9\u05e0\u05e8':'liner','\u05d2\u05d1\u05d5\u05ea \u05e4\u05d5\u05d3\u05e8\u05d4':'powder','\u05de\u05d9\u05e7\u05e8\u05d5\u05d1\u05dc\u05d9\u05d9\u05d3\u05d9\u05e0\u05d2':'micro','\u05d4\u05d9\u05e4\u05e8\u05d0\u05dc\u05d9\u05d6\u05dd':'hyper','\u05d2\'\u05d5\u05e0\u05d9\u05d5\u05e8':'junior','\u05de\u05d0\u05e1\u05d8\u05e8':'master'};ME.cats=(ME.cats||[]).map(function(c){return O[c]||c}).filter(function(c){return CAT[c]});ME.lv=O[ME.lv]||ME.lv;try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}})();
 /* contestant number: made once per registration and kept with it. The server must hand out the final numbers, because one browser cannot see the others */
 function newSer(){var u=[];try{u=JSON.parse(localStorage.getItem('ep_sers')||'[]')}catch(e){}var s;do{s='EP-27-'+(1000+Math.floor(Math.random()*9000))}while(u.indexOf(s)>-1);u.push(s);try{localStorage.setItem('ep_sers',JSON.stringify(u))}catch(e){}return s}
@@ -29,10 +33,14 @@ if(ME&&ME.fn&&!ME.ser){ME.ser=newSer();try{localStorage.setItem('ep_reg',JSON.st
 /* every registration made in this browser, for the manager's page. To be replaced by the server's database */
 function regs(){try{return JSON.parse(localStorage.getItem('ep_regs')||'[]')}catch(e){return []}}
 function putReg(o){var l=regs(),i=l.map(function(r){return r.ser}).indexOf(o.ser);if(i<0)l.unshift(o);else l[i]=Object.assign(l[i],o);localStorage.setItem('ep_regs',JSON.stringify(l))}
+/* signing in to another registration made in this browser: its works and photo become the current ones */
+function openReg(r){if(ME&&ME.ser)putReg({ser:ME.ser,works:JSON.parse(localStorage.getItem('ep_works')||'{}')});r=regs().filter(function(x){return x.ser===r.ser})[0];
+ var set=function(k,v){if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)},o=Object.assign({},r);delete o.works;delete o.photo;delete o.wst;delete o.wnote;
+ set('ep_photo',r.photo);set('ep_works',r.works&&JSON.stringify(r.works));localStorage.setItem('ep_reg',JSON.stringify(o))}
 if(ME&&ME.fn&&ME.em&&ME.cats.length&&!regs().some(function(r){return r.ser===ME.ser}))try{putReg(Object.assign({pay:{m:'card',s:'paid'},photo:PH},ME))}catch(e){}
 if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'מתמודדת'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
-function fillMe(){fillSer(ME.ser);var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick};
+function fillMe(){fillSer(ME.ser);var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick,cen:ME.cen,ad:ME.ad};
  document.querySelectorAll('[data-me]').forEach(function(el){var x=v[el.dataset.me];if(!x)return;if('value' in el&&el.tagName!=='SPAN'&&el.tagName!=='DIV')el.value=x;else el.textContent=x})}
 
 /* language switch: Hebrew pages live in the folder itself, the others in en/ and ru/ */

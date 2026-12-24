@@ -599,18 +599,6 @@
   "Small preview of the certificate of participation",
   "Миниатюра сертификата участника"
  ],
- "תיפתח להדפסה עם פרסום התוצאות.": [
-  "Available to print once the results are published.",
-  "Будет доступен для печати после публикации результатов."
- ],
- "השם שיופיע על התעודה": [
-  "Name to appear on the certificate",
-  "Имя на сертификате"
- ],
- "בעברית או באנגלית, בדיוק כפי שתרצי שייכתב.": [
-  "In Hebrew or in English, exactly as you want it written.",
-  "На иврите или английском, именно так, как вы хотите его видеть."
- ],
  "תצוגה מקדימה": [
   "Preview",
   "Предпросмотр"
@@ -682,10 +670,6 @@
  "קטגוריות": [
   "Categories",
   "Категории"
- ],
- "השם לתעודה נשמר": [
-  "Certificate name saved",
-  "Имя для сертификата сохранено"
  ],
  "הבחירה נשמרה": [
   "Your choice was saved",
@@ -1527,10 +1511,6 @@
   "Welcome.",
   "Добро пожаловать."
  ],
- "אותה כניסה לכולן. המערכת מזהה אם את מתמודדת, שופטת או מנהלת. לתצוגה:": [
-  "One sign-in for everyone. The system recognizes whether you are a contestant, a judge or a manager. For the demo:",
-  "Один вход для всех. Система определит, кто вы: участница, судья или менеджер. Для демонстрации:"
- ],
  "עוד לא נרשמת?": [
   "Not registered yet?",
   "Ещё не зарегистрированы?"
@@ -1690,10 +1670,6 @@
  "(\"אנחנו\"), מארגנת תחרות Elite PMU.": [
   "(\"we\"), the organizer of the Elite PMU competition.",
   "(«мы»), организатор чемпионата Elite PMU."
- ],
- "פרטי הרשמה: שם, אימייל, טלפון, מדינה ושנות ניסיון.": [
-  "Registration details: name, email, phone, country and years of experience.",
-  "Регистрационные данные: имя, эл. почта, телефон, страна и стаж."
  ],
  "פרטי תשלום: מעובדים ישירות אצל": [
   "Payment details: processed directly by",
@@ -2691,10 +2667,6 @@
   "Choose a password of at least 8 characters.",
   "Выберите пароль не короче 8 символов."
  ],
- "שמירה וכניסה": [
-  "Save and sign in",
-  "Сохранить и войти"
- ],
  "צריך למלא אימייל וסיסמה": [
   "Please enter your email and password",
   "Введите эл. почту и пароль"
@@ -2938,10 +2910,6 @@
  "כל מי שמגישה עבודה מקבלת תעודת השתתפות. היא נפתחת להדפסה בסיום התחרות, עם פרסום התוצאות.": [
   "Everyone who submits a work receives a certificate of participation. It opens for printing at the end of the competition, when the results are published.",
   "Каждая, кто отправила работу, получает сертификат участника. Он открывается для печати в конце чемпионата, вместе с публикацией результатов."
- ],
- "זו תצוגה מקדימה. ההדפסה וההורדה ייפתחו עם פרסום התוצאות.": [
-  "This is a preview. Printing and downloading open when the results are published.",
-  "Это предпросмотр. Печать и скачивание откроются с публикацией результатов."
  ],
  "התעודה תיפתח להדפסה עם פרסום התוצאות": [
   "The certificate opens for printing when the results are published",
@@ -3314,5 +3282,65 @@
  "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה. סרטון עד 30 שניות.": [
   "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. Video up to 30 seconds.",
   "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео до 30 секунд."
+ ],
+ "לא מצאנו הרשמה עם האימייל הזה": [
+  "We could not find a registration with this email",
+  "Регистрация с этой почтой не найдена"
+ ],
+ "הסיסמה נשמרה. אפשר להיכנס איתה": [
+  "The password was saved. You can sign in with it",
+  "Пароль сохранён. Можно войти с ним"
+ ],
+ "שמירת הסיסמה": [
+  "Save password",
+  "Сохранить пароль"
+ ],
+ "שם מלא באנגלית": [
+  "Full name in English",
+  "Полное имя на английском"
+ ],
+ "כך יופיע השם שלך בתעודה.": [
+  "This is how your name will appear on the certificate.",
+  "Так ваше имя будет указано в сертификате."
+ ],
+ "כתובת למשלוח דואר": [
+  "Postal address",
+  "Почтовый адрес"
+ ],
+ "רחוב ומספר, עיר, מיקוד": [
+  "Street and number, city, postal code",
+  "Улица и дом, город, индекс"
+ ],
+ "השם לתעודה צריך להיות באותיות אנגליות": [
+  "The certificate name must be in English letters",
+  "Имя для сертификата нужно написать латиницей"
+ ],
+ "התוצאות פורסמו, והתעודה מוכנה להדפסה.": [
+  "The results are out, and the certificate is ready to print.",
+  "Результаты объявлены, сертификат готов к печати."
+ ],
+ "לתעודה שלי": [
+  "My certificate",
+  "Мой сертификат"
+ ],
+ "התעודה תופיע כאן אחרי פרסום התוצאות.": [
+  "The certificate will appear here after the results are published.",
+  "Сертификат появится здесь после объявления результатов."
+ ],
+ "שם באנגלית לתעודה": [
+  "Certificate name in English",
+  "Имя латиницей для сертификата"
+ ],
+ "דוגמה": [
+  "Example",
+  "Пример"
+ ],
+ "חל איסור לשופטות": [
+  "Prohibited for judges",
+  "Для судей действует запрет"
+ ],
+ "פרטי הרשמה: שם, אימייל, טלפון, כתובת למשלוח דואר, מדינה ושנות ניסיון.": [
+  "Registration details: name, email, phone, postal address, country and years of experience.",
+  "Регистрационные данные: имя, эл. почта, телефон, почтовый адрес, страна и стаж."
  ]
 }

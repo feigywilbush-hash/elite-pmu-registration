@@ -33,7 +33,8 @@ create table public.registrations (
   instagram   text check (length(instagram) <= 200),
   display     text not null default 'full' check (display in ('full', 'nick', 'anon')),
   nickname    text check (length(nickname) <= 80),
-  cert_name   text check (length(cert_name) <= 120),
+  cert_name   text not null check (length(trim(cert_name)) between 1 and 120),  -- in English letters
+  address     text not null check (length(trim(address)) between 3 and 300),
   photo_path  text check (photo_path like user_id::text || '/%'),
   lang        text not null default 'he' check (lang in ('he', 'en', 'ru')),
   pay_method  text not null check (pay_method in ('card', 'bit', 'bank')),
@@ -67,7 +68,7 @@ revoke all on public.staff, public.registrations, public.works from anon, authen
 revoke all on sequence public.contestant_no from anon, authenticated;
 grant select on public.registrations, public.works to authenticated;
 -- A contestant may correct contact details, never the number, the sum or the payment status.
-grant update (first_name, last_name, phone, country, instagram, display, nickname, cert_name, photo_path)
+grant update (first_name, last_name, phone, country, instagram, display, nickname, cert_name, address, photo_path)
   on public.registrations to authenticated;
 
 create policy "own or admin reads" on public.registrations for select to authenticated
@@ -92,10 +93,11 @@ begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select array_agg(distinct x) into c from jsonb_array_elements_text(d -> 'categories') x;
   insert into public.registrations (user_id, email, first_name, last_name, phone, country, level, years, categories,
-                                    instagram, display, nickname, photo_path, lang, pay_method, amount)
+                                    instagram, display, nickname, photo_path, lang, pay_method, amount, cert_name, address)
   values (auth.uid(), lower(auth.jwt() ->> 'email'), d ->> 'first_name', d ->> 'last_name', d ->> 'phone', d ->> 'country',
           d ->> 'level', d ->> 'years', c, d ->> 'instagram', coalesce(d ->> 'display', 'full'), d ->> 'nickname',
-          d ->> 'photo_path', coalesce(d ->> 'lang', 'he'), d ->> 'pay_method', (array[500, 800, 1100])[cardinality(c)])
+          d ->> 'photo_path', coalesce(d ->> 'lang', 'he'), d ->> 'pay_method', (array[500, 800, 1100])[cardinality(c)],
+          d ->> 'cert_name', d ->> 'address')
   returning * into r;
   return r;
 end $$;

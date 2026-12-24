@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=7">
 <style>
 .auth{min-height:calc(100vh - 84px - 80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:max(30px,5vw);padding-block:max(50px,5vw)}
 .auth-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:520px}
@@ -27,11 +27,6 @@
 .card h1:focus{outline:none}
 .alt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk);font-size:15px;color:var(--mute-dk);text-align:center}
 .alt a{color:var(--gold-hi);font-weight:700}
-.roles{margin-top:30px}
-.roles p{font-size:13px;color:var(--mute-dk);margin-bottom:10px;text-align:center}
-.roles .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
-.roles .opt .in{padding:12px;align-items:center;text-align:center}
-.roles .opt .t{font-size:15px}
 @media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth-art{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/ltr.css?v=6"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
@@ -63,24 +58,15 @@
       <form id="f4" onsubmit="return false" hidden>
         <div><h1>Новый пароль.</h1><p class="sub">Выберите пароль не короче 8 символов.</p></div>
         <div class="field"><label for="np">Новый пароль</label><div class="pw"><input class="input" id="np" type="password" dir="ltr" autocomplete="new-password" minlength="8" required><button type="button" class="pw-eye" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>
-        <button class="btn btn-gold btn-block">Сохранить и войти <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-gold btn-block">Сохранить пароль <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
-
-      <div class="roles">
-        <p>Один вход для всех. Система определит, кто вы: участница, судья или менеджер. Для демонстрации:</p>
-        <div class="opts" id="roles">
-          <label class="opt"><input type="radio" name="r" value="account.html" checked><span class="in"><span class="t">Участница</span></span></label>
-          <label class="opt"><input type="radio" name="r" value="judge.html"><span class="in"><span class="t">Судья</span></span></label>
-          <label class="opt"><input type="radio" name="r" value="admin.html"><span class="in"><span class="t">Менеджер</span></span></label>
-        </div>
-      </div>
 
       <div class="alt">Ещё не зарегистрированы? <a href="register.html">Регистрация на чемпионат</a></div>
     </div>
     <div class="auth-art" aria-hidden="true"><img src="../img/cup-client.webp?v=2" alt=""><span class="cap">ELITE PMU · 2027</span></div>
   </div>
 </main>
-<script src="../assets/app.ru.js?v=12"></script>
+<script src="../assets/app.ru.js?v=13"></script>
 <script>
 
 (function(){function $(i){return document.getElementById(i)}
@@ -88,16 +74,18 @@ var F=['f1','f2','f3','f4'];
 function show(id){F.forEach(function(x){$(x).hidden=x!==id});var i=$(id).querySelector('input')||$(id).querySelector('h1');i.focus()}
 function ok(i){var v=i.value.trim(),bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(i.id==='np'&&i.value.length<8);i.classList.toggle('err',bad);i.setAttribute('aria-invalid',bad);return !bad}
 function enter(){
- 
  var m=$('em').value.trim().toLowerCase(),j=null;try{j=JSON.parse(localStorage.getItem('ep_judges')||'[]').filter(function(x){return x.email===m})[0]}catch(e){}
- if(m&&j){localStorage.setItem('ep_judge',j.id);location.href='judge.html';return}
- location.href=document.querySelector('#roles input:checked').value}
+ if(j){localStorage.setItem('ep_judge',j.id);location.href='judge.html';return}
+ var same=function(r){return r&&(r.em||'').toLowerCase()===m},r=same(ME)?ME:regs().filter(same)[0];
+ if(!r){toast('Регистрация с этой почтой не найдена');$('em').focus();return}
+ if(!ME||r.ser!==ME.ser)openReg(r);
+ location.href='account.html'}
 F.forEach(function(x){$(x).noValidate=true});
 document.querySelector('.card').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='f2')$('em2').value=$('em').value;show(b.dataset.go)});
 document.querySelector('.card').addEventListener('input',function(e){if(e.target.classList.contains('err'))ok(e.target)});
 $('f1').addEventListener('submit',function(){var a=ok($('em')),b=ok($('pw'));if(a&&b)enter();else{toast('Введите эл. почту и пароль');(a?$('pw'):$('em')).focus()}});
 $('f2').addEventListener('submit',function(){if(!ok($('em2'))){toast('Введите корректную эл. почту');return}$('sentTo').textContent=$('em2').value.trim();show('f3')});
-$('f4').addEventListener('submit',function(){if(!ok($('np'))){toast('Пароль должен быть не короче 8 символов');return}enter()});
+$('f4').addEventListener('submit',function(){if(!ok($('np'))){toast('Пароль должен быть не короче 8 символов');return}toast('Пароль сохранён. Можно войти с ним');show('f1')});
 if(new URLSearchParams(location.search).has('reset'))show('f4')})();
 </script>
 </body>

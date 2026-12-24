@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=7">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -112,10 +112,9 @@
           <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">Анонимно</span><span class="d" data-ser>EP-27-0148</span><span class="tick"></span></span></label>
         </div>
       </div>
-      <div class="panel rv">
-        <div class="cert-lock"><div class="cert-th"><img id="certTh" src="../img/cert-thumb.webp?v=3" alt="Миниатюра сертификата участника"><b id="certThN" data-me="full" aria-hidden="true">Дана Леви</b></div><div><h3>Сертификат участника</h3><p class="small muted">Будет доступен для печати после публикации результатов.</p></div></div>
-        <div class="field" style="margin-top:16px"><label for="certName">Имя на сертификате</label><input class="input" id="certName" data-me="full" value="Дана Леви"><small class="muted" style="display:block;margin-top:6px;font-size:13px">На иврите или английском, именно так, как вы хотите его видеть.</small></div>
-        <a class="btn btn-line btn-sm btn-block" style="margin-top:16px" href="certificate.html">Предпросмотр</a>
+      <div class="panel rv" id="certBox" hidden>
+        <div class="cert-lock"><div class="cert-th"><img id="certTh" src="../img/cert-thumb.webp?v=3" alt="Миниатюра сертификата участника"><b id="certThN" aria-hidden="true"></b></div><div><h3>Сертификат участника</h3><p class="small muted">Результаты объявлены, сертификат готов к печати.</p></div></div>
+        <a class="btn btn-gold btn-sm btn-block" style="margin-top:16px" href="certificate.html">Мой сертификат</a>
       </div>
     </div>
   </div>
@@ -129,12 +128,14 @@
       <div class="field"><label for="a4">Телефон</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr" value="050-000-0000"></div>
       <div class="field"><label for="a5">Страна</label><select class="select" id="a5"><option>Израиль</option><option>США</option><option>Россия</option><option>Украина</option><option>Другая</option></select></div>
       <div class="field"><label for="a6">Псевдоним для результатов</label><input class="input" id="a6" data-me="nick" value="Studio Dana"></div>
+      <div class="field"><label for="a7">Полное имя на английском</label><input class="input" id="a7" data-me="cen" dir="ltr" maxlength="60" value="Dana Levi"><small class="muted" style="display:block;margin-top:6px;font-size:13px">Так ваше имя будет указано в сертификате.</small></div>
+      <div class="field"><label for="a8">Почтовый адрес</label><input class="input" id="a8" data-me="ad" maxlength="200" value=""></div>
     </div>
     <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" id="saveDet">Сохранить изменения</button></div>
   </form>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=12"></script>
+<script src="../assets/app.ru.js?v=13"></script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
@@ -151,16 +152,16 @@ M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttrib
  box.appendChild(w)});
 var n=M.cats.length;document.getElementById('plN').textContent=n===1?'Одна категория':n+' категории';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
-<script>(function(){var c=document.getElementById('certName');var t=document.getElementById('certThN'),l=document.documentElement.lang;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
-
-function th(){t.textContent=c.value.trim();t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'}
-function ld(){var v=localStorage.getItem('ep_cert');if(v)c.value=v;th()}setTimeout(ld,10);c.addEventListener('input',th);c.addEventListener('change',function(){localStorage.setItem('ep_cert',c.value.trim());toast('Имя для сертификата сохранено')})})();</script>
+<script>(function(){if(!RESULTS||ME&&!(ME.cats||[]).some(function(k){return JSON.parse(localStorage.getItem('ep_works')||'{}')[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
+/* the small certificate shows the name in English, shrunk to fit */
+window.certName=function(){t.textContent=ME?ME.cen||(ME.fn+' '+ME.ln):'Dana Levi';t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'};certName()})();</script>
 <script>(function(){function $(i){return document.getElementById(i)}
 function save(o){if(!ME)return;Object.assign(ME,o);try{localStorage.setItem('ep_reg',JSON.stringify(ME));putReg(Object.assign({ser:ME.ser},o))}catch(e){}}
-if(ME&&ME.cn>=0)$('a5').selectedIndex=ME.cn;if(ME&&!ME.nick)$('a6').value='';
+if(ME&&ME.cn>=0)$('a5').selectedIndex=ME.cn;if(ME&&!ME.nick)$('a6').value='';if(ME&&!ME.cen)$('a7').value='';
 $('disp').addEventListener('change',function(e){save({disp:e.target.value});toast('Выбор сохранён')});
 $('saveDet').addEventListener('click',function(){var v=function(i){return $(i).value.trim()};
  if(!v('a1')||!v('a2')||!v('a4')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('a3'))){toast('Заполните обязательные поля');return}
- save({fn:v('a1'),ln:v('a2'),em:v('a3'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6')});if(ME)fillMe();toast('Данные сохранены')})})();</script>
+ if(v('a7')&&!LATIN.test(v('a7'))){toast('Имя для сертификата нужно написать латиницей');$('a7').focus();return}
+ save({fn:v('a1'),ln:v('a2'),em:v('a3'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6'),cen:v('a7'),ad:v('a8')});if(ME){fillMe();if(window.certName)certName()}toast('Данные сохранены')})})();</script>
 </body>
 </html>

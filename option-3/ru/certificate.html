@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=3"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=7">
 <style>
 @font-face{font-family:"Playfair";src:url("../fonts/PlayfairDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
 .stage{display:grid;place-items:center;padding-block:10px max(90px,8vw)}
@@ -53,8 +53,8 @@
   <p class="lead rv" style="--d:.08s"><span id="cP">Каждая, кто отправила работу, получает сертификат участника. Он открывается для печати в конце чемпионата, вместе с публикацией результатов.</span></p>
 </section>
 <section class="wrap">
-  <div class="note info lockbar no-print" id="lockNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span id="cL">Это предпросмотр. Печать и скачивание откроются с публикацией результатов.</span></div></div>
-  <div class="stage" data-locked="Сертификат откроется для печати с публикацией результатов">
+  <div class="note info lockbar no-print" id="lockNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span id="cL">Сертификат появится здесь после объявления результатов.</span></div></div>
+  <div class="stage" id="stage" data-locked="Сертификат откроется для печати с публикацией результатов">
     <div class="cert-frame rv">
       <div class="cert" id="cert">
         <div class="draft" aria-hidden="true">Предпросмотр</div><img class="wm" src="../img/logo-mark-v4.webp?v=1" alt="">
@@ -81,17 +81,17 @@
   </div>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=12"></script>
+<script src="../assets/app.ru.js?v=13"></script>
 <script src="../assets/scores.ru.js?v=1"></script>
 <script>
 
 (function(){var pub=!!published(),w=ME?worksOf(ME):null,sent=!ME||(ME.cats||[]).some(function(c){return w[c]}),open=pub&&sent;
-document.body.classList.toggle('locked',!open);document.querySelectorAll('.actions button').forEach(function(b){b.disabled=!open});
+document.body.classList.toggle('locked',!open);document.getElementById('stage').hidden=!pub;document.querySelectorAll('.actions button').forEach(function(b){b.disabled=!open});
 if(open){document.getElementById('lockNote').hidden=true;document.getElementById('cH').textContent='готов к оформлению в рамку.';document.getElementById('cP').textContent='Можно скачать и распечатать. Формат A4, альбомная ориентация.'}
 else if(pub)document.getElementById('cL').textContent='Сертификат выдаётся тем, кто отправил хотя бы одну работу, а вашей работы мы не нашли.'})();
 </script>
 <script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
-setTimeout(function(){var cn=localStorage.getItem('ep_cert');if(cn)document.querySelector('.name').textContent=cn;
+setTimeout(function(){var cn=M&&M.cen;if(cn)document.querySelector('.name').textContent=cn;
 if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
 if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
 </body>

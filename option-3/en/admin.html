@@ -7,7 +7,7 @@
 <script src="../assets/a11y.en.js?v=3"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=7">
 <style>
 .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -145,7 +145,7 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Cancel</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">Reopen for correction</button></div>
   </div>
 </div>
-<script src="../assets/app.en.js?v=12"></script>
+<script src="../assets/app.en.js?v=13"></script>
 <script src="../assets/scores.en.js?v=1"></script>
 <script>
 
@@ -192,7 +192,7 @@ $('doFix').addEventListener('click',function(){var t=[].filter.call(document.que
 
 $('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('tr').dataset.id),ph=okImg(m.photo);
  $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
- var rows=[['Email',esc(m.em),1],['Phone',esc(m.tel),1],['Country',CN[m.cn]],['Level',LVL[m.lv]],['Years of experience',YR[m.yrs]],['Categories',m.cats.map(function(c){return CAT[c]}).join(', ')],['Instagram / website',esc(m.ig),1],['Display',DS[m.disp]],['Nickname for the results',esc(m.nick)],['Registered on',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Amount',money(amount(m))],['Payment',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Paid':'Pending')]];
+ var rows=[['Email',esc(m.em),1],['Phone',esc(m.tel),1],['Certificate name in English',esc(m.cen),1],['Postal address',esc(m.ad)],['Country',CN[m.cn]],['Level',LVL[m.lv]],['Years of experience',YR[m.yrs]],['Categories',m.cats.map(function(c){return CAT[c]}).join(', ')],['Instagram / website',esc(m.ig),1],['Display',DS[m.disp]],['Nickname for the results',esc(m.nick)],['Registered on',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Amount',money(amount(m))],['Payment',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Paid':'Pending')]];
  $('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">Not filled in</span>')+'</dd>'}).join('');
  $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span></div>'}).join('');mailTo(m)});
 function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
@@ -212,7 +212,7 @@ $('jList').addEventListener('click',function(e){var r=e.target.closest('[data-j]
  else if(x){jset('ep_judges',judges().filter(function(y){return y.id!==id}));if(EDIT===id)jform();draw();toast('Judge removed')}});
 
 $('csv').addEventListener('click',function(){if(!R.length){toast('No registrations to export yet');return}
- var T=[['Number','First name','Last name','Email','Phone','Country','Level','Years of experience','Categories','Instagram / website','Display','Nickname for the results','Registered on','Amount','Payment method','Payment','Works submitted']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'Paid':'Pending',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));
+ var T=[['Number','First name','Last name','Email','Phone','Certificate name in English','Postal address','Country','Level','Years of experience','Categories','Instagram / website','Display','Nickname for the results','Registered on','Amount','Payment method','Payment','Works submitted']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,m.cen,m.ad,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'Paid':'Pending',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));
  var t='\ufeff'+T.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n'),a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='elite-pmu-registrations.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});
 })();
