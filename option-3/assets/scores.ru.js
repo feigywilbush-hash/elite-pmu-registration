@@ -1,34 +1,31 @@
 
 var CATS=['lips','liner','powder','micro','hyper'],LVS=['junior','master'];
-var COUNTRY=['Израиль','США','Россия','Украина',''];
-function jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function jset(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var COUNTRY={il:'Израиль',us:'США',ru:'Россия',ua:'Украина'};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
-
-function worksOf(m){return ME&&ME.ser===m.ser?jget('ep_works',{}):m.works||{}}
+function worksOf(m){return m.works||{}}
 function shownName(m){return m.disp==='anon'||(m.disp==='nick'&&!m.nick)?'':m.disp==='nick'?m.nick:(m.fn+' '+(m.ln||'')).trim()}
 
-function judges(){return jget('ep_judges',[])}
+function judges(){return DB.judges}
 function judgesOf(c){return judges().filter(function(j){return j.cats.indexOf(c)>-1})}
 function jcode(j){return ('0'+j.id).slice(-2)}
 
-var ALL=(function(){var out=[];regs().forEach(function(m){var w=worksOf(m);(m.cats||[]).forEach(function(c){if(!w[c]||(m.wst||{})[c]!=='approved')return;
-  out.push({k:m.ser+'-'+c,id:'#'+m.ser.slice(-4),c:c,l:m.lv,n:shownName(m),cn:m.cn,p:okImg(w[c]),ps:w['_'+c]})})});return out})();
-function workBy(k){return ALL.filter(function(w){return w.k===k})[0]}
-function okImg(x){return typeof x==='string'&&/^data:image\/(jpeg|png|webp);/.test(x)?x:''}
+var ALL=[];
+function gather(){ALL=DB.all||[];if(DB.all)return;regs().forEach(function(m){m.cats.forEach(function(c){if(m.wst[c]==='approved')ALL.push({k:m.works['id_'+c],id:'#'+m.ser.slice(-4),c:c,l:m.lv,n:shownName(m),p:okImg(m.works[c])})})})}
+gather();
+function okImg(x){return typeof x==='string'&&/^https?:\/\/[^"<>]+\/storage\/v1\/object\/sign\//.test(x)?x:''}
 function pic(src,alt){return src?'<img src="'+src+'" alt="'+(alt||'')+'">':'<span class="muted small" style="display:grid;place-items:center;height:100%">Нет фото</span>'}
 function sum(v){return v.reduce(function(a,b){return a+b},0)}
-function entry(w,j){return (jget('ep_scores',{})[w.k]||{})[j]||null}
+function entry(w,j){return (DB.scores[w.k]||{})[j]||null}
 
 function scoreOf(w,j){var s=entry(w,j);return s&&s.done?sum(s.v):null}
-function putScore(w,j,s){var a=jget('ep_scores',{});(a[w.k]=a[w.k]||{})[j]=s;jset('ep_scores',a)}
+function putScore(w,j,s){return DB.rpc('put_score',{work:w.k,vals:s.v,note:s.cm,is_done:s.done}).then(function(){(DB.scores[w.k]=DB.scores[w.k]||{})[j]=s})}
 
 function group(c,l){var J=judgesOf(c),r=ALL.filter(function(w){return w.c===c&&w.l===l}).map(function(w){var s=J.map(function(j){return scoreOf(w,j.id)}),d=s.filter(function(x){return x!==null});return {w:w,s:s,all:J.length>0&&d.length===J.length,a:d.length?sum(d)/d.length:null}});
  r.sort(function(a,b){return (b.a===null?-1:b.a)-(a.a===null?-1:a.a)});return {judges:J,rows:r,all:r.length>0&&r.every(function(x){return x.all})}}
 
 function places(list){return list.map(function(a){return 1+list.filter(function(b){return b>a}).length})}
-function published(){return jget('ep_pub',null)}
-function publish(){var g={};CATS.forEach(function(c){LVS.forEach(function(l){var x=group(c,l);if(x.all)g[c+'|'+l]=x.rows.map(function(r){return [r.w.k,r.a]})})});jset('ep_pub',{at:new Date().toISOString(),groups:g});jset('ep_lock',1);return g}
+function published(){return DB.pub}
+function noNet(){toast('Не удалось сохранить. Проверьте подключение и попробуйте ещё раз')}
 function tabs(el,list,cur){el.innerHTML=list.map(function(x){return '<button role="tab" aria-selected="'+(x[0]===cur)+'" data-c="'+x[0]+'">'+x[1]+(x[2]===undefined?'':' <span class="n">'+x[2]+'</span>')+'</button>'}).join('')}
 function picked(el){return el.querySelector('[aria-selected=true]').dataset.c}
 function onTab(el,fn){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});fn()})}

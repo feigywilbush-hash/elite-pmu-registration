@@ -2,7 +2,7 @@
 -- Contestants sign in with email and password; a forgotten password is reset by an emailed link. Permissions are enforced here, not in the pages.
 
 -- Managers and judges, by email. Managers are added only from the Supabase dashboard; managers add judges on their page.
--- Sign-up must keep "Confirm email" on: a role is given by the email address, so the address has to be proven.
+-- Run 2-access.sql after this file: it ties a role to a signed-in account through a personal link, not to the email address.
 create table public.staff (
   id    integer generated always as identity unique,
   name  text not null default '' check (length(name) <= 120),

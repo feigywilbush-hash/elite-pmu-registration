@@ -109,7 +109,7 @@
       <form class="panel gold" id="jForm" novalidate onsubmit="return false">
         <h2 style="font-size:24px" id="jfT">Добавить судью</h2>
         <div class="field"><label for="jn">Полное имя</label><input class="input" id="jn" autocomplete="off"></div>
-        <div class="field"><label for="je">Эл. почта</label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">С этой почтой она входит в раздел судей.</span></div>
+        <div class="field"><label for="je">Эл. почта</label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">После добавления скопируйте её личную ссылку для входа и отправьте ей.</span></div>
         <fieldset class="field" id="jc"><legend class="lab">Категории для судейства</legend></fieldset>
         <div class="row" style="gap:10px"><button class="btn btn-gold btn-sm" style="flex:1" id="jSave">Добавить</button><button type="button" class="btn btn-line btn-sm" id="jCancel" hidden>Отмена</button></div>
       </form>
@@ -120,8 +120,8 @@
 
 <aside class="drawer" id="dw" aria-label="Данные участницы">
   <button class="close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <span class="kicker" id="dwSer">EP-27-0148</span>
-  <h2 id="dwName">Дана Леви</h2>
+  <span class="kicker" id="dwSer"></span>
+  <h2 id="dwName"></h2>
   <img id="dwPh" alt="" hidden>
   <dl class="dl" id="dwDl"></dl>
   <div class="hr"></div>
@@ -145,15 +145,20 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Отмена</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">Открыть для исправления</button></div>
   </div>
 </div>
-<script src="../assets/app.ru.js?v=14"></script>
-<script src="../assets/scores.ru.js?v=1"></script>
-<script>
+<script src="../assets/db.ru.js?v=1"></script>
+<script type="ep" src="../assets/app.ru.js?v=15"></script>
+<script type="ep" src="../assets/scores.ru.js?v=2"></script>
+<script type="ep">
 
 (function(){function $(i){return document.getElementById(i)}
 var CN=['Израиль','США','Россия','Украина','Другая'],YR=['Менее года','1–3 года','3–5 лет','Более 5 лет'],DS={full:'Полное имя',nick:'Псевдоним',anon:'Анонимно'},PM={card:'Банковская карта',bit:'Bit',bank:'Банковский перевод'};
 var ST={none:['idle','Ещё не отправлена'],review:['gold','Ожидает проверки'],fix:['warn','Исправляется'],approved:['ok','Одобрена']};
 var R=[],FIX=null,EDIT=0;
-function load(){R=regs().filter(function(m){return m.fn&&m.pay&&m.cats&&m.cats.length});R.forEach(function(m){m.w=worksOf(m);m.wst=m.wst||{}})}
+function load(){R=regs();R.forEach(function(m){m.w=worksOf(m)})}
+
+function act(b,job,done){if(b)b.disabled=true;return job.then(DB.reload).then(function(){draw();toast(done);return true},function(){noNet();if(b)b.disabled=false})}
+
+function look(u,t){return u?'<a class="badge ok" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>':'<span class="badge bad">'+t+'</span>'}
 function by(id){return R.filter(function(m){return m.ser===id})[0]}
 function st(m,c){return !m.w[c]?'none':m.wst[c]||'review'}
 function full(m){return (m.fn+' '+(m.ln||'')).trim()}
@@ -173,26 +178,25 @@ function draw(){load();
  $('rows').innerHTML=X.map(function(m){var n=m.cats.length,sub=m.cats.filter(function(c){return m.w[c]}).length,rv=m.cats.filter(function(c){return st(m,c)==='review'}).length,fx=m.cats.some(function(c){return st(m,c)==='fix'});
   return '<tr data-id="'+esc(m.ser)+'"><td class="serial">'+esc(m.ser)+'</td><td><div class="person"><span class="av">'+(okImg(m.photo)?'<img src="'+m.photo+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(full(m)[0]))+'</span><div>'+esc(full(m))+'<small>'+esc(m.em)+'</small></div></div></td><td>'+(CN[m.cn]||'–')+'</td><td>'+(LVL[m.lv]||'–')+'</td><td><div class="cats">'+m.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+(fx?'<span class="badge warn">Исправляется</span>':rv?'<span class="badge gold">'+rv+' на проверку</span>':'')+'</div></td><td>'+(m.pay.s==='paid'?'<span class="badge ok">Оплачено</span>':'<div class="payc"><span class="badge bad">Ожидает</span><small>'+(PM[m.pay.m]||'')+'</small><button class="btn btn-gold btn-xs" data-pay>Подтвердить</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+(DS[m.disp]||DS.full)+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">Данные</button></div></td></tr>'}).join('')||'<tr><td colspan="9" class="muted" style="padding:34px;text-align:center">'+(R.length?'По этому фильтру никого не найдено.':'Регистраций пока нет. Каждая новая появится здесь.')+'</td></tr>';
  var Q=[];R.forEach(function(m){m.cats.forEach(function(c){if(st(m,c)==='review')Q.push([m,c])})});
- $('queue').innerHTML=Q.map(function(x){var m=x[0],c=x[1],u=m.w['_'+c]||[],p=SHOTS.map(function(_,i){return okImg(u.length===9?u[i]:i===3?m.w[c]:'')}),k=' data-id="'+esc(m.ser)+'" data-c="'+c+'"';
-  return '<article class="qcard"><div class="pics">'+[p[3],p[2],p[1]].map(function(i){return i?'<img src="'+i+'" alt="">':'<span></span>'}).join('')+'</div><div class="hd"><b>#'+esc(m.ser.slice(-4))+'</b><span>'+CAT[c]+' · '+LVL[m.lv]+'</span></div><div class="chk">'+p.map(function(v,i){return '<span class="badge '+(v?'ok':'bad')+'">'+SHOTS[i]+'</span>'}).join('')+'<span class="badge '+(m.w['v_'+c]?'ok':'bad')+'">Видео</span>'+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix"'+k+'>На исправление</button><button class="btn btn-gold btn-sm" data-ok'+k+'>Одобрить</button></div></article>'}).join('')||'<p class="muted" style="grid-column:1/-1">Нет работ, ожидающих одобрения.</p>';
- $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div><b>'+esc(j.name)+'</b><small>С-'+jcode(j)+' · <bdi dir="ltr">'+esc(j.email)+'</bdi></small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></div><div class="row"><button class="btn btn-line btn-xs" data-je>Изменить</button><button class="btn btn-line btn-xs" data-jx>Удалить</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">Судьи ещё не добавлены.</p>'}
+ $('queue').innerHTML=Q.map(function(x){var m=x[0],c=x[1],u=m.w['_'+c]||[],F=m.w['full_'+c]||[],vu=okImg(m.w['vu_'+c]),p=SHOTS.map(function(_,i){return okImg(u[i])}),k=' data-id="'+esc(m.ser)+'" data-c="'+c+'"';
+  return '<article class="qcard"><div class="pics">'+[p[3],p[2],p[1]].map(function(i){return i?'<img src="'+i+'" alt="">':'<span></span>'}).join('')+'</div><div class="hd"><b>#'+esc(m.ser.slice(-4))+'</b><span>'+CAT[c]+' · '+LVL[m.lv]+'</span></div><div class="chk">'+p.map(function(v,i){return look(okImg(F[i]),SHOTS[i])}).join('')+look(vu,'Видео')+'</div><div class="acts"><button class="btn btn-line btn-sm" data-open="#fix"'+k+'>На исправление</button><button class="btn btn-gold btn-sm" data-ok'+k+'>Одобрить</button></div></article>'}).join('')||'<p class="muted" style="grid-column:1/-1">Нет работ, ожидающих одобрения.</p>';
+ $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div><b>'+esc(j.name)+'</b><small>С-'+jcode(j)+' · <bdi dir="ltr">'+esc(j.email)+'</bdi></small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></div><div class="row">'+(j.code?'<button class="btn btn-gold btn-xs" data-jl>Скопировать ссылку для входа</button>':'')+'<button class="btn btn-line btn-xs" data-je>Изменить</button><button class="btn btn-line btn-xs" data-jx>Удалить</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">Судьи ещё не добавлены.</p>'}
 draw();
 ['q','fc','fl'].forEach(function(i){$(i).addEventListener('input',draw)});
-addEventListener('storage',draw);
 document.querySelector('[data-tabs]').addEventListener('tab',function(e){$('flt').hidden=e.detail.getAttribute('aria-controls')!=='t1'});
 if(location.hash==='#judges')setTimeout(function(){$('jTab').click()});
 
-$('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);m.pay.s='paid';putReg({ser:m.ser,pay:m.pay});if(ME&&ME.ser===m.ser){ME.pay=m.pay;jset('ep_reg',ME)}draw();toast('Оплата подтверждена, отправка работ открыта')});
-function mark(m,c,s,note){var n=m.wnote||{};m.wst[c]=s;n[c]=note||'';putReg({ser:m.ser,wst:m.wst,wnote:n});draw()}
-$('queue').addEventListener('click',function(e){var b=e.target.closest('[data-ok]');if(!b)return;mark(by(b.dataset.id),b.dataset.c,'approved');toast('Работа одобрена и передана судьям')});
+$('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);act(b,DB.rpc('set_payment',{reg:m.rid,paid:true}),'Оплата подтверждена, отправка работ открыта')});
+function mark(b,m,c,s,note,done){return act(b,DB.rpc('review_work',{work:m.w['id_'+c],new_status:s,note:note}),done)}
+$('queue').addEventListener('click',function(e){var b=e.target.closest('[data-ok]');if(!b)return;mark(b,by(b.dataset.id),b.dataset.c,'approved',null,'Работа одобрена и передана судьям')});
 $('fix').addEventListener('opened',function(e){FIX=e.detail.dataset;$('fx').value='';document.querySelectorAll('#fix input').forEach(function(i){i.checked=false})});
 $('doFix').addEventListener('click',function(){var t=[].filter.call(document.querySelectorAll('#fix input'),function(i){return i.checked}).map(function(i){return i.parentNode.textContent.trim()});if($('fx').value.trim())t.push($('fx').value.trim());
  if(!t.length){toast('Отметьте причину или напишите замечание');return}
- mark(by(FIX.id),FIX.c,'fix',t.join('. '));document.querySelector('#fix [data-close]').click();toast('Работа открыта для исправления')});
+ mark(null,by(FIX.id),FIX.c,'fix',t.join('. '),'Работа открыта для исправления').then(function(ok){if(ok)document.querySelector('#fix [data-close]').click()})});
 
 $('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('tr').dataset.id),ph=okImg(m.photo);
  $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
- var rows=[['Эл. почта',esc(m.em),1],['Телефон',esc(m.tel),1],['Имя латиницей для сертификата',esc(m.cen),1],['Почтовый адрес',esc(m.ad)],['Страна',CN[m.cn]],['Уровень',LVL[m.lv]],['Стаж',YR[m.yrs]],['Категории',m.cats.map(function(c){return CAT[c]}).join(', ')],['Инстаграм / сайт',esc(m.ig),1],['Отображение',DS[m.disp]],['Псевдоним для результатов',esc(m.nick)],['Дата регистрации',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Сумма',money(amount(m))],['Оплата',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Оплачено':'Ожидает')]];
+ var rows=[['Эл. почта',esc(m.em),1],['Телефон',esc(m.tel),1],['Имя латиницей для сертификата',esc(m.cen),1],['Почтовый адрес',esc(m.ad)],['Страна',CN[m.cn]],['Уровень',LVL[m.lv]],['Стаж',YR[m.yrs]],['Категории',m.cats.map(function(c){return CAT[c]}).join(', ')],['Инстаграм / сайт',esc(m.ig),1],['Отображение',DS[m.disp]],['Псевдоним для результатов',esc(m.nick)],['Дата регистрации',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['Сумма',money(amount(m))],['Оплата',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'Оплачено':'Ожидает')]];if(okImg(m.receipt))rows.push(['Подтверждение оплаты','<a target="_blank" rel="noopener" style="color:var(--gold-hi)" href="'+m.receipt+'">Открыть файл</a>']);
  $('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">Не заполнено</span>')+'</dd>'}).join('');
  $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span></div>'}).join('');mailTo(m)});
 function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
@@ -203,13 +207,13 @@ $('jForm').addEventListener('submit',function(){var n=$('jn').value.trim(),em=$(
  $('jn').classList.toggle('err',!n);$('je').classList.toggle('err',!okE);
  if(!n||!okE){toast('Введите имя и корректную эл. почту');return}if(!c.length){toast('Выберите хотя бы одну категорию');return}
  if(l.some(function(j){return j.email===em&&j.id!==EDIT})){toast('Судья с такой почтой уже есть');return}
- if(EDIT)l=l.map(function(j){return j.id===EDIT?{id:EDIT,name:n,email:em,cats:c}:j});else{var id=jget('ep_jseq',0)+1;jset('ep_jseq',id);l.push({id:id,name:n,email:em,cats:c})}
- jset('ep_judges',l);toast(EDIT?'Данные сохранены':'Судья добавлена');jform();draw()});
+ act($('jSave'),DB.rpc('save_judge',{judge_name:n,judge_email:em,cats:c,judge:EDIT||null}),EDIT?'Данные сохранены':'Судья добавлена').then(function(ok){$('jSave').disabled=false;if(ok)jform()})});
 $('jCancel').addEventListener('click',function(){jform()});
 $('jList').addEventListener('click',function(e){var r=e.target.closest('[data-j]');if(!r)return;var id=+r.dataset.j,j=judges().filter(function(x){return x.id===id})[0],x=e.target.closest('[data-jx]');
+ if(e.target.closest('[data-jl]')){var u=new URL('login.html?join='+j.code,location.href).href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Ссылка скопирована. Отправьте её только этой судье')},function(){prompt('',u)});return}
  if(e.target.closest('[data-je]')){jform(j);$('jForm').scrollIntoView({behavior:'smooth',block:'center'});$('jn').focus({preventScroll:true})}
  else if(x&&!x.dataset.sure){x.dataset.sure=1;x.textContent='Точно удалить?';setTimeout(function(){if(x.isConnected){delete x.dataset.sure;x.textContent='Удалить'}},4000)}
- else if(x){jset('ep_judges',judges().filter(function(y){return y.id!==id}));if(EDIT===id)jform();draw();toast('Судья удалена')}});
+ else if(x){if(EDIT===id)jform();act(x,DB.rpc('remove_judge',{judge:id}),'Судья удалена')}});
 
 $('csv').addEventListener('click',function(){if(!R.length){toast('Пока нечего выгружать');return}
  var T=[['Номер','Имя','Фамилия','Эл. почта','Телефон','Имя латиницей для сертификата','Почтовый адрес','Страна','Уровень','Стаж','Категории','Инстаграм / сайт','Отображение','Псевдоним для результатов','Дата регистрации','Сумма','Способ оплаты','Оплата','Отправлено работ']].concat(R.map(function(m){return [m.ser,m.fn,m.ln,m.em,m.tel,m.cen,m.ad,CN[m.cn],LVL[m.lv],YR[m.yrs],m.cats.map(function(c){return CAT[c]}).join(', '),m.ig,DS[m.disp],m.nick,m.at?m.at.slice(0,10):'',amount(m),PM[m.pay.m],m.pay.s==='paid'?'Оплачено':'Ожидает',m.cats.filter(function(c){return m.w[c]}).length+' / '+m.cats.length]}));

@@ -94,14 +94,15 @@ tr.p1 td{background:rgba(217,182,110,.06)}
 <div class="modal" id="pub" role="dialog" aria-modal="true" aria-labelledby="pubT">
   <div class="box panel gold">
     <h2 id="pubT" style="font-size:26px">Опубликовать результаты?</h2>
-    <p class="muted" style="margin-top:8px;font-size:15px">На публичной странице появятся победительницы в каждой категории в том виде, который выбрала каждая участница. Все участницы получат письмо, а сертификаты станут доступны для скачивания.</p>
+    <p class="muted" style="margin-top:8px;font-size:15px">На публичной странице появятся победительницы каждой категории в том виде, который выбрала каждая участница. Сертификаты участниц откроются для скачивания в личном кабинете.</p>
     <p id="pubInfo" style="margin-top:12px;font-size:15px"></p>
     <div class="row" style="margin-top:22px"><button class="btn btn-line btn-sm" data-close style="flex:1">Пока нет</button><button class="btn btn-gold btn-sm" id="doPub" style="flex:1">Опубликовать</button></div>
   </div>
 </div>
-<script src="../assets/app.ru.js?v=14"></script>
-<script src="../assets/scores.ru.js?v=1"></script>
-<script>
+<script src="../assets/db.ru.js?v=1"></script>
+<script type="ep" src="../assets/app.ru.js?v=15"></script>
+<script type="ep" src="../assets/scores.ru.js?v=2"></script>
+<script type="ep">
 (function(){document.getElementById('pd').textContent=new Date().toLocaleDateString('he-IL');
 function $(i){return document.getElementById(i)}
 tabs($('cats'),CATTABS,'lips');tabs($('lvl'),LVTABS,'master');
@@ -113,13 +114,14 @@ function table(c,l){var G=group(c,l),g=G.rows,pl=places(g.map(function(x){return
 addEventListener('beforeprint',function(){var h='';CATS.forEach(function(c){LVS.forEach(function(l){if(group(c,l).rows.length)h+='<div class="blk"><h2>'+CAT[c]+' · '+LVL[l]+'</h2><div class="tbl-wrap">'+table(c,l)+'</div></div>'})});$('printAll').innerHTML=h||'<p>Результатов пока нет.</p>'});
 function draw(){var c=picked($('cats')),l=picked($('lvl')),G=group(c,l),ok=G.all;$('tt').textContent=CAT[c]+' · '+LVL[l];$('gst').className='badge '+(ok?'ok':'warn');$('gst').textContent=ok?'Готово к публикации':'Судейство не завершено';$('gst').hidden=!G.rows.length;$('res').innerHTML=table(c,l)}
 onTab($('cats'),draw);onTab($('lvl'),draw);draw();
-function state(){var p=published(),L=!!jget('ep_lock',0);$('lock').textContent=L?'Снять фиксацию':'Зафиксировать результаты';$('lock').hidden=!!p;$('jState').className='badge '+(L?'ok':'warn');$('jState').textContent=L?'Судейство закрыто':'Судейство открыто';$('unpub').hidden=!p;$('pubBtn').textContent=p?'Обновить публикацию':'Опубликовать на сайте';
+function state(){var p=published(),L=DB.locked;$('lock').textContent=L?'Снять фиксацию':'Зафиксировать результаты';$('lock').hidden=!!p;$('jState').className='badge '+(L?'ok':'warn');$('jState').textContent=L?'Судейство закрыто':'Судейство открыто';$('unpub').hidden=!p;$('pubBtn').textContent=p?'Обновить публикацию':'Опубликовать на сайте';
  var y=[],n=[];CATS.forEach(function(c){LVS.forEach(function(l){var g=group(c,l);if(g.rows.length)(g.all?y:n).push(CAT[c]+' · '+LVL[l])})});
  $('pubInfo').innerHTML=(y.length?'<b>Будут опубликованы:</b> '+y.join(', '):'<b>Пока нет категории, которую оценили все судьи.</b>')+(n.length?'<br><b>Пока нет, судейство не завершено:</b> '+n.join(', '):'');$('doPub').disabled=!y.length}
 state();
-$('lock').addEventListener('click',function(){var L=!jget('ep_lock',0);if(L)jset('ep_lock',1);else localStorage.removeItem('ep_lock');state();toast(L?'Результаты зафиксированы':'Фиксация снята, судьи могут менять оценки')});
-$('doPub').addEventListener('click',function(){publish();location.href='results.html'});
-$('unpub').addEventListener('click',function(){localStorage.removeItem('ep_pub');localStorage.removeItem('ep_lock');state();toast('Публикация снята, на странице снова"Результаты скоро"')})})();
+function run(b,job){b.disabled=true;job.catch(noNet).then(function(){b.disabled=false})}
+$('lock').addEventListener('click',function(){var L=!DB.locked;run(this,DB.rpc('set_lock',{on_off:L}).then(function(){DB.locked=L;state();toast(L?'Результаты зафиксированы':'Фиксация снята, судьи могут менять оценки')}))});
+$('doPub').addEventListener('click',function(){run(this,DB.rpc('publish_results').then(function(){location.href='results.html'}))});
+$('unpub').addEventListener('click',function(){run(this,DB.rpc('unpublish_results').then(function(){DB.pub=null;DB.locked=false;state();toast('Публикация снята, на странице снова"Результаты скоро"')}))})})();
 </script>
 </body>
 </html>

@@ -52,19 +52,19 @@
   <div class="me-head">
     <div>
       <span class="kicker">Личный кабинет</span>
-      <h1 class="rv">Здравствуйте, <span data-me="first">Дана</span>, <span class="gd">ваши работы на пути к сцене.</span></h1>
+      <h1 class="rv">Здравствуйте, <span data-me="first"></span>, <span class="gd">ваши работы на пути к сцене.</span></h1>
       <p class="lead rv" style="--d:.08s">Здесь вы загружаете работы, следите за этапами и скачиваете сертификат участника по окончании чемпионата.</p>
     </div>
-    <div class="placard rv" style="--d:.12s"><span class="lbl">Номер участницы</span><div class="big" data-ser>EP-27-0148</div><p><span id="plLv">Юниор</span> · <span id="plN">3 категории</span> · судьи видят только номер</p></div>
+    <div class="placard rv" style="--d:.12s"><span class="lbl">Номер участницы</span><div class="big" data-ser></div><p><span id="plLv">Юниор</span> · <span id="plN">3 категории</span> · судьи видят только номер</p></div>
   </div>
 </section>
 
 <section class="wrap sec-gap stack" style="gap:24px">
-  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Ваша оплата ожидает подтверждения.</b><br>Менеджер чемпионата проверяет поступление оплаты. После подтверждения мы отправим вам письмо, и здесь откроется отправка работ.</div></div>
+  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Ваша оплата ожидает подтверждения.</b><br>Менеджер конкурса проверяет поступление оплаты. После подтверждения здесь откроется отправка работ.</div></div>
   <div class="panel rv" aria-label="Этапы чемпионата">
     <div class="panel-hd"><div><h2>Ваш этап в чемпионате</h2></div><span class="badge gold" id="stg">Этап 2 из 5</span></div>
     <ol class="journey">
-      <li class="done"><i class="dot"></i><b>Регистрация и оплата</b><span>Завершено · 12.01.27</span></li>
+      <li class="done"><i class="dot"></i><b>Регистрация и оплата</b><span id="regAt"></span></li>
       <li class="now"><i class="dot"></i><b>Отправка работ</b><span>Открыто до 28.02.27</span></li>
       <li><i class="dot"></i><b>Проверка работ</b><span>Проверяет команда чемпионата</span></li>
       <li><i class="dot"></i><b>Судейство</b><span>Слепое судейство по номеру</span></li>
@@ -76,22 +76,10 @@
     <div class="panel rv">
       <div class="panel-hd"><div><h2>Мои работы</h2><p>Одна работа в каждой категории. Её можно изменять до одобрения.</p></div><a class="btn btn-line btn-sm" href="upload.html#guide">Требования к работам</a></div>
       <div class="works">
-        <article class="work" data-cat="Губы">
-          <div class="frame"><div class="mat"><img src="../img/real-lips.webp?v=21" alt="Работа, отправленная в категории «Губы»"></div></div>
-          <div class="meta"><h3>Губы</h3><span class="badge ok">Одобрена</span></div>
-          <p class="msg">Работа одобрена и передана судьям. Изменить её больше нельзя.</p>
-          <a class="btn btn-line btn-sm" href="upload.html?cat=lips#work">Посмотреть работу</a>
-        </article>
-        <article class="work" data-cat="Стрелка с растушёвкой">
-          <div class="frame"><div class="mat"><img src="../img/real-liner.webp?v=21" alt="Работа, отправленная в категории «Стрелка с растушёвкой»"></div></div>
-          <div class="meta"><h3>Стрелка с растушёвкой</h3><span class="badge warn">Открыта для исправления</span></div>
-          <p class="msg"><b>Комментарий команды:</b> Не хватает фото «после» при дневном свете. Его можно заменить и отправить снова.</p>
-          <a class="btn btn-gold btn-sm" href="upload.html?cat=liner#work">Исправить работу</a>
-        </article>
         <article class="work" data-cat="Пудровые брови" data-tpl>
           <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Рамка ждёт<br>вашу работу</div></div></div></div>
           <div class="meta"><h3>Пудровые брови</h3><span class="badge idle">Ещё не отправлена</span></div>
-          <p class="msg">До конца приёма работ 41 день.</p>
+          <p class="msg"></p>
           <a class="btn btn-gold btn-sm star" href="upload.html?cat=powder">Загрузить работу</a>
         </article>
       </div>
@@ -100,16 +88,16 @@
     <div class="stack">
       <div class="panel gold rv">
         <h3>Приём работ закроется через</h3>
-        <div class="count" id="count"><div><b>41</b><span>дней</span></div><div><b>08</b><span>часов</span></div><div><b>32</b><span>минут</span></div></div>
+        <div class="count" id="count"><div><b>0</b><span>дней</span></div><div><b>0</b><span>часов</span></div><div><b>0</b><span>минут</span></div></div>
         <p class="small muted" style="margin-top:12px">28.02.27, 23:59 по израильскому времени</p>
       </div>
       <div class="panel rv">
         <h3>Как вы будете указаны в результатах</h3>
         <p class="small muted" style="margin-top:6px">Можно изменить до публикации результатов.</p>
         <div class="opts" style="margin-top:16px" id="disp">
-          <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">Полное имя</span><span class="d" data-me="full">Дана Леви</span><span class="tick"></span></span></label>
-          <label class="opt"><input type="radio" name="d" value="nick" checked><span class="in"><span class="t">Псевдоним</span><span class="d" data-me="nick">Studio Dana</span><span class="tick"></span></span></label>
-          <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">Анонимно</span><span class="d" data-ser>EP-27-0148</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">Полное имя</span><span class="d" data-me="full"></span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="nick"><span class="in"><span class="t">Псевдоним</span><span class="d" data-me="nick"></span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">Анонимно</span><span class="d" data-ser></span><span class="tick"></span></span></label>
         </div>
       </div>
       <div class="panel rv" id="certBox" hidden>
@@ -122,46 +110,49 @@
   <form class="panel rv" id="details" onsubmit="return false">
     <div class="panel-hd"><div><h2>Мои данные</h2><p>Эти данные видны только вам и команде чемпионата.</p></div></div>
     <div class="form-grid">
-      <div class="field"><label for="a1">Имя</label><input class="input" id="a1" data-me="first" value="Дана"></div>
-      <div class="field"><label for="a2">Фамилия</label><input class="input" id="a2" data-me="last" value="Леви"></div>
-      <div class="field"><label for="a3">Эл. почта</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" value="dana@example.com"></div>
-      <div class="field"><label for="a4">Телефон</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr" value="050-000-0000"></div>
+      <div class="field"><label for="a1">Имя</label><input class="input" id="a1" data-me="first"></div>
+      <div class="field"><label for="a2">Фамилия</label><input class="input" id="a2" data-me="last"></div>
+      <div class="field"><label for="a3">Эл. почта</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" readonly></div>
+      <div class="field"><label for="a4">Телефон</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr"></div>
       <div class="field"><label for="a5">Страна</label><select class="select" id="a5"><option>Израиль</option><option>США</option><option>Россия</option><option>Украина</option><option>Другая</option></select></div>
-      <div class="field"><label for="a6">Псевдоним для результатов</label><input class="input" id="a6" data-me="nick" value="Studio Dana"></div>
-      <div class="field"><label for="a7">Полное имя на английском</label><input class="input" id="a7" data-me="cen" dir="ltr" maxlength="60" value="Dana Levi"><small class="muted" style="display:block;margin-top:6px;font-size:13px">Так ваше имя будет указано в сертификате.</small></div>
+      <div class="field"><label for="a6">Псевдоним для результатов</label><input class="input" id="a6" data-me="nick"></div>
+      <div class="field"><label for="a7">Полное имя на английском</label><input class="input" id="a7" data-me="cen" dir="ltr" maxlength="60"><small class="muted" style="display:block;margin-top:6px;font-size:13px">Так ваше имя будет указано в сертификате.</small></div>
       <div class="field"><label for="a8">Почтовый адрес</label><input class="input" id="a8" data-me="ad" maxlength="200" value=""></div>
     </div>
     <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" id="saveDet">Сохранить изменения</button></div>
   </form>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=14"></script>
-<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}if(!M||!M.cats||!M.cats.length)return;
+<script src="../assets/db.ru.js?v=1"></script>
+<script type="ep" src="../assets/app.ru.js?v=15"></script>
+<script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
-box.querySelectorAll('.work').forEach(function(w){w.remove()});var W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-var REG=regs().filter(function(r){return r.ser===M.ser})[0]||{};
+box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG=M;
+
+var END=new Date('2027-02-28T23:59:59+02:00'),DAYS=0;function tick(){var t=Math.max(0,END-Date.now())/6e4;DAYS=Math.floor(t/1440);[DAYS,Math.floor(t/60)%24,Math.floor(t)%60].forEach(function(n,i){document.querySelectorAll('#count b')[i].textContent=n})}tick();setInterval(tick,3e4);
+document.getElementById('regAt').textContent='Завершено · '+new Date(M.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'});
 var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='Этап 1 из 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='Ожидает подтверждения оплаты';js[1].className='';js[1].querySelector('span').textContent='Откроется после подтверждения оплаты'}
-addEventListener('storage',function(e){if(e.key==='ep_reg'||e.key==='ep_regs')location.reload()});
-M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Осталось '+DAYS+' дн. до конца приёма работ.':'';
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Одобрена':'Ожидает проверки';w.querySelector('.msg').textContent=okd?'Работа одобрена и передана судьям.':'Работа получена и проверяется командой чемпионата.';ln.className='btn btn-line btn-sm';ln.textContent='Посмотреть работу';
   if(ws==='fix'){b.className='badge warn';b.textContent='Открыта для исправления';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='Исправить работу'}
-  if(typeof W[k]==='string'&&W[k].indexOf('data:')===0){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='Работа, отправленная в категории '+c;mt.appendChild(im)}}
+  if(typeof W[k]==='string'){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='Работа, отправленная в категории '+c;mt.appendChild(im)}}
  if(PEND){ln.remove();w.querySelector('.msg').textContent='Отправка откроется после подтверждения оплаты.';w.querySelector('.badge').textContent='Ожидает оплаты'}
  box.appendChild(w)});
 var n=M.cats.length;document.getElementById('plN').textContent=n===1?'Одна категория':n+' категории';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
-<script>(function(){if(!RESULTS||ME&&!(ME.cats||[]).some(function(k){return JSON.parse(localStorage.getItem('ep_works')||'{}')[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
+<script type="ep">(function(){if(!RESULTS||!ME.cats.some(function(k){return ME.works[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
 /* the small certificate shows the name in English, shrunk to fit */
-window.certName=function(){t.textContent=ME?ME.cen||(ME.fn+' '+ME.ln):'Dana Levi';t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'};certName()})();</script>
-<script>(function(){function $(i){return document.getElementById(i)}
-function save(o){if(!ME)return;Object.assign(ME,o);try{localStorage.setItem('ep_reg',JSON.stringify(ME));putReg(Object.assign({ser:ME.ser},o))}catch(e){}}
-if(ME&&ME.cn>=0)$('a5').selectedIndex=ME.cn;if(ME&&!ME.nick)$('a6').value='';if(ME&&!ME.cen)$('a7').value='';
-$('disp').addEventListener('change',function(e){save({disp:e.target.value});toast('Выбор сохранён')});
+window.certName=function(){t.textContent=ME.cen;t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'};certName()})();</script>
+<script type="ep">(function(){function $(i){return document.getElementById(i)}
+
+function save(o,m,done){DB.saveMe(o).then(function(){Object.assign(ME,m);fillMe();if(window.certName)certName();toast(done)},function(){toast('Не удалось сохранить. Проверьте подключение и попробуйте ещё раз')})}
+$('a5').selectedIndex=ME.cn;
+$('disp').addEventListener('change',function(e){save({display:e.target.value},{disp:e.target.value},'Выбор сохранён')});
 $('saveDet').addEventListener('click',function(){var v=function(i){return $(i).value.trim()};
- if(!v('a1')||!v('a2')||!v('a4')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('a3'))){toast('Заполните обязательные поля');return}
- if(v('a7')&&!LATIN.test(v('a7'))){toast('Имя для сертификата нужно написать латиницей');$('a7').focus();return}
- save({fn:v('a1'),ln:v('a2'),em:v('a3'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6'),cen:v('a7'),ad:v('a8')});if(ME){fillMe();if(window.certName)certName()}toast('Данные сохранены')})})();</script>
+ if(!v('a1')||!v('a2')||v('a4').length<3||!v('a7')||v('a8').length<3){toast('Заполните обязательные поля');return}
+ if(!LATIN.test(v('a7'))){toast('Имя для сертификата нужно написать латиницей');$('a7').focus();return}
+ save({first_name:v('a1'),last_name:v('a2'),phone:v('a4'),country:DB.CN[$('a5').selectedIndex],nickname:v('a6'),cert_name:v('a7'),address:v('a8')},{fn:v('a1'),ln:v('a2'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6'),cen:v('a7'),ad:v('a8')},'Данные сохранены')})})();</script>
 </body>
 </html>

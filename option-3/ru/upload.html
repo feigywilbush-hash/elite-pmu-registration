@@ -49,7 +49,7 @@
 <section class="ph-sec wrap">
   <div class="ph-row">
     <div>
-      <span class="kicker">Отправка работы · <span data-ser>EP-27-0148</span></span>
+      <span class="kicker">Отправка работы · <span data-ser></span></span>
       <h1 class="rv">Ваша работа <span class="gd">в идеальной рамке.</span></h1>
       <p class="lead rv" style="--d:.08s">Загрузите девять фото и короткое видео для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление.</p>
     </div>
@@ -58,7 +58,7 @@
 </section>
 
 <section class="wrap sec-gap stack" style="gap:24px">
-  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Отправка пока закрыта: ваша оплата ожидает подтверждения.</b><br>Когда менеджер чемпионата подтвердит оплату, мы отправим вам письмо, и форма откроется здесь. А пока можно посмотреть требования и примеры.</div></div>
+  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Отправка пока закрыта: ваша оплата ожидает подтверждения.</b><br>Когда менеджер конкурса подтвердит оплату, здесь откроется форма отправки. А пока можно изучить правила и примеры.</div></div>
 
   <div class="grid-side" id="guide">
     <div class="panel rv">
@@ -99,19 +99,16 @@
 
   <div id="work" class="work-top">
     <div class="tabs cat-tabs" role="tablist" aria-label="Выбор категории" id="catTabs">
-      <button role="tab" aria-selected="false" data-c="lips">Губы <span class="n">✓</span></button>
-      <button role="tab" aria-selected="true" data-c="liner">Стрелка с растушёвкой <span class="n">На исправление</span></button>
-      <button role="tab" aria-selected="false" data-c="powder">Пудровые брови</button>
     </div>
   </div>
 
-  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>Команда чемпионата открыла работу для исправления.</b><br><span id="fixTxt">Не хватает фото «после» при дневном свете.</span> Замените нужные фото и отправьте снова.</div></div>
+  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>Команда чемпионата открыла работу для исправления.</b><br><span id="fixTxt"></span> Замените нужные фото и отправьте снова.</div></div>
 
   <form class="panel gold rv" onsubmit="return false" id="upForm">
-    <div class="panel-hd"><div><h2 id="catTitle">Стрелка с растушёвкой · Юниор</h2><p>JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео до 30 секунд.</p></div><span class="badge warn" id="catBadge">Открыта для исправления</span></div>
+    <div class="panel-hd"><div><h2 id="catTitle"></h2><p>JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео MP4 или MOV, до 30 секунд и 50 МБ.</p></div><span class="badge" id="catBadge"></span></div>
     <div class="slots">
       <div class="slot"><div class="lab"><b>До · лицо</b><span>Сидя</span></div><label class="drop"><input type="file" accept="image/*" aria-label="До · лицо"><span class="smp"><img src="../img/shot-1.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора</label></div>
-      <div class="slot"><div class="lab"><b>После · лицо</b><span>Сидя</span></div><label class="drop"><input type="file" accept="image/*" aria-label="После · лицо"><span class="smp"><img src="../img/shot-2.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;top:8px;bottom:auto;inset-inline-end:8px">Заменить</span></label></div>
+      <div class="slot"><div class="lab"><b>После · лицо</b><span>Сидя</span></div><label class="drop"><input type="file" accept="image/*" aria-label="После · лицо"><span class="smp"><img src="../img/shot-2.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора</label></div>
       <div class="slot"><div class="lab"><b>До · крупно</b><span>Сидя, с линзой</span></div><label class="drop"><input type="file" accept="image/*" aria-label="До · крупно"><span class="smp"><img src="../img/shot-3.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора</label></div>
       <div class="slot"><div class="lab"><b>После · крупно</b><span>Сидя, с линзой</span></div><label class="drop"><input type="file" accept="image/*" aria-label="После · крупно"><span class="smp"><img src="../img/shot-4.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора</label></div>
       <div class="slot"><div class="lab"><b>До · справа</b><span>Сидя</span></div><label class="drop"><input type="file" accept="image/*" aria-label="До · справа"><span class="smp"><img src="../img/shot-5.webp?v=1" alt="" loading="lazy"><small>Пример</small></span><b>Перетащите сюда</b>или нажмите для выбора</label></div>
@@ -130,34 +127,44 @@
     <label class="check" style="margin-top:12px"><input type="checkbox" id="decl2"> <span>Я разрешаю чемпионату публиковать фото и видео в интернете и обязуюсь не публиковать их самостоятельно до объявления результатов.</span></label>
     <div class="sub-bar">
       <div class="prog"><span id="progT">Файлы: 0 из 10</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
-      <div class="row"><button class="btn btn-line" data-toast="Черновик сохранён">Сохранить черновик</button><button class="btn btn-gold" id="submitBtn">Отправить на проверку <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="row"><button class="btn btn-gold" id="submitBtn">Отправить на проверку <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </form>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=14"></script>
-<script>
+<script src="../assets/db.ru.js?v=1"></script>
+<script type="ep" src="../assets/app.ru.js?v=15"></script>
+<script type="ep">
 (function(){var f=document.getElementById('upForm');
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Файлы: '+n+' из 10';document.getElementById('progB').style.width=n*10+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
-document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('Не хватает файлов: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Нужно подтвердить оба заявления');return}if(REAL){var ph=[].map.call(f.querySelectorAll('.drop.has img.prev'),function(im){try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);return cv.toDataURL('image/jpeg',.8)}catch(e){return ''}}),th=ph[3];W['_'+CUR]=ph;W['v_'+CUR]=f.querySelector('.vid bdi').textContent;REG.wst[CUR]='review';putReg({ser:M.ser,wst:REG.wst});W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){delete W['_'+CUR];localStorage.setItem('ep_works',JSON.stringify(W))}toast('Работа отправлена на проверку');setTimeout(function(){location.href='account.html'},1200);return}toast('Работа отправлена на проверку')});
-var CUR,REAL=false,W={};var T={lips:['Губы · Юниор','ok','Одобрена','real-lips'],liner:['Стрелка с растушёвкой · Юниор','warn','Открыта для исправления','real-liner'],powder:['Пудровые брови · Юниор','idle','Ещё не отправлена',''],micro:['Микроблейдинг · Юниор','idle','Ещё не отправлена',''],hyper:['Аппаратная волосковая техника · Юниор','idle','Ещё не отправлена','']};
-var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var NM=CAT;
-var REAL=!!(M&&M.cats&&M.cats.length),W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-var REG=REAL?regs().filter(function(r){return r.ser===M.ser})[0]||{}:{};REG.wst=REG.wst||{};function sent(k){return W[k]&&REG.wst[k]!=='fix'}
-if(REAL){Object.keys(T).forEach(function(k){var lv=LVL[M.lv]||LVL.junior;T[k]=W[k]?REG.wst[k]==='fix'?[NM[k]+' · '+lv,'warn','Открыта для исправления','']:REG.wst[k]==='approved'?[NM[k]+' · '+lv,'ok','Одобрена','']:[NM[k]+' · '+lv,'gold','Ожидает проверки','']:[NM[k]+' · '+lv,'idle','Ещё не отправлена','']});var tb=document.getElementById('catTabs'),keys=M.cats;tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(sent(k)?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');}
-function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[0];var b=document.getElementById('catBadge');b.className='badge '+t[1];b.textContent=t[2];var fx=REAL&&REG.wst[c]==='fix';document.getElementById('fixNote').hidden=REAL?!fx:c!=='liner';if(fx)document.getElementById('fixTxt').textContent=(REG.wnote||{})[c]||'';CUR=c;
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('Не хватает файлов: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Нужно подтвердить оба заявления');return}sendWork()});
+var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.drop:not(.vid)')),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
+function status(k){return W[k]?M.wst[k]:'none'}
+function sent(k){var s=status(k);return s==='review'||s==='approved'}
+
+function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){x.disabled=true});
+ function step(){btn.textContent='Загрузка файлов: '+(++n)+' из 10'}
+ zones.reduce(function(p,z,i){return p.then(function(){step();var im=z.querySelector('img.prev'),file=z.querySelector('input').files[0];if(!file){paths[i]=old.photos[i];return}
+  var name=c+'-'+t+'-'+(i+1)+'.jpg';return DB.shrink(im,2600).then(function(b){return DB.upload('works',name,b)}).then(function(q){paths[i]=q;return DB.shrink(im,480)}).then(function(b){return DB.upload('works',name+'.s.jpg',b)})})},Promise.resolve())
+ .then(function(){step();return vf?DB.upload('works',c+'-'+t+'.'+{'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'}[vf.type],vf):old.video})
+ .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim()})})
+ .then(function(){toast('Работа отправлена на проверку');setTimeout(function(){location.href='account.html'},1200)},function(e){busy=false;f.querySelectorAll('input,button').forEach(function(x){x.disabled=false});btn.innerHTML=label;toast(e.message==='unreadable photo'?'Не удалось прочитать фото '+n+'. Загрузите JPG или PNG':'Отправка не удалась. Проверьте подключение и попробуйте ещё раз')})}
+addEventListener('beforeunload',function(e){if(busy&&btn.disabled&&!document.querySelector('.toast.on'))e.preventDefault()});
+var ST={none:['idle','Ещё не отправлена'],review:['gold','Ожидает проверки'],fix:['warn','Открыта для исправления'],approved:['ok','Одобрена']};
+document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+CAT[k]+(sent(k)?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lv];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1];
+ document.getElementById('fixNote').hidden=!fx;document.getElementById('fixTxt').textContent=fx?M.wnote[c]:'';
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.c===c)});
- f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
-  if(!t[3]||(i!==2&&i!==3)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';z.classList.add('has')}});
  
- var ps=W['_'+c]||[],vd=f.querySelector('.vid'),vn=REAL&&W['v_'+c]||'';vd.classList.toggle('has',!!vn);vd.querySelector('bdi').textContent=vn;
- if(REAL&&W[c]&&ps.length===9)f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var u=ps[i];if(typeof u!=='string'||u.indexOf('data:image/')!==0)return;var p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p);z.classList.add('has')});
- f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!sent(c):c==='lips'});prog()}
-document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
-if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}
-addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
-var q=new URLSearchParams(location.search).get('cat'),first=document.querySelector('#catTabs button');setCat(T[q]&&document.querySelector('#catTabs [data-c='+q+']')?q:(document.querySelector('#catTabs [data-c=liner]')?'liner':first.dataset.c));})();
+ var ps=W['_'+c]||[],vn=W['v_'+c]||'';
+ zones.forEach(function(z,i){z.querySelector('input').value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.toggle('has',!!ps[i]);if(!ps[i])return;p=document.createElement('img');p.className='prev';p.alt='';p.src=ps[i];z.appendChild(p)});
+ vid.querySelector('input').value='';vid.classList.toggle('has',!!vn);vid.querySelector('bdi').textContent=vn;
+ document.getElementById('tech').value=row.technique||'';document.getElementById('pig').value=row.pigment||'';
+ f.querySelectorAll('input,button').forEach(function(x){x.disabled=sent(c)});prog()}
+document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!busy)setCat(b.dataset.c)});
+if(M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}
+var q=new URLSearchParams(location.search).get('cat');setCat(M.cats.indexOf(q)>-1?q:M.cats.filter(function(k){return !sent(k)})[0]||M.cats[0]);})();
 </script>
 </body>
 </html>

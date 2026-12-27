@@ -47,14 +47,6 @@
   "Public page",
   "Публичная страница"
  ],
- "ד": [
-  "D",
-  "Д"
- ],
- "דנה לוי": [
-  "Dana Levi",
-  "Дана Леви"
- ],
  "מתמודדת": [
   "Contestant",
   "Участница"
@@ -66,10 +58,6 @@
  "שופטת": [
   "Judge",
   "Судья"
- ],
- "י": [
-  "Y",
-  "Й"
  ],
  "יוכי אשל": [
   "Yochi Eshel",
@@ -411,10 +399,6 @@
   "Personal area",
   "Личный кабинет"
  ],
- "דנה": [
-  "Dana",
-  "Дана"
- ],
  "העבודות שלך בדרך לבמה.": [
   "your works are on their way to the stage.",
   "ваши работы на пути к сцене."
@@ -450,10 +434,6 @@
  "הרשמה ותשלום": [
   "Registration and payment",
   "Регистрация и оплата"
- ],
- "הושלם · 12.01.27": [
-  "Completed · 12.01.27",
-  "Завершено · 12.01.27"
  ],
  "הגשת עבודות": [
   "Submitting works",
@@ -499,41 +479,17 @@
   "Submission guidelines",
   "Требования к работам"
  ],
- "העבודה שהוגשה בקטגוריית שפתיים": [
-  "The work submitted in the Lip Blush category",
-  "Работа, отправленная в категории «Губы»"
- ],
  "אושרה": [
   "Approved",
   "Одобрена"
- ],
- "העבודה אושרה ועברה לשיפוט. אי אפשר לערוך אותה יותר.": [
-  "The work was approved and passed on to judging. It can no longer be edited.",
-  "Работа одобрена и передана судьям. Изменить её больше нельзя."
  ],
  "צפייה בהגשה": [
   "View submission",
   "Посмотреть работу"
  ],
- "העבודה שהוגשה בקטגוריית אייליינר": [
-  "The work submitted in the Smoky Eyeliner category",
-  "Работа, отправленная в категории «Стрелка с растушёвкой»"
- ],
  "נפתחה לתיקון": [
   "Reopened for correction",
   "Открыта для исправления"
- ],
- "הערת הצוות:": [
-  "Note from the team:",
-  "Комментарий команды:"
- ],
- "חסרה תמונת \"אחרי\" בתאורת יום. אפשר להחליף ולשלוח שוב.": [
-  "The \"after\" photo in daylight is missing. You can replace it and send again.",
-  "Не хватает фото «после» при дневном свете. Его можно заменить и отправить снова."
- ],
- "תיקון ההגשה": [
-  "Correct submission",
-  "Исправить работу"
  ],
  "המסגרת מחכה": [
   "The frame is waiting",
@@ -546,10 +502,6 @@
  "טרם הוגשה": [
   "Not submitted yet",
   "Ещё не отправлена"
- ],
- "נשארו 41 ימים להגשה.": [
-  "41 days left to submit.",
-  "До конца приёма работ 41 день."
  ],
  "העלאת עבודה": [
   "Upload work",
@@ -614,10 +566,6 @@
  "שם משפחה": [
   "Last name",
   "Фамилия"
- ],
- "לוי": [
-  "Levi",
-  "Леви"
  ],
  "אימייל": [
   "Email",
@@ -754,10 +702,6 @@
  "לפרסם את התוצאות?": [
   "Publish the results?",
   "Опубликовать результаты?"
- ],
- "העמוד הציבורי יציג את הזוכות בכל קטגוריה, לפי בחירת התצוגה של כל מתמודדת. כל המתמודדות יקבלו מייל, והתעודות ייפתחו להורדה.": [
-  "The public page will show the winners in each category, according to each contestant's display choice. All contestants will receive an email, and the certificates will become available to download.",
-  "На публичной странице появятся победительницы в каждой категории в том виде, который выбрала каждая участница. Все участницы получат письмо, а сертификаты станут доступны для скачивания."
  ],
  "עוד לא": [
   "Not yet",
@@ -910,10 +854,6 @@
  "הערה": [
   "Note",
   "Комментарий"
- ],
- "חסרה תמונת \"אחרי\" בתאורת יום.": [
-  "The \"after\" photo in daylight is missing.",
-  "Не хватает фото «после» при дневном свете."
  ],
  "ביטול": [
   "Cancel",
@@ -1270,10 +1210,6 @@
  "חזרה לרשימת העבודות": [
   "Back to the list of works",
   "Назад к списку работ"
- ],
- "אייליינר · ג'וניור": [
-  "Smoky Eyeliner · Junior",
-  "Стрелка с растушёвкой · Юниор"
  ],
  "העבודה הקודמת": [
   "Previous work",
@@ -1887,14 +1823,6 @@
   "Payment",
   "К оплате"
  ],
- "תשלום מאובטח": [
-  "Secure payment",
-  "Безопасная оплата"
- ],
- "אחרי התשלום תקבלי מייל אישור, חשבונית וגישה לאזור האישי.": [
-  "After payment you will receive a confirmation email, an invoice and access to your personal area.",
-  "После оплаты вы получите письмо с подтверждением, счёт и доступ в личный кабинет."
- ],
  "אמצעי תשלום": [
   "Payment method",
   "Способ оплаты"
@@ -1902,10 +1830,6 @@
  "כרטיס אשראי": [
   "Credit card",
   "Банковская карта"
- ],
- "אישור מיידי": [
-  "Immediate confirmation",
-  "Мгновенное подтверждение"
  ],
  "ביט": [
   "Bit",
@@ -1918,30 +1842,6 @@
  "אישור תוך יום עסקים": [
   "Confirmed within one business day",
   "Подтверждение за один рабочий день"
- ],
- "כרטיס אשראי ·": [
-  "Credit card ·",
-  "Банковская карта ·"
- ],
- "[ספק סליקה]": [
-  "[payment provider]",
-  "[платёжный провайдер]"
- ],
- "חיבור מאובטח": [
-  "Secure connection",
-  "Защищённое соединение"
- ],
- "מספר כרטיס": [
-  "Card number",
-  "Номер карты"
- ],
- "תוקף": [
-  "Expiry date",
-  "Срок действия"
- ],
- "ת\"ז בעלת הכרטיס": [
-  "Cardholder's ID number",
-  "Номер удостоверения личности владельца карты"
  ],
  "תשלום בביט": [
   "Pay with Bit",
@@ -1998,10 +1898,6 @@
  "העלאת צילום האסמכתא": [
   "Upload a photo of the proof of transfer",
   "Загрузить фото подтверждения"
- ],
- "אפשר גם לשלוח אחר כך מהאזור האישי": [
-  "You can also send it later from your personal area",
-  "Можно отправить и позже из личного кабинета"
  ],
  "ההרשמה נשמרת מיד. הגישה להגשת העבודות נפתחת אחרי שנאשר את ההעברה, תוך יום עסקים.": [
   "Your registration is saved immediately. Submitting works opens after we confirm the transfer, within one business day.",
@@ -2363,10 +2259,6 @@
   "or click to choose",
   "или нажмите для выбора"
  ],
- "להחלפה": [
-  "Replace",
-  "Заменить"
- ],
  "טכניקה וציוד": [
   "Technique and equipment",
   "Техника и оборудование"
@@ -2390,10 +2282,6 @@
  "אני מאשרת שהעבודה בוצעה על ידי, שהתמונות לא עברו עריכה או פילטר, ושיש לי אישור הלקוחה לשימוש בהן.": [
   "I confirm that I did this work myself, that the photos have not been edited or filtered, and that I have the client's permission to use them.",
   "Я подтверждаю, что работа выполнена мной, фото не обработаны и сняты без фильтров, и у меня есть согласие клиентки на их использование."
- ],
- "שמירת טיוטה": [
-  "Save draft",
-  "Сохранить черновик"
  ],
  "שליחה לבדיקה": [
   "Send for review",
@@ -2475,18 +2363,6 @@
   "Your work was sent for review",
   "Работа отправлена на проверку"
  ],
- "גבות פודרה · ג'וניור": [
-  "Powder Brows · Junior",
-  "Пудровые брови · Юниор"
- ],
- "מיקרובליידינג · ג'וניור": [
-  "Microblading · Junior",
-  "Микроблейдинг · Юниор"
- ],
- "שיטת השערה במכשיר · ג'וניור": [
-  "Machine Hairstrokes · Junior",
-  "Аппаратная волосковая техника · Юниор"
- ],
  "נשלחה": [
   "Sent",
   "Отправлена"
@@ -2543,10 +2419,6 @@
   "Your payment is awaiting approval.",
   "Ваша оплата ожидает подтверждения."
  ],
- "מנהלת התחרות בודקת שהתשלום התקבל. אחרי האישור נשלח לך מייל, וכאן תיפתח האפשרות להגיש עבודות.": [
-  "The competition manager is checking that the payment arrived. Once it is approved we will email you, and you will be able to submit works here.",
-  "Менеджер чемпионата проверяет поступление оплаты. После подтверждения мы отправим вам письмо, и здесь откроется отправка работ."
- ],
  "שלב 1 מתוך 5": [
   "Stage 1 of 5",
   "Этап 1 из 5"
@@ -2570,10 +2442,6 @@
  "ההגשה עדיין סגורה: התשלום שלך ממתין לאישור.": [
   "Submission is not open yet: your payment is awaiting approval.",
   "Отправка пока закрыта: ваша оплата ожидает подтверждения."
- ],
- "אחרי שמנהלת התחרות תאשר את התשלום, נשלח לך מייל וטופס ההגשה ייפתח כאן. בינתיים אפשר לעבור על ההנחיות והדוגמאות.": [
-  "Once the competition manager approves the payment, we will email you and the submission form will open here. In the meantime you can go over the guidelines and examples.",
-  "Когда менеджер чемпионата подтвердит оплату, мы отправим вам письмо, и форма откроется здесь. А пока можно посмотреть требования и примеры."
  ],
  "אישור תשלום": [
   "Approve payment",
@@ -2610,10 +2478,6 @@
  "הסיסמה צריכה להיות לפחות 8 תווים": [
   "The password must be at least 8 characters",
   "Пароль должен быть не короче 8 символов"
- ],
- "שלחנו אישור למייל. לאזור האישי נכנסים עם האימייל והסיסמה שבחרת. זה המספר הסידורי שלך. השופטות יכירו את העבודות שלך רק דרכו.": [
-  "We sent a confirmation by email. Sign in to your personal area with your email and the password you chose. This is your serial number. The judges will know your works only by it.",
-  "Мы отправили подтверждение на почту. В личный кабинет входят по эл. почте и выбранному паролю. Это ваш порядковый номер. Судьи узнают ваши работы только по нему."
  ],
  "נכנסים עם האימייל והסיסמה שבחרת בהרשמה.": [
   "Sign in with the email and password you chose when registering.",
@@ -2807,10 +2671,6 @@
   "Add a judge",
   "Добавить судью"
  ],
- "עם האימייל הזה היא נכנסת לאזור השופטות.": [
-  "She uses this email to sign in to the judges' area.",
-  "С этой почтой она входит в раздел судей."
- ],
  "קטגוריות לשיפוט": [
   "Categories to judge",
   "Категории для судейства"
@@ -2951,21 +2811,9 @@
   "The works are waiting.",
   "Работы ждут."
  ],
- "תצוגה בתור שופטת": [
-  "Preview as judge",
-  "Просмотр от имени судьи"
- ],
  "הקטגוריות שלך:": [
   "Your categories:",
   "Ваши категории:"
- ],
- "תצוגה:": [
-  "Preview:",
-  "Просмотр:"
- ],
- "עוד לא נוספו שופטות. מוסיפים אותן בניהול, בלשונית": [
-  "No judges have been added yet. Add them in the managers' area, under",
-  "Судьи ещё не добавлены. Их добавляют в разделе менеджера, вкладка"
  ],
  "אין כרגע עבודות לשיפוט בקטגוריות שלך. הן יופיעו כאן אחרי אישור של מנהלת התחרות.": [
   "There are no works to judge in your categories right now. They appear here once the competition manager approves them.",
@@ -3279,18 +3127,6 @@
   "Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.",
   "Загрузите девять фото и короткое видео для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление."
  ],
- "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה. סרטון עד 30 שניות.": [
-  "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. Video up to 30 seconds.",
-  "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео до 30 секунд."
- ],
- "לא מצאנו הרשמה עם האימייל הזה": [
-  "We could not find a registration with this email",
-  "Регистрация с этой почтой не найдена"
- ],
- "הסיסמה נשמרה. אפשר להיכנס איתה": [
-  "The password was saved. You can sign in with it",
-  "Пароль сохранён. Можно войти с ним"
- ],
  "שמירת הסיסמה": [
   "Save password",
   "Сохранить пароль"
@@ -3342,5 +3178,197 @@
  "פרטי הרשמה: שם, אימייל, טלפון, כתובת למשלוח דואר, מדינה ושנות ניסיון.": [
   "Registration details: name, email, phone, postal address, country and years of experience.",
   "Регистрационные данные: имя, эл. почта, телефон, почтовый адрес, страна и стаж."
+ ],
+ "הסרטון גדול מדי. אפשר להעלות עד 50MB": [
+  "The video is too large. The limit is 50MB",
+  "Видео слишком большое. Можно загрузить до 50 МБ"
+ ],
+ "אפשר להעלות סרטון מסוג MP4 או MOV": [
+  "Please upload an MP4 or MOV video",
+  "Можно загрузить видео в формате MP4 или MOV"
+ ],
+ "השמירה לא הצליחה. כדאי לבדוק את החיבור ולנסות שוב": [
+  "Could not save. Please check your connection and try again",
+  "Не удалось сохранить. Проверьте подключение и попробуйте ещё раз"
+ ],
+ "אין חיבור למערכת.": [
+  "No connection.",
+  "Нет соединения."
+ ],
+ "כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.": [
+  "Please check your internet connection and refresh the page.",
+  "Проверьте подключение к интернету и обновите страницу."
+ ],
+ "רענון הדף": [
+  "Refresh the page",
+  "Обновить страницу"
+ ],
+ "מנהלת התחרות בודקת שהתשלום התקבל. אחרי האישור תיפתח כאן האפשרות להגיש עבודות.": [
+  "The competition manager is checking that the payment arrived. Once it is approved, you will be able to submit your works here.",
+  "Менеджер конкурса проверяет поступление оплаты. После подтверждения здесь откроется отправка работ."
+ ],
+ "הושלם ·": [
+  "Completed ·",
+  "Завершено ·"
+ ],
+ "ימים להגשה.": [
+  "days left to submit.",
+  "дн. до конца приёма работ."
+ ],
+ "העמוד הציבורי יציג את הזוכות בכל קטגוריה, לפי בחירת התצוגה של כל מתמודדת. התעודות של המתמודדות ייפתחו להורדה באזור האישי.": [
+  "The public page will show the winners in every category, the way each contestant chose to appear. The contestants' certificates will open for download in their personal area.",
+  "На публичной странице появятся победительницы каждой категории в том виде, который выбрала каждая участница. Сертификаты участниц откроются для скачивания в личном кабинете."
+ ],
+ "אחרי ההוספה מעתיקים את קישור הכניסה האישי שלה ושולחים לה אותו.": [
+  "After adding her, copy her personal sign-in link and send it to her.",
+  "После добавления скопируйте её личную ссылку для входа и отправьте ей."
+ ],
+ "העתקת קישור כניסה": [
+  "Copy sign-in link",
+  "Скопировать ссылку для входа"
+ ],
+ "אסמכתא": [
+  "Proof of payment",
+  "Подтверждение оплаты"
+ ],
+ "פתיחת הקובץ": [
+  "Open the file",
+  "Открыть файл"
+ ],
+ "הקישור הועתק. שולחים אותו רק לשופטת הזו": [
+  "Link copied. Send it only to this judge",
+  "Ссылка скопирована. Отправьте её только этой судье"
+ ],
+ "טכניקה וציוד:": [
+  "Technique and equipment:",
+  "Техника и оборудование:"
+ ],
+ "פיגמנט:": [
+  "Pigment:",
+  "Пигмент:"
+ ],
+ "הצטרפות לצוות.": [
+  "Join the team.",
+  "Вход в команду."
+ ],
+ "בוחרים אימייל וסיסמה לכניסה לממשק של צוות התחרות. הקישור הזה אישי ומתאים לשימוש אחד.": [
+  "Choose an email and a password for signing in to the competition team's area. This link is personal and works once.",
+  "Выберите email и пароль для входа в раздел команды конкурса. Эта ссылка личная и действует один раз."
+ ],
+ "לפחות 8 תווים.": [
+  "At least 8 characters.",
+  "Не менее 8 символов."
+ ],
+ "הצטרפות": [
+  "Join",
+  "Присоединиться"
+ ],
+ "אין חיבור למערכת. כדאי לנסות שוב": [
+  "No connection. Please try again",
+  "Нет соединения. Попробуйте ещё раз"
+ ],
+ "יותר מדי ניסיונות. כדאי לחכות כמה דקות": [
+  "Too many attempts. Please wait a few minutes",
+  "Слишком много попыток. Подождите несколько минут"
+ ],
+ "האימייל או הסיסמה לא נכונים": [
+  "Wrong email or password",
+  "Неверный email или пароль"
+ ],
+ "לא הצלחנו לשלוח את המייל. אפשר לפנות אלינו בטלפון": [
+  "We could not send the email. Please contact us by phone",
+  "Не удалось отправить письмо. Свяжитесь с нами по телефону"
+ ],
+ "הסיסמה נשמרה": [
+  "Password saved",
+  "Пароль сохранён"
+ ],
+ "צריך לבחור סיסמה שונה מהקודמת": [
+  "Please choose a password different from the previous one",
+  "Выберите пароль, отличный от прежнего"
+ ],
+ "הסיסמה לא נשמרה. כדאי לבקש קישור חדש": [
+  "The password was not saved. Please request a new link",
+  "Пароль не сохранён. Запросите новую ссылку"
+ ],
+ "האימייל כבר רשום אצלנו עם סיסמה אחרת": [
+  "This email is already registered with a different password",
+  "Этот email уже зарегистрирован с другим паролем"
+ ],
+ "הסיסמה חלשה מדי": [
+  "The password is too weak",
+  "Пароль слишком простой"
+ ],
+ "הקישור לא בתוקף. צריך לבקש קישור חדש ממנהלת התחרות": [
+  "This link is no longer valid. Please ask the competition manager for a new one",
+  "Ссылка недействительна. Попросите новую у менеджера конкурса"
+ ],
+ "הקישור לא בתוקף. אפשר לבקש קישור חדש": [
+  "This link is no longer valid. You can request a new one",
+  "Ссылка недействительна. Можно запросить новую"
+ ],
+ "ההרשמה נשמרת מיד. הגשת העבודות נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.": [
+  "Your registration is saved right away. Submissions open once we approve the payment, within one business day.",
+  "Регистрация сохраняется сразу. Отправка работ откроется после подтверждения оплаты, в течение одного рабочего дня."
+ ],
+ "תמונה או PDF, עד 5MB. לא חובה": [
+  "Photo or PDF, up to 5MB. Optional",
+  "Фото или PDF, до 5 МБ. Необязательно"
+ ],
+ "לאזור האישי נכנסים עם האימייל והסיסמה שבחרת. זה המספר הסידורי שלך. השופטות יכירו את העבודות שלך רק דרכו.": [
+  "Sign in to your personal area with the email and password you chose. This is your serial number. The judges will know your works only by it.",
+  "Войти в личный кабинет можно с выбранными email и паролем. Это ваш порядковый номер. Судьи будут знать ваши работы только по нему."
+ ],
+ "שומרים את ההרשמה": [
+  "Saving your registration",
+  "Сохраняем регистрацию"
+ ],
+ "האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי": [
+  "This email is already registered. You can sign in to your personal area",
+  "Этот email уже зарегистрирован. Можно войти в личный кабинет"
+ ],
+ "הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת": [
+  "The password is too weak, please choose another",
+  "Пароль слишком простой, выберите другой"
+ ],
+ "כתובת האימייל לא תקינה": [
+  "The email address is not valid",
+  "Некорректный адрес email"
+ ],
+ "ההרשמה לא נשמרה. כדאי לבדוק את החיבור ולנסות שוב": [
+  "Your registration was not saved. Please check your connection and try again",
+  "Регистрация не сохранена. Проверьте подключение и попробуйте ещё раз"
+ ],
+ "הקובץ של האסמכתא גדול מדי, עד 5MB": [
+  "The proof of payment file is too large, the limit is 5MB",
+  "Файл подтверждения слишком большой, не более 5 МБ"
+ ],
+ "לא הצלחנו לקרוא את התמונה. אפשר להעלות JPG או PNG": [
+  "We could not read the photo. Please upload a JPG or PNG",
+  "Не удалось прочитать фото. Загрузите JPG или PNG"
+ ],
+ "אחרי שמנהלת התחרות תאשר את התשלום, טופס ההגשה ייפתח כאן. בינתיים אפשר לעבור על ההנחיות והדוגמאות.": [
+  "Once the competition manager approves the payment, the submission form will open here. Meanwhile you can go over the guidelines and examples.",
+  "Когда менеджер конкурса подтвердит оплату, здесь откроется форма отправки. А пока можно изучить правила и примеры."
+ ],
+ "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה. סרטון MP4 או MOV, עד 30 שניות ועד 50MB.": [
+  "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. MP4 or MOV video, up to 30 seconds and 50MB.",
+  "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео MP4 или MOV, до 30 секунд и 50 МБ."
+ ],
+ "מעלים קבצים:": [
+  "Uploading files:",
+  "Загрузка файлов:"
+ ],
+ "לא הצלחנו לקרוא את תמונה": [
+  "We could not read photo",
+  "Не удалось прочитать фото"
+ ],
+ ". אפשר להעלות JPG או PNG": [
+  ". Please upload a JPG or PNG",
+  ". Загрузите JPG или PNG"
+ ],
+ "השליחה לא הצליחה. כדאי לבדוק את החיבור ולנסות שוב": [
+  "The submission failed. Please check your connection and try again",
+  "Отправка не удалась. Проверьте подключение и попробуйте ещё раз"
  ]
 }

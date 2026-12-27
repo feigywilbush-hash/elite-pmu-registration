@@ -80,9 +80,10 @@
   <div class="share"><button class="btn btn-line" id="shr">Share the results</button><a class="btn btn-gold" href="register.html">Register for the next competition</a></div>
 </section>
 </main>
-<script src="../assets/app.en.js?v=14"></script>
-<script src="../assets/scores.en.js?v=1"></script>
-<script>
+<script src="../assets/db.en.js?v=1"></script>
+<script type="ep" src="../assets/app.en.js?v=15"></script>
+<script type="ep" src="../assets/scores.en.js?v=2"></script>
+<script type="ep">
 
 (function(){function $(i){return document.getElementById(i)}
 var P=published();if(!P||!Object.keys(P.groups).length){$('rk').textContent='Elite PMU 2027';return}
@@ -90,7 +91,9 @@ $('soon').hidden=true;$('live').hidden=false;$('res').hidden=false;
 var first=(P.groups['lips|master']?'lips|master':Object.keys(P.groups)[0]).split('|');
 tabs($('cats'),CATTABS,first[0]);tabs($('lvl'),LVTABS,first[1]);
 function nm(w){return w.n?esc(w.n):'<i class="anon">'+w.id+'</i>'}
-function draw(){var c=picked($('cats')),l=picked($('lvl')),L=(P.groups[c+'|'+l]||[]).map(function(r){return {w:workBy(r[0]),a:r[1]}}).filter(function(x){return x.w}),pl=places(L.map(function(x){return x.a})),cat=CAT[c]+' · '+LVL[l];
+
+var PIC={};DB.sign('works',[].concat.apply([],Object.keys(P.groups).map(function(k){return P.groups[k].map(function(r){return r.photo})}))).then(function(u){PIC=u;draw()},function(){});
+function draw(){var c=picked($('cats')),l=picked($('lvl')),L=(P.groups[c+'|'+l]||[]).map(function(r){return {w:{n:r.name,id:r.id,cn:r.country,p:okImg(PIC[r.photo])},a:+r.average,pl:r.place}}),pl=L.map(function(x){return x.pl}),cat=CAT[c]+' · '+LVL[l];
  $('later').hidden=!!L.length;$('full').hidden=!L.length;
  function cell(i,cls){var x=L[i];if(!x)return '';var w=x.w,cn=COUNTRY[w.cn];return '<div class="pd '+cls+'"><div class="frame"><div class="mat">'+pic(w.p,'The winning work in place '+pl[i])+'</div></div><span class="medal">'+pl[i]+'</span><div class="placard"><b>'+nm(w)+'</b><div class="s">'+(w.n&&cn?cn+' · ':'')+cat+'</div><div class="sc">'+x.a.toFixed(1)+'</div></div></div>'}
  $('podium').innerHTML=cell(1,'second')+cell(0,'first')+cell(2,'third');$('podium').classList.toggle('few',L.length<3);

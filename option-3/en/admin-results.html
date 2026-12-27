@@ -94,14 +94,15 @@ tr.p1 td{background:rgba(217,182,110,.06)}
 <div class="modal" id="pub" role="dialog" aria-modal="true" aria-labelledby="pubT">
   <div class="box panel gold">
     <h2 id="pubT" style="font-size:26px">Publish the results?</h2>
-    <p class="muted" style="margin-top:8px;font-size:15px">The public page will show the winners in each category, according to each contestant's display choice. All contestants will receive an email, and the certificates will become available to download.</p>
+    <p class="muted" style="margin-top:8px;font-size:15px">The public page will show the winners in every category, the way each contestant chose to appear. The contestants' certificates will open for download in their personal area.</p>
     <p id="pubInfo" style="margin-top:12px;font-size:15px"></p>
     <div class="row" style="margin-top:22px"><button class="btn btn-line btn-sm" data-close style="flex:1">Not yet</button><button class="btn btn-gold btn-sm" id="doPub" style="flex:1">Publish</button></div>
   </div>
 </div>
-<script src="../assets/app.en.js?v=14"></script>
-<script src="../assets/scores.en.js?v=1"></script>
-<script>
+<script src="../assets/db.en.js?v=1"></script>
+<script type="ep" src="../assets/app.en.js?v=15"></script>
+<script type="ep" src="../assets/scores.en.js?v=2"></script>
+<script type="ep">
 (function(){document.getElementById('pd').textContent=new Date().toLocaleDateString('he-IL');
 function $(i){return document.getElementById(i)}
 tabs($('cats'),CATTABS,'lips');tabs($('lvl'),LVTABS,'master');
@@ -113,13 +114,14 @@ function table(c,l){var G=group(c,l),g=G.rows,pl=places(g.map(function(x){return
 addEventListener('beforeprint',function(){var h='';CATS.forEach(function(c){LVS.forEach(function(l){if(group(c,l).rows.length)h+='<div class="blk"><h2>'+CAT[c]+' · '+LVL[l]+'</h2><div class="tbl-wrap">'+table(c,l)+'</div></div>'})});$('printAll').innerHTML=h||'<p>No results yet.</p>'});
 function draw(){var c=picked($('cats')),l=picked($('lvl')),G=group(c,l),ok=G.all;$('tt').textContent=CAT[c]+' · '+LVL[l];$('gst').className='badge '+(ok?'ok':'warn');$('gst').textContent=ok?'Ready to publish':'Judging not finished';$('gst').hidden=!G.rows.length;$('res').innerHTML=table(c,l)}
 onTab($('cats'),draw);onTab($('lvl'),draw);draw();
-function state(){var p=published(),L=!!jget('ep_lock',0);$('lock').textContent=L?'Unlock':'Lock results';$('lock').hidden=!!p;$('jState').className='badge '+(L?'ok':'warn');$('jState').textContent=L?'Judging locked':'Judging open';$('unpub').hidden=!p;$('pubBtn').textContent=p?'Publish update':'Publish to public page';
+function state(){var p=published(),L=DB.locked;$('lock').textContent=L?'Unlock':'Lock results';$('lock').hidden=!!p;$('jState').className='badge '+(L?'ok':'warn');$('jState').textContent=L?'Judging locked':'Judging open';$('unpub').hidden=!p;$('pubBtn').textContent=p?'Publish update':'Publish to public page';
  var y=[],n=[];CATS.forEach(function(c){LVS.forEach(function(l){var g=group(c,l);if(g.rows.length)(g.all?y:n).push(CAT[c]+' · '+LVL[l])})});
  $('pubInfo').innerHTML=(y.length?'<b>Will be published:</b> '+y.join(', '):'<b>No category has been fully scored by its judges yet.</b>')+(n.length?'<br><b>Not yet, judging is not finished:</b> '+n.join(', '):'');$('doPub').disabled=!y.length}
 state();
-$('lock').addEventListener('click',function(){var L=!jget('ep_lock',0);if(L)jset('ep_lock',1);else localStorage.removeItem('ep_lock');state();toast(L?'Results locked':'Unlocked, judges can update scores')});
-$('doPub').addEventListener('click',function(){publish();location.href='results.html'});
-$('unpub').addEventListener('click',function(){localStorage.removeItem('ep_pub');localStorage.removeItem('ep_lock');state();toast('Unpublished, the public page is back to"Results are on their way"')})})();
+function run(b,job){b.disabled=true;job.catch(noNet).then(function(){b.disabled=false})}
+$('lock').addEventListener('click',function(){var L=!DB.locked;run(this,DB.rpc('set_lock',{on_off:L}).then(function(){DB.locked=L;state();toast(L?'Results locked':'Unlocked, judges can update scores')}))});
+$('doPub').addEventListener('click',function(){run(this,DB.rpc('publish_results').then(function(){location.href='results.html'}))});
+$('unpub').addEventListener('click',function(){run(this,DB.rpc('unpublish_results').then(function(){DB.pub=null;DB.locked=false;state();toast('Unpublished, the public page is back to"Results are on their way"')}))})})();
 </script>
 </body>
 </html>

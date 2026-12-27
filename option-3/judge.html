@@ -53,14 +53,15 @@
   <div class="toolbar">
     <div class="tabs" role="tablist" id="catT">
     </div>
-    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="סינון לפי מצב" id="st"><option value="all">כל העבודות</option><option value="todo">ממתינות לשיפוט</option><option value="done">נשפטו</option></select><select class="select" style="height:46px;width:auto" aria-label="רמה" id="lv"><option value="all">כל הרמות</option><option value="junior">ג'וניור</option><option value="master">מאסטר</option></select><select class="select" style="height:46px;width:auto" aria-label="תצוגה בתור שופטת" id="who"></select></div>
+    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="סינון לפי מצב" id="st"><option value="all">כל העבודות</option><option value="todo">ממתינות לשיפוט</option><option value="done">נשפטו</option></select><select class="select" style="height:46px;width:auto" aria-label="רמה" id="lv"><option value="all">כל הרמות</option><option value="junior">ג'וניור</option><option value="master">מאסטר</option></select></div>
   </div>
   <div class="gallery" id="gal"></div>
 </section>
 </main>
-<script src="assets/app.js?v=14"></script>
-<script src="assets/scores.js?v=1"></script>
-<script>
+<script src="assets/db.js?v=1"></script>
+<script type="ep" src="assets/app.js?v=15"></script>
+<script type="ep" src="assets/scores.js?v=2"></script>
+<script type="ep">
 /* a judge sees only the approved works in the categories the managers gave her */
 (function(){function $(i){return document.getElementById(i)}
 var my=JUDGE?JUDGE.cats:[],jid=JUDGE?JUDGE.id:0,L=ALL.filter(function(w){return my.indexOf(w.c)>-1});
@@ -68,13 +69,10 @@ var done=0,tot=0;L.forEach(function(w){var s=scoreOf(w,jid);if(s!==null){done++;
 $('jDone').textContent=done+'/'+L.length;$('jBar').style.width=(L.length?done/L.length*100:0)+'%';$('jLeft').textContent=L.length-done;$('jAvg').textContent=done?(tot/done).toFixed(1):'–';
 $('mine').innerHTML=my.length?'<b>הקטגוריות שלך:</b>'+my.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join(''):'';
 tabs($('catT'),[['all','הכל',L.length]].concat(CATS.filter(function(c){return my.indexOf(c)>-1}).map(function(c){return [c,CAT[c],L.filter(function(w){return w.c===c}).length]})),'all');
-/* preview only: with real sign-in every judge enters with her own email */
-judges().forEach(function(j){$('who').add(new Option('תצוגה: '+j.name,j.id,false,j.id===jid))});$('who').hidden=judges().length<2;
-$('who').addEventListener('change',function(){localStorage.setItem('ep_judge',this.value);location.reload()});
 function draw(){var cat=picked($('catT')),st=$('st').value,lv=$('lv').value;
  var X=L.filter(function(w){return (cat==='all'||w.c===cat)&&(lv==='all'||w.l===lv)&&(st==='all'||(st==='done')===(scoreOf(w,jid)!==null))});
  $('gal').innerHTML=X.map(function(w){var s=scoreOf(w,jid);
-  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'עבודה '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">לשיפוט ←</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!JUDGE?'עוד לא נוספו שופטות. מוסיפים אותן בניהול, בלשונית "שופטות".':!L.length?'אין כרגע עבודות לשיפוט בקטגוריות שלך. הן יופיעו כאן אחרי אישור של מנהלת התחרות.':'אין עבודות בסינון הזה.')+'</p>'}
+  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'עבודה '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">לשיפוט ←</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!L.length?'אין כרגע עבודות לשיפוט בקטגוריות שלך. הן יופיעו כאן אחרי אישור של מנהלת התחרות.':'אין עבודות בסינון הזה.')+'</p>'}
 onTab($('catT'),draw);$('st').addEventListener('change',draw);$('lv').addEventListener('change',draw);draw()})();
 </script>
 </body>

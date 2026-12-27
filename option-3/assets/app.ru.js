@@ -9,7 +9,7 @@ var IC={
  close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
 
-var RESULTS=!!localStorage.getItem('ep_pub');
+var DATA=window.DB||{},RESULTS=!!DATA.pub;
 var NAV={
  public:[['index.html','Главная'],['results.html','Результаты'],['login.html','Войти']],
  contestant:[['account.html','Мой кабинет'],['upload.html','Отправить работу']].concat(RESULTS?[['certificate.html','Сертификат участника']]:[],[['account.html#details','Мои данные']]),
@@ -17,28 +17,15 @@ var NAV={
  admin:[['admin.html','Участницы и работы'],['admin-results.html','Результаты и отчёт'],['results.html','Публичная страница']]
 };
 
-var JUDGE=null;try{var jl=JSON.parse(localStorage.getItem('ep_judges')||'[]'),ji=+localStorage.getItem('ep_judge');JUDGE=jl.filter(function(j){return j.id===ji})[0]||jl[0]||null}catch(e){}
-var WHO={contestant:['Д','Дана Леви','Участница'],judge:['С',JUDGE?JUDGE.name.replace(/[&<>"]/g,''):'Судья','Судья'],admin:['Й','Йохи Эшель','Менеджер']};
-
-var PH=null;try{PH=localStorage.getItem('ep_photo')}catch(e){}var ME=null;try{ME=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');
+var WHO={contestant:['','','Участница'],judge:['С',NAME||'Судья','Судья'],admin:[NAME.charAt(0),NAME,'Менеджер']};
 
 var CAT={lips:'Губы',liner:'Стрелка с растушёвкой',powder:'Пудровые брови',micro:'Микроблейдинг',hyper:'Аппаратная волосковая техника'},LVL={junior:'Юниор',master:'Мастер'};
 
 var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
-(function(){if(!ME)return;var O={'\u05e9\u05e4\u05ea\u05d9\u05d9\u05dd':'lips','\u05d0\u05d9\u05d9\u05dc\u05d9\u05d9\u05e0\u05e8':'liner','\u05d2\u05d1\u05d5\u05ea \u05e4\u05d5\u05d3\u05e8\u05d4':'powder','\u05de\u05d9\u05e7\u05e8\u05d5\u05d1\u05dc\u05d9\u05d9\u05d3\u05d9\u05e0\u05d2':'micro','\u05d4\u05d9\u05e4\u05e8\u05d0\u05dc\u05d9\u05d6\u05dd':'hyper','\u05d2\'\u05d5\u05e0\u05d9\u05d5\u05e8':'junior','\u05de\u05d0\u05e1\u05d8\u05e8':'master'};ME.cats=(ME.cats||[]).map(function(c){return O[c]||c}).filter(function(c){return CAT[c]});ME.lv=O[ME.lv]||ME.lv;try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}})();
-
-function newSer(){var u=[];try{u=JSON.parse(localStorage.getItem('ep_sers')||'[]')}catch(e){}var s;do{s='EP-27-'+(1000+Math.floor(Math.random()*9000))}while(u.indexOf(s)>-1);u.push(s);try{localStorage.setItem('ep_sers',JSON.stringify(u))}catch(e){}return s}
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
-if(ME&&ME.fn&&!ME.ser){ME.ser=newSer();try{localStorage.setItem('ep_reg',JSON.stringify(ME))}catch(e){}}
-
-function regs(){try{return JSON.parse(localStorage.getItem('ep_regs')||'[]')}catch(e){return []}}
-function putReg(o){var l=regs(),i=l.map(function(r){return r.ser}).indexOf(o.ser);if(i<0)l.unshift(o);else l[i]=Object.assign(l[i],o);localStorage.setItem('ep_regs',JSON.stringify(l))}
-
-function openReg(r){if(ME&&ME.ser)putReg({ser:ME.ser,works:JSON.parse(localStorage.getItem('ep_works')||'{}')});r=regs().filter(function(x){return x.ser===r.ser})[0];
- var set=function(k,v){if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)},o=Object.assign({},r);delete o.works;delete o.photo;delete o.wst;delete o.wnote;
- set('ep_photo',r.photo);set('ep_works',r.works&&JSON.stringify(r.works));localStorage.setItem('ep_reg',JSON.stringify(o))}
-if(ME&&ME.fn&&ME.em&&ME.cats.length&&!regs().some(function(r){return r.ser===ME.ser}))try{putReg(Object.assign({pay:{m:'card',s:'paid'},photo:PH},ME))}catch(e){}
-if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim(),'Участница'];
+function regs(){return DATA.regs||[]}
+if(ME&&ME.fn){WHO.contestant=[ME.fn.charAt(0),(ME.fn+' '+(ME.ln||'')).trim().replace(/[&<>"]/g,''),'Участница'];
  document.addEventListener('DOMContentLoaded',fillMe);if(document.readyState!=='loading')setTimeout(fillMe,0)}
 function fillMe(){fillSer(ME.ser);var v={first:ME.fn,last:ME.ln,full:(ME.fn+' '+(ME.ln||'')).trim(),email:ME.em,phone:ME.tel,nick:ME.nick,cen:ME.cen,ad:ME.ad};
  document.querySelectorAll('[data-me]').forEach(function(el){var x=v[el.dataset.me];if(!x)return;if('value' in el&&el.tagName!=='SPAN'&&el.tagName!=='DIV')el.value=x;else el.textContent=x})}
@@ -58,6 +45,7 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, на главную"><img src="../img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="Основная навигация">'+links+'</nav><div class="hdr-end">'+end+(mini?'':'<button class="burger" aria-label="Меню" aria-expanded="false">'+IC.menu+'</button>')+'</div></div>';
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='Перейти к содержанию';b.insertBefore(sk,b.firstChild);
+ var out=h.querySelector('.who');if(out)out.addEventListener('click',function(e){e.preventDefault();DATA.signOut().then(function(){location.href='login.html'})});
  var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный чемпионат по перманентному макияжу</span><span class="tels">Контакты: <a class="tel" dir="ltr" href="tel:+972504173604">+972-50-417-3604</a> <a class="tel" dir="ltr" href="tel:+972548867109">+972-54-886-7109</a></span><nav aria-label="Правовая информация"><a href="terms.html">Правила участия</a><a href="accessibility.html">Доступность сайта</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
@@ -89,7 +77,7 @@ document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('
  ['dragenter','dragover'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.add('over')})});['dragleave','drop'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.remove('over')})});
  inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;
   
-  if(z.classList.contains('vid')){var v=document.createElement('video'),u=URL.createObjectURL(f),done=function(){URL.revokeObjectURL(u);if(v.duration>31){inp.value='';toast('Видео длиннее 30 секунд');return}z.querySelector('bdi').textContent=f.name;z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))};v.preload='metadata';v.onloadedmetadata=v.onerror=done;v.src=u;return}
+  if(z.classList.contains('vid')){if(f.size>5e7){inp.value='';toast('Видео слишком большое. Можно загрузить до 50 МБ');return}if(!/^video\/(mp4|quicktime|webm)$/.test(f.type)){inp.value='';toast('Можно загрузить видео в формате MP4 или MOV');return}var v=document.createElement('video'),u=URL.createObjectURL(f),done=function(){URL.revokeObjectURL(u);if(v.duration>31){inp.value='';toast('Видео длиннее 30 секунд');return}z.querySelector('bdi').textContent=f.name;z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))};v.preload='metadata';v.onloadedmetadata=v.onerror=done;v.src=u;return}
   var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
 
 
