@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שיפוט עבודה | Elite PMU</title>
-<script src="assets/a11y.js?v=3"></script>
+<script src="assets/a11y.js?v=4"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=8">
 <style>
 .js-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px 22px}
 .js-top .crumb{display:flex;align-items:center;gap:14px}
@@ -40,7 +40,7 @@
 .scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .scale button{height:34px;border-radius:7px;font-size:13px;font-weight:700;color:var(--mute-dk);background:rgba(6,11,26,.45);box-shadow:inset 0 0 0 1px var(--line-dk);transition:.2s}
 .scale button:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.scale button.on{background:var(--gold-grad);color:var(--ink);box-shadow:none}
+.scale button.on{background:var(--gold);color:var(--ink);box-shadow:none}
 .scale button.in{background:rgba(217,182,110,.22);color:#fff;box-shadow:none}
 .total{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:12px;background:radial-gradient(80% 120% at 50% 0%,rgba(42,91,224,.3),transparent 70%),rgba(6,11,26,.5);box-shadow:inset 0 0 0 1px var(--line-gd)}
 .total b{font-family:var(--display);font-size:56px;line-height:1}
@@ -59,7 +59,7 @@
     <div class="viewer">
       <div class="thumbs" id="thumbs"></div>
       <div class="stagebox">
-        <div class="frame"><div class="mat" id="mat"><img id="big" alt="העבודה בתצוגה מוגדלת"></div></div>
+        <div class="frame"><button type="button" class="mat" id="mat" aria-pressed="false" aria-label="הגדלת התמונה" style="width:100%"><img id="big" alt="העבודה בתצוגה מוגדלת"></button></div>
         <span class="lbl" id="lbl"></span><span class="hint">לחיצה להגדלה</span>
       </div>
       <div id="more" style="grid-column:1/-1"><video id="vid" controls playsinline preload="metadata" aria-label="סרטון" style="width:100%;max-height:60vh;border-radius:14px;background:#000" hidden></video><p class="small muted" id="info" style="margin-top:10px"></p></div>
@@ -69,19 +69,19 @@
       <div class="panel-hd" style="margin-bottom:18px"><div><h2 style="font-size:26px">ניקוד</h2><p>1 עד 10 לכל קריטריון <span class="ph">[לאשר קריטריונים]</span></p></div></div>
       <div class="crit" id="crit"></div>
       <div class="field" style="margin-top:20px"><label for="cm">הערה למנהלות <span class="muted" style="font-weight:400">(לא נשלחת למתמודדת)</span></label><textarea class="input" id="cm" style="min-height:90px"></textarea></div>
-      <div class="total" style="margin-top:18px"><div><small>ציון כולל</small><br><b id="tot">0</b><small> / 100</small></div><span class="badge idle" id="state">טיוטה</span></div>
+      <div class="total" style="margin-top:18px"><div><small>ציון כולל</small><br><b id="tot">0</b><small> / 100</small></div><span class="badge idle" id="state" role="status">טיוטה</span></div>
       <div class="row" style="margin-top:18px"><button type="button" class="btn btn-line" id="draft" style="flex:1">שמירה</button><a class="btn btn-gold" href="judge.html" id="saveNext" style="flex:1.4">שמירה והבאה</a></div>
     </form>
   </div>
 </main>
-<script src="assets/db.js?v=1"></script>
-<script type="ep" src="assets/app.js?v=15"></script>
-<script type="ep" src="assets/scores.js?v=2"></script>
+<script src="assets/db.js?v=2"></script>
+<script type="ep" src="assets/app.js?v=16"></script>
+<script type="ep" src="assets/scores.js?v=3"></script>
 <script type="ep">
 (function(){var CR=[['סימטריה','התאמה בין שתי העיניים'],['ניקיון הקו','קו חד, בלי פיזור פיגמנט'],['עובי וזנב','עובי אחיד וזנב שמחמיא לעין'],['רוויית צבע','פיגמנט אחיד לכל האורך'],['התאמה לעין','צורה שמתאימה למבנה העין'],['עדינות לעור','בלי טראומה ונפיחות מיותרת'],['רושם כללי','איכות העבודה כמכלול'],['צילום והגשה','עמידה בהנחיות ההגשה'],['מורכבות','רמת הקושי הטכני'],['גימור','פרטים קטנים וסיומים']];
 var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=MY.filter(function(x){return x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
 if(!w){location.replace('judge.html');return}
-var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=DB.locked;
+var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=DB.locked||w.locked;
 /* the explanations above were written for eyeliner; the other categories show general names until the criteria are approved */
 if(w.c!=='liner'){CR=CR.map(function(c,i){return i<6?[c[0],'']:c});CR[2][0]='צורה וקווי מתאר';CR[4][0]='התאמה לפנים'}
 document.getElementById('wid').textContent=w.id;document.getElementById('wcat').textContent=CAT[w.c]+' · '+LVL[w.l];document.getElementById('pos').textContent='עבודה '+(at+1)+' מתוך '+MY.length;
@@ -104,8 +104,10 @@ document.getElementById('saveNext').addEventListener('click',function(e){e.preve
  keep(true).then(function(){var n=MY.slice(at+1).concat(MY.slice(0,at)).filter(function(x){return scoreOf(x,jid)===null})[0];location.href=n?to(n):'judge.html'},failed)});
 function failed(e){if(/locked/.test(e.message)){locked=true;toast('התוצאות ננעלו, אי אפשר לשנות ציונים')}else noNet()}
 var big=document.getElementById('big'),mat=document.getElementById('mat');
-document.getElementById('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});big.src=FULL[b.dataset.l]||b.querySelector('img').src;document.getElementById('lbl').textContent=b.dataset.l;mat.classList.remove('z')});
-mat.addEventListener('click',function(){mat.classList.toggle('z')});
+document.getElementById('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});big.src=FULL[b.dataset.l]||b.querySelector('img').src;document.getElementById('lbl').textContent=b.dataset.l;mat.classList.remove('z');mat.setAttribute('aria-pressed',false)});
+mat.addEventListener('click',function(){mat.setAttribute('aria-pressed',mat.classList.toggle('z'))});
+/* leaving with unsaved scores asks first */
+var leaving=false;addEventListener('beforeunload',function(e){if(!leaving&&!locked&&(V.join()!==S.v.join()||document.getElementById('cm').value.trim()!==(S.cm||'')))e.preventDefault()});
 })();
 </script>
 </body>

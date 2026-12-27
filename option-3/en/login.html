@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in to your personal area | Elite PMU</title>
-<script src="../assets/a11y.en.js?v=3"></script>
+<script src="../assets/a11y.en.js?v=4"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 .auth{min-height:calc(100vh - 84px - 80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:max(30px,5vw);padding-block:max(50px,5vw)}
 .auth-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:520px}
@@ -23,7 +23,7 @@
 .card .row.between a{font-size:14px;color:var(--gold-hi)}
 .lnk{font-size:14px;font-weight:700;color:var(--gold-hi);align-self:center}
 .lnk:hover{text-decoration:underline}
-.card .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
+.card 
 .card h1:focus{outline:none}
 .alt{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dk);font-size:15px;color:var(--mute-dk);text-align:center}
 .alt a{color:var(--gold-hi);font-weight:700}
@@ -73,14 +73,14 @@
     <div class="auth-art" aria-hidden="true"><img src="../img/cup-client.webp?v=2" alt=""><span class="cap">ELITE PMU · 2027</span></div>
   </div>
 </main>
-<script src="../assets/db.en.js?v=1"></script>
-<script type="ep" src="../assets/app.en.js?v=15"></script>
+<script src="../assets/db.en.js?v=2"></script>
+<script type="ep" src="../assets/app.en.js?v=16"></script>
 <script type="ep">
 
 (function(){function $(i){return document.getElementById(i)}
 var F=['f1','f2','f3','f4','f5'],JOIN=new URLSearchParams(location.search).get('join');
 function show(id){F.forEach(function(x){$(x).hidden=x!==id});var i=$(id).querySelector('input')||$(id).querySelector('h1');i.focus()}
-function ok(i){var v=i.value.trim(),bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(/^np/.test(i.id)&&i.value.length<8);i.classList.toggle('err',bad);i.setAttribute('aria-invalid',bad);return !bad}
+function ok(i){var v=i.value.trim(),bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(/^np/.test(i.id)&&i.value.length<8);fieldErr(i,!bad?'':!v?'Please fill in this field':i.type==='email'?'Please enter a valid email':'The password must be at least 8 characters');return !bad}
 
 function go(form,job,why){var b=form.querySelector('.btn-gold');if(b.disabled)return;b.disabled=true;job().catch(function(e){b.disabled=false;toast(e.status&&why(e)||'No connection. Please try again')}).then(function(){b.disabled=false})}
 function enter(){go($('f1'),function(){return DB.signIn($('em').value.trim(),$('pw').value).then(DB.home).then(function(u){location.href=u})},function(e){return e.status===429?'Too many attempts. Please wait a few minutes':e.status===400?'Wrong email or password':''})}
@@ -91,7 +91,7 @@ $('f1').addEventListener('submit',function(){var a=ok($('em')),b=ok($('pw'));if(
 $('f2').addEventListener('submit',function(){if(!ok($('em2'))){toast('Please enter a valid email');return}go($('f2'),function(){return DB.forgot($('em2').value.trim()).then(function(){$('sentTo').textContent=$('em2').value.trim();show('f3')})},function(e){return e.status===429?'Too many attempts. Please wait a few minutes':'We could not send the email. Please contact us by phone'})});
 $('f4').addEventListener('submit',function(){if(!ok($('np'))){toast('The password must be at least 8 characters');return}go($('f4'),function(){return DB.newPassword($('np').value).then(DB.home).then(function(u){toast('Password saved');setTimeout(function(){location.href=u},900)})},function(e){return e.code==='same_password'?'Please choose a password different from the previous one':'The password was not saved. Please request a new link'})});
 $('f5').addEventListener('submit',function(){var a=ok($('em5')),b=ok($('np5'));if(!a||!b){toast(a?'The password must be at least 8 characters':'Please enter a valid email');return}
- go($('f5'),function(){return DB.enter($('em5').value.trim(),$('np5').value).then(function(){return DB.rpc('join_staff',{join_code:JOIN})}).then(DB.home).then(function(u){location.href=u})},function(e){return e.code==='invalid_credentials'?'This email is already registered with a different password':e.code==='weak_password'?'The password is too weak':'This link is no longer valid. Please ask the competition manager for a new one'})});
+ go($('f5'),function(){return DB.enter($('em5').value.trim(),$('np5').value).then(function(){return DB.rpc('join_staff',{join_code:JOIN})}).then(DB.home).then(function(u){location.href=u})},function(e){return e.message==='contestant cannot join'?'This email is registered as a contestant. Please use another email for the team':e.code==='invalid_credentials'?'This email is already registered with a different password':e.code==='weak_password'?'The password is too weak':'This link is no longer valid. Please ask the competition manager for a new one'})});
 if(DB.badLink)toast('This link is no longer valid. You can request a new one');
 if(DB.recovery)show('f4');else if(JOIN){$('alt').hidden=true;show('f5')}})();
 </script>

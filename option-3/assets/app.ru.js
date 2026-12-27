@@ -41,12 +41,13 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  var mini=b.hasAttribute('data-hdr-mini');if(mini)links='';
  if(role==='public'&&mini){end=''+LANGS+'<a class="login" href="login.html" aria-label="Вход в личный кабинет" title="Вход в личный кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></a>'}
  else if(role==='public'){end=''+LANGS+'<a class="btn btn-gold btn-sm" href="register.html">Принять участие</a>'}
- else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><a class="who" href="login.html" title="Выйти"><span><small>Вы вошли как</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></a>'}
+ else{var w=WHO[role];end='<span class="role-tag">'+w[2]+'</span><button type="button" class="who" title="Выйти" aria-label="'+w[1]+' · Выйти"><span><small>Вы вошли как</small><b>'+w[1]+'</b></span><i class="av" style="font-style:normal;overflow:hidden">'+(role==='contestant'&&PH?'<img src="'+PH+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':w[0])+'</i></button>'}
  h.innerHTML='<div class="hdr-in"><a class="logo" href="index.html" aria-label="Elite PMU, на главную"><img src="../img/logo-mark-v4.webp?v=1" alt="" width="621" height="671"></a><nav class="main" aria-label="Основная навигация">'+links+'</nav><div class="hdr-end">'+end+(mini?'':'<button class="burger" aria-label="Меню" aria-expanded="false">'+IC.menu+'</button>')+'</div></div>';
  b.insertBefore(h,b.firstChild);
  var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent='Перейти к содержанию';b.insertBefore(sk,b.firstChild);
  var out=h.querySelector('.who');if(out)out.addEventListener('click',function(e){e.preventDefault();DATA.signOut().then(function(){location.href='login.html'})});
- var bg=h.querySelector('.burger');if(bg)bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ var bg=h.querySelector('.burger');if(bg){var nv=h.querySelector('nav.main');nv.id='mainNav';bg.setAttribute('aria-controls','mainNav');var menu=function(o){h.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};bg.addEventListener('click',function(){var o=!h.classList.contains('open');menu(o);if(o){var a=nv.querySelector('a');if(a)setTimeout(function(){a.focus()},60)}});
+  h.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){menu(false);bg.focus()}});nv.addEventListener('focusout',function(e){if(h.classList.contains('open')&&e.relatedTarget&&!h.contains(e.relatedTarget))menu(false)})}
  if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · Международный чемпионат по перманентному макияжу</span><span class="tels">Контакты: <a class="tel" dir="ltr" href="tel:+972504173604">+972-50-417-3604</a> <a class="tel" dir="ltr" href="tel:+972548867109">+972-54-886-7109</a></span><nav aria-label="Правовая информация"><a href="terms.html">Правила участия</a><a href="accessibility.html">Доступность сайта</a><a href="privacy.html">Конфиденциальность</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
@@ -56,14 +57,23 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})})();
 
 
-function toast(msg){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
+(function(){var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)})();
+function toast(msg){var t=document.querySelector('.toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},Math.max(3000,msg.length*90))}
+
+function fieldErr(el,msg){var id=el.id+'-err',m=document.getElementById(id),d=(el.getAttribute('aria-describedby')||'').split(' ').filter(function(x){return x&&x!==id});
+ el.classList.toggle('err',!!msg);el.setAttribute('aria-invalid',!!msg);if(!msg){if(m)m.remove()}else{if(!m){m=document.createElement('small');m.className='ferr';m.id=id;(el.closest('.field')||el.closest('.check')||el.parentNode).appendChild(m)}m.textContent=msg;d.push(id)}
+ if(d.length)el.setAttribute('aria-describedby',d.join(' '));else el.removeAttribute('aria-describedby');return !!msg}
+document.addEventListener('input',function(e){if(e.target.classList.contains('err')&&(e.target.type==='checkbox'?e.target.checked:e.target.value.trim()))fieldErr(e.target,'')});
 
 
 document.addEventListener('click',function(e){var b=e.target.closest('.pw-eye');if(!b)return;var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
 
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
-function closeAll(){document.querySelectorAll('.drawer.on,.modal.on').forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on')}
-document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();var t=document.querySelector(o.dataset.open);if(t){t.classList.add('on');scrim.classList.add('on');t.dispatchEvent(new CustomEvent('opened',{detail:o}));var f=t.querySelector('button,a,input');if(f)setTimeout(function(){f.focus()},60)}return}
+
+var from=null;function behind(on,t){[].forEach.call(document.body.children,function(x){if(x!==t&&x!==scrim&&!x.classList.contains('toast')&&x.tagName!=='SCRIPT')x.inert=on})}
+document.querySelectorAll('.drawer').forEach(function(x){x.setAttribute('role','dialog');x.setAttribute('aria-modal','true')});
+function closeAll(){var o=document.querySelectorAll('.drawer.on,.modal.on');if(!o.length)return;o.forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on');behind(false);if(from&&from.isConnected)from.focus();else{var h=document.querySelector('#main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}from=null}
+document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();var t=document.querySelector(o.dataset.open);if(t){from=o;behind(true,t);t.classList.add('on');scrim.classList.add('on');t.dispatchEvent(new CustomEvent('opened',{detail:o}));var f=t.querySelector('button,a,input');if(f)setTimeout(function(){f.focus()},60)}return}
  if(e.target.closest('[data-close]')||e.target===scrim||e.target.classList.contains('modal'))closeAll();
  var tt=e.target.closest('[data-toast]');if(tt)toast(tt.dataset.toast)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});window.closeAll=closeAll})();
@@ -73,15 +83,25 @@ var SHOTS=['Лицо до','Лицо после','Крупно до','Крупн
 
 document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('input[type=file]');if(!inp)return;
  var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Удалить файл');x.textContent='×';z.appendChild(x);
- x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();inp.value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.remove('has');z.dispatchEvent(new Event('change',{bubbles:true}))});
+ x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drop();inp.focus()});
+ 
+ function drop(why){inp.value='';var p=z.querySelector('img.prev'),n=z.querySelector('bdi');if(p)p.remove();if(n)n.textContent='';z.classList.remove('has');if(why)toast(why);z.dispatchEvent(new Event('change',{bubbles:true}))}
  ['dragenter','dragover'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.add('over')})});['dragleave','drop'].forEach(function(ev){z.addEventListener(ev,function(){z.classList.remove('over')})});
  inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;
   
-  if(z.classList.contains('vid')){if(f.size>5e7){inp.value='';toast('Видео слишком большое. Можно загрузить до 50 МБ');return}if(!/^video\/(mp4|quicktime|webm)$/.test(f.type)){inp.value='';toast('Можно загрузить видео в формате MP4 или MOV');return}var v=document.createElement('video'),u=URL.createObjectURL(f),done=function(){URL.revokeObjectURL(u);if(v.duration>31){inp.value='';toast('Видео длиннее 30 секунд');return}z.querySelector('bdi').textContent=f.name;z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))};v.preload='metadata';v.onloadedmetadata=v.onerror=done;v.src=u;return}
-  var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
+  if(z.classList.contains('vid')){if(f.size>5e7){drop('Видео слишком большое. Можно загрузить до 50 МБ');return}if(!/^video\/(mp4|quicktime|webm)$/.test(f.type)){drop('Можно загрузить видео в формате MP4 или MOV');return}var v=document.createElement('video'),u=URL.createObjectURL(f),done=function(){URL.revokeObjectURL(u);if(v.duration>31){drop('Видео длиннее 30 секунд');return}z.querySelector('bdi').textContent=f.name;z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))};v.preload='metadata';v.onloadedmetadata=v.onerror=done;v.src=u;return}
+  var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';
+  
+  if(inp.id==='rcpt'){z.classList.add('has');if(f.type==='application/pdf'){p.remove();z.querySelector('b').textContent=f.name;return}}
+  else if(f.size>15e6){drop('Фото слишком большое. Можно загрузить до 15 МБ');return}
+  else{p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<2000)drop('Фото слишком маленькое. Нужно не менее 2000 пикселей по длинной стороне')};p.onerror=function(){drop('Не удалось прочитать фото. Загрузите JPG или PNG')}}
+  p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
 
 
-document.querySelectorAll('.tabs[data-tabs]').forEach(function(t){var bs=t.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.setAttribute('aria-selected','false');var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=true});b.setAttribute('aria-selected','true');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=false;t.dispatchEvent(new CustomEvent('tab',{detail:b}))})})});
+document.querySelectorAll('.tabs[data-tabs]').forEach(function(t){var bs=t.querySelectorAll('button');bs.forEach(function(b){b.id=b.id||'tab-'+b.getAttribute('aria-controls');b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;var p=document.getElementById(b.getAttribute('aria-controls'));if(p){p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id)}});
+ t.addEventListener('click',function(){bs.forEach(function(b){b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1})});
+ t.addEventListener('keydown',function(e){var i=[].indexOf.call(bs,document.activeElement),d={ArrowLeft:1,ArrowRight:-1}[e.key];if(i<0||!d)return;if(document.documentElement.dir==='ltr')d=-d;var n=bs[(i+d+bs.length)%bs.length];e.preventDefault();n.focus();n.click()});
+ bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.setAttribute('aria-selected','false');var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=true});b.setAttribute('aria-selected','true');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=false;t.dispatchEvent(new CustomEvent('tab',{detail:b}))})})});
 
 
 (function(){var c=document.getElementById('silk');var gl=c.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false});if(!gl){c.remove();return}

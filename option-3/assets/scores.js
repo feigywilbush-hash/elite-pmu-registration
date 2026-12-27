@@ -27,7 +27,7 @@ function group(c,l){var J=judgesOf(c),r=ALL.filter(function(w){return w.c===c&&w
 function places(list){return list.map(function(a){return 1+list.filter(function(b){return b>a}).length})}
 function published(){return DB.pub}
 function noNet(){toast('השמירה לא הצליחה. כדאי לבדוק את החיבור ולנסות שוב')}
-function tabs(el,list,cur){el.innerHTML=list.map(function(x){return '<button role="tab" aria-selected="'+(x[0]===cur)+'" data-c="'+x[0]+'">'+x[1]+(x[2]===undefined?'':' <span class="n">'+x[2]+'</span>')+'</button>'}).join('')}
-function picked(el){return el.querySelector('[aria-selected=true]').dataset.c}
-function onTab(el,fn){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});fn()})}
+function tabs(el,list,cur){el.setAttribute('role','group');el.innerHTML=list.map(function(x){return '<button type="button" aria-pressed="'+(x[0]===cur)+'" data-c="'+x[0]+'">'+x[1]+(x[2]===undefined?'':' <span class="n">'+x[2]+'</span>')+'</button>'}).join('')}
+function picked(el){return el.querySelector('[aria-pressed=true]').dataset.c}
+function onTab(el,fn){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fn()})}
 var CATTABS=CATS.map(function(c){return [c,CAT[c]]}),LVTABS=LVS.map(function(l){return [l,LVL[l]]});

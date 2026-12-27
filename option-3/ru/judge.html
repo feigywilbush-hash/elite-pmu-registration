@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Работы для оценки | Elite PMU</title>
-<script src="../assets/a11y.ru.js?v=3"></script>
+<script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
 .piece{display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease)}
@@ -52,16 +52,16 @@
   </div>
 
   <div class="toolbar">
-    <div class="tabs" role="tablist" id="catT">
+    <div class="tabs" role="group" aria-label="Категория" id="catT">
     </div>
     <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="Фильтр по статусу" id="st"><option value="all">Все работы</option><option value="todo">Ожидают оценки</option><option value="done">Оценено</option></select><select class="select" style="height:46px;width:auto" aria-label="Уровень" id="lv"><option value="all">Все уровни</option><option value="junior">Юниор</option><option value="master">Мастер</option></select></div>
   </div>
   <div class="gallery" id="gal"></div>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=1"></script>
-<script type="ep" src="../assets/app.ru.js?v=15"></script>
-<script type="ep" src="../assets/scores.ru.js?v=2"></script>
+<script src="../assets/db.ru.js?v=2"></script>
+<script type="ep" src="../assets/app.ru.js?v=16"></script>
+<script type="ep" src="../assets/scores.ru.js?v=3"></script>
 <script type="ep">
 
 (function(){function $(i){return document.getElementById(i)}

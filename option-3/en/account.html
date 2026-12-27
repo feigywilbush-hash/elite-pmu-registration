@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My area | Elite PMU</title>
-<script src="../assets/a11y.en.js?v=3"></script>
+<script src="../assets/a11y.en.js?v=4"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -27,7 +27,7 @@
 .work{display:flex;flex-direction:column;gap:16px}
 .work .frame{aspect-ratio:4/5}
 .work .frame .mat{height:100%}
-.work .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;background:repeating-linear-gradient(135deg,#EFE8DA 0 10px,#F4EFE4 10px 20px)}
+.work .empty{height:100%;display:grid;place-items:center;text-align:center;color:#4d5873;font-size:14px;background:repeating-linear-gradient(135deg,#EFE8DA 0 10px,#F4EFE4 10px 20px)}
 .work .empty svg{width:36px;height:36px;margin:0 auto 8px;color:var(--gold-dk)}
 .work .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .work h3{font-size:24px}
@@ -74,7 +74,7 @@
 
   <div class="grid-side">
     <div class="panel rv">
-      <div class="panel-hd"><div><h2>My works</h2><p>One work per category. You can edit it until it is approved.</p></div><a class="btn btn-line btn-sm" href="upload.html#guide">Submission guidelines</a></div>
+      <div class="panel-hd"><div><h2>My works</h2><p>One work per category. After sending, changes are possible only if the competition team reopens the work.</p></div><a class="btn btn-line btn-sm" href="upload.html#guide">Submission guidelines</a></div>
       <div class="works">
         <article class="work" data-cat="Powder Brows" data-tpl>
           <div class="frame"><div class="mat"><div class="empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>The frame is waiting<br>for your work</div></div></div></div>
@@ -92,9 +92,9 @@
         <p class="small muted" style="margin-top:12px">28.02.27, 23:59 Israel time</p>
       </div>
       <div class="panel rv">
-        <h3>How you will appear in the results</h3>
+        <h3 id="gDs">How you will appear in the results</h3>
         <p class="small muted" style="margin-top:6px">You can change this until the results are published.</p>
-        <div class="opts" style="margin-top:16px" id="disp">
+        <div class="opts" style="margin-top:16px" id="disp" role="radiogroup" aria-labelledby="gDs">
           <label class="opt"><input type="radio" name="d" value="full"><span class="in"><span class="t">Full name</span><span class="d" data-me="full"></span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="d" value="nick"><span class="in"><span class="t">Nickname</span><span class="d" data-me="nick"></span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="d" value="anon"><span class="in"><span class="t">Anonymous</span><span class="d" data-ser></span><span class="tick"></span></span></label>
@@ -110,21 +110,21 @@
   <form class="panel rv" id="details" onsubmit="return false">
     <div class="panel-hd"><div><h2>My details</h2><p>Only you and the competition team can see these details.</p></div></div>
     <div class="form-grid">
-      <div class="field"><label for="a1">First name</label><input class="input" id="a1" data-me="first"></div>
-      <div class="field"><label for="a2">Last name</label><input class="input" id="a2" data-me="last"></div>
+      <div class="field"><label for="a1">First name</label><input class="input" id="a1" maxlength="80" autocomplete="given-name" data-me="first"></div>
+      <div class="field"><label for="a2">Last name</label><input class="input" id="a2" maxlength="80" autocomplete="family-name" data-me="last"></div>
       <div class="field"><label for="a3">Email</label><input class="input" id="a3" data-me="email" type="email" dir="ltr" readonly></div>
-      <div class="field"><label for="a4">Phone</label><input class="input" id="a4" data-me="phone" type="tel" dir="ltr"></div>
+      <div class="field"><label for="a4">Phone</label><input class="input" id="a4" maxlength="40" autocomplete="tel" data-me="phone" type="tel" dir="ltr"></div>
       <div class="field"><label for="a5">Country</label><select class="select" id="a5"><option>Israel</option><option>United States</option><option>Russia</option><option>Ukraine</option><option>Other</option></select></div>
-      <div class="field"><label for="a6">Nickname for the results</label><input class="input" id="a6" data-me="nick"></div>
+      <div class="field"><label for="a6">Nickname for the results</label><input class="input" id="a6" maxlength="80" data-me="nick"></div>
       <div class="field"><label for="a7">Full name in English</label><input class="input" id="a7" data-me="cen" dir="ltr" maxlength="60"><small class="muted" style="display:block;margin-top:6px;font-size:13px">This is how your name will appear on the certificate.</small></div>
-      <div class="field"><label for="a8">Postal address</label><input class="input" id="a8" data-me="ad" maxlength="200" value=""></div>
+      <div class="field"><label for="a8">Postal address</label><input class="input" id="a8" autocomplete="street-address" data-me="ad" maxlength="200" value=""></div>
     </div>
     <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn btn-gold" id="saveDet">Save changes</button></div>
   </form>
 </section>
 </main>
-<script src="../assets/db.en.js?v=1"></script>
-<script type="ep" src="../assets/app.en.js?v=15"></script>
+<script src="../assets/db.en.js?v=2"></script>
+<script type="ep" src="../assets/app.en.js?v=16"></script>
 <script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG=M;
@@ -140,6 +140,9 @@ M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttrib
   if(typeof W[k]==='string'){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='The work submitted in the category '+c;mt.appendChild(im)}}
  if(PEND){ln.remove();w.querySelector('.msg').textContent='Submission opens after the payment is approved.';w.querySelector('.badge').textContent='Awaiting payment approval'}
  box.appendChild(w)});
+
+if(!PEND){var ok=M.cats.filter(function(k){return M.wst[k]==='approved'}).length,out=M.cats.some(function(k){return !W[k]||M.wst[k]==='fix'}),st=RESULTS?5:ok===M.cats.length||(!DAYS&&ok)?4:out?2:3;
+ document.getElementById('stg').textContent='Stage '+st+' of 5';document.querySelectorAll('.journey li').forEach(function(l,i){l.className=i+1<st||st===5?'done':i+1===st?'now':''})}
 var n=M.cats.length;document.getElementById('plN').textContent=n===1?'One category':n+' categories';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
 <script type="ep">(function(){if(!RESULTS||!ME.cats.some(function(k){return ME.works[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
@@ -149,10 +152,11 @@ window.certName=function(){t.textContent=ME.cen;t.style.fontSize='';var r=t.scro
 
 function save(o,m,done){DB.saveMe(o).then(function(){Object.assign(ME,m);fillMe();if(window.certName)certName();toast(done)},function(){toast('Could not save. Please check your connection and try again')})}
 $('a5').selectedIndex=ME.cn;
+if(RESULTS)$('disp').querySelectorAll('input').forEach(function(i){i.disabled=true});
 $('disp').addEventListener('change',function(e){save({display:e.target.value},{disp:e.target.value},'Your choice was saved')});
 $('saveDet').addEventListener('click',function(){var v=function(i){return $(i).value.trim()};
- if(!v('a1')||!v('a2')||v('a4').length<3||!v('a7')||v('a8').length<3){toast('Please fill in the required fields');return}
- if(!LATIN.test(v('a7'))){toast('The certificate name must be in English letters');$('a7').focus();return}
+ var need='Please fill in this field',bad=['a1','a2','a4','a7','a8'].filter(function(i){return fieldErr($(i),!v(i)?need:i==='a7'&&!LATIN.test(v(i))?'The certificate name must be in English letters':(i==='a4'&&v(i).length<7)||(i==='a8'&&v(i).length<3)?'This is too short':'')});
+ if(bad.length){toast($(bad[0]+'-err').textContent);$(bad[0]).focus();return}
  save({first_name:v('a1'),last_name:v('a2'),phone:v('a4'),country:DB.CN[$('a5').selectedIndex],nickname:v('a6'),cert_name:v('a7'),address:v('a8')},{fn:v('a1'),ln:v('a2'),tel:v('a4'),cn:$('a5').selectedIndex,nick:v('a6'),cen:v('a7'),ad:v('a8')},'Details saved')})})();</script>
 </body>
 </html>

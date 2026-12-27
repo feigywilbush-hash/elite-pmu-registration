@@ -19,7 +19,8 @@ function token(){if(!S)return Promise.resolve(null);if(S.until-Date.now()>6e4)re
  try{var o=JSON.parse(localStorage.getItem(AUTH)||'null');if(o&&o.until-Date.now()>6e4){S=o;return Promise.resolve(S.access_token)}}catch(e){}
  if(!fresh)fresh=send('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:S.refresh_token}}).then(function(s){fresh=null;return keep(s).access_token},function(e){fresh=null;if(e.status>=400&&e.status<500&&e.status!==429){keep(null);return null}throw e});
  return fresh}
-function call(path,o){return token().then(function(t){return send(path,o||{},t)})}
+/* a page of a signed-in person whose session has ended goes to the sign-in page */
+function call(path,o){return token().then(function(t){if(!t&&document.body.dataset.role!=='public'){location.replace('login.html');return new Promise(function(){})}return send(path,o||{},t)})}
 function rpc(fn,args){return call('/rest/v1/rpc/'+fn,{body:args||{}})}
 /* all rows of a table; the server hands them out a thousand at a time */
 function rows(q,from){from=from||0;return call('/rest/v1/'+q+'&limit=1000&offset='+from).then(function(l){return l.length<1000?l:rows(q,from+1000).then(function(m){return l.concat(m)})})}
@@ -31,6 +32,10 @@ function upload(bucket,name,blob){var p=S.uid+'/'+name;return call('/storage/v1/
 /* a photo made smaller, as JPEG: longest side up to max. It also drops the location and device details that phones add */
 function shrink(img,max){return new Promise(function(ok,no){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');if(!w){no(new Error('unreadable photo'));return}
  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){b?ok(b):no(new Error('unreadable photo'))},'image/jpeg',.88)})}
+/* clears the location, device and title that a phone writes into an MP4 or MOV file */
+function scrub(f){if(f.type==='video/webm')return Promise.resolve(f);return f.arrayBuffer().then(function(x){var b=new Uint8Array(x),d=new DataView(x);
+ (function walk(a,z){while(a+8<=z){var n=d.getUint32(a),h=8,t=String.fromCharCode(b[a+4],b[a+5],b[a+6],b[a+7]);if(n===1){n=Number(d.getBigUint64(a+8));h=16}else if(n===0)n=z-a;if(n<h||a+n>z)return;
+  if(t==='udta'||t==='meta'){b.set([102,114,101,101],a+4);b.fill(0,a+h,a+n)}else if(t==='moov'||t==='trak')walk(a+h,a+n);a+=n}})(0,b.length);return new Blob([b],{type:f.type})})}
 /* rows of the database in the form the pages use */
 function small(p){return p+'.s.jpg'}
 function toReg(r,W,P,T,F){var m={rid:r.id,ser:r.ser,fn:r.first_name,ln:r.last_name,em:r.email,tel:r.phone,cen:r.cert_name,ad:r.address,nick:r.nickname||'',cats:r.categories,lv:r.level,disp:r.display,cn:CN.indexOf(r.country),yrs:YR.indexOf(r.years),ig:r.instagram||'',at:r.created_at,sum:r.amount,pay:{m:r.pay_method,s:r.pay_status},photo:P[r.photo_path]||'',receipt:P[r.receipt_path]||'',works:{},wst:{},wnote:{}};
@@ -45,7 +50,7 @@ var LOAD={
   x[3].forEach(function(s){(D.scores[s.work_id]=D.scores[s.work_id]||{})[s.judge_id]={v:s.v,cm:s.comment||'',done:s.done}})})},
  judge:function(){return rpc('judge_works').then(function(j){D.locked=j.locked;D.judge={id:j.id,name:j.name,cats:j.categories};D.judges=[D.judge];D.scores={};
   return sign('works',[].concat.apply([],j.works.map(function(w){return w.photos.map(small)}))).then(function(T){D.all=j.works.map(function(w){if(w.score){D.scores[w.id]={};D.scores[w.id][j.id]=w.score}
-   return {k:w.id,id:'#'+w.ser,c:w.category,l:w.level,n:'',p:T[small(w.photos[3])]||'',ps:w.photos.map(function(p){return T[small(p)]||''}),paths:w.photos,video:w.video,tech:w.technique,pig:w.pigment}})})})}};
+   return {k:w.id,id:'#'+w.ser,c:w.category,l:w.level,n:'',p:T[small(w.photos[3])]||'',ps:w.photos.map(function(p){return T[small(p)]||''}),paths:w.photos,video:w.video,locked:!!w.locked,tech:w.technique,pig:w.pigment}})})})}};
 function who(){return rpc('whoami')}
 function home(w){return w.role==='contestant'&&!w.registered?'register.html':HOME[w.role]}
 /* resolves to true when the page is about to be replaced */
@@ -54,14 +59,14 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
   if(page==='results.html')return loadPub();
   if(page!=='login.html')return Promise.resolve();
   /* the emailed link for a new password brings a session in the address */
-  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=h.get('type')==='recovery'}
+  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')&&h.get('type')==='recovery')try{keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=true}catch(e){D.badLink=true}
   if(h.get('error'))D.badLink=true;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   if(D.recovery||q.has('join')||!S)return Promise.resolve();
   return token().then(function(t){return t&&who().then(function(w){location.replace(home(w));return true})},function(){})}
  return token().then(function(t){if(!t){location.replace('login.html');return true}
   return who().then(function(w){if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
-Object.assign(D,{rpc:rpc,sign:sign,upload:upload,shrink:shrink,signedIn:function(){return !!S},home:function(){return who().then(home)},
+Object.assign(D,{rpc:rpc,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
  signUp:function(em,pw){return send('/auth/v1/signup',{body:{email:em,password:pw}}).then(function(s){if(!keep(s))throw new Error('no session')})},
  signIn:function(em,pw){return send('/auth/v1/token?grant_type=password',{body:{email:em,password:pw}}).then(keep)},

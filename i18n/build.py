@@ -58,7 +58,7 @@ for i, lang in enumerate(('en', 'ru')):
     other = 'ru' if lang == 'en' else 'en'
     for name in ('app.js', 'a11y.js', 'scores.js', 'db.js'):
         s = tr_js((ROOT / 'assets' / name).read_text('utf-8'), name, i)
-        pages[ROOT / 'assets' / name.replace('.js', '.%s.js' % lang)] = paths(s).replace('direction:rtl', 'direction:ltr').replace('text-align:right', 'text-align:left')
+        pages[ROOT / 'assets' / name.replace('.js', '.%s.js' % lang)] = paths(s).replace('direction:rtl', 'direction:ltr').replace('text-align:right', 'text-align:left').replace('lang="he" hidden', 'lang="%s" hidden' % lang)
     for f in sorted(ROOT.glob('*.html')):
         s = f.read_text('utf-8')
         s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)

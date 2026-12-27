@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elite PMU | תחרות בינלאומית באיפור קבוע</title>
 <meta name="claude:search" content="אופציית עיצוב רביעית לדף נחיתה בעברית להרשמה לתחרות איפור קבוע אונליין, בקונספט של תערוכה במוזיאון. אולם בכחול לילה, מסגרות זהב, שלטי תצוגה וזרקור אור חי שעוקב אחרי העכבר. קטגוריות כיצירות תלויות, שלבים לאורך חבל קטיפה, שיפוט עיוור, פסל פרס, מחירים ושאלות נפוצות.">
-<script src="assets/a11y.js?v=3"></script>
+<script src="assets/a11y.js?v=4"></script>
 <link rel="preload" href="fonts/Manhattan-650.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -1533,5 +1533,7 @@ requestAnimationFrame(frame)}})();
   layout();
 })();
 </script>
+<script>/* after 30.01.27 the plans show the full price */
+if(Date.now()>=new Date('2027-01-31T00:00+02:00'))document.querySelectorAll('.plan .was').forEach(function(w){w.closest('.plan').querySelector('.amt span').textContent=w.querySelector('s').textContent.replace(/[^\d.,\u00a0]/g,'').trim();w.remove()});</script>
 </body>
 </html>

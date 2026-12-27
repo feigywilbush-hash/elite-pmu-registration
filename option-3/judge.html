@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>עבודות לשיפוט | Elite PMU</title>
-<script src="assets/a11y.js?v=3"></script>
+<script src="assets/a11y.js?v=4"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=8">
 <style>
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
 .piece{display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease)}
@@ -51,16 +51,16 @@
   </div>
 
   <div class="toolbar">
-    <div class="tabs" role="tablist" id="catT">
+    <div class="tabs" role="group" aria-label="קטגוריה" id="catT">
     </div>
     <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="סינון לפי מצב" id="st"><option value="all">כל העבודות</option><option value="todo">ממתינות לשיפוט</option><option value="done">נשפטו</option></select><select class="select" style="height:46px;width:auto" aria-label="רמה" id="lv"><option value="all">כל הרמות</option><option value="junior">ג'וניור</option><option value="master">מאסטר</option></select></div>
   </div>
   <div class="gallery" id="gal"></div>
 </section>
 </main>
-<script src="assets/db.js?v=1"></script>
-<script type="ep" src="assets/app.js?v=15"></script>
-<script type="ep" src="assets/scores.js?v=2"></script>
+<script src="assets/db.js?v=2"></script>
+<script type="ep" src="assets/app.js?v=16"></script>
+<script type="ep" src="assets/scores.js?v=3"></script>
 <script type="ep">
 /* a judge sees only the approved works in the categories the managers gave her */
 (function(){function $(i){return document.getElementById(i)}
