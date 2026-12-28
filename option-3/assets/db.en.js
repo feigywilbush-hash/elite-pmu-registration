@@ -62,7 +62,10 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
   if(D.recovery||q.has('join')||!S)return Promise.resolve();
   return token().then(function(t){return t&&who().then(function(w){location.replace(home(w));return true})},function(){})}
  return token().then(function(t){if(!t){location.replace('login.html');return true}
-  return who().then(function(w){if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
+  return who().then(function(w){D.certs=!!w.certificates;
+   
+   if(page==='certificate.html'&&D.certs){role=document.body.dataset.role='admin';D.name=w.name||'';return LOAD.admin().then(function(){D.me=D.regs.filter(function(m){return m.ser===q.get('ser')})[0]||D.regs[0]||null})}
+   if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
 Object.assign(D,{rpc:rpc,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
