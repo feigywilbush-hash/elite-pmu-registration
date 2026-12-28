@@ -355,10 +355,6 @@
   "Email:",
   "Эл. почта:"
  ],
- "[מייל]": [
-  "[email]",
-  "[эл. почта]"
- ],
  "האזור שלי | Elite PMU": [
   "My area | Elite PMU",
   "Мой кабинет | Elite PMU"
@@ -430,10 +426,6 @@
  "תוצאות ותעודה": [
   "Results and certificate",
   "Результаты и сертификат"
- ],
- "פרסום משוער": [
-  "Expected publication",
-  "Ожидаемая публикация:"
  ],
  "העבודות שלי": [
   "My works",
@@ -1543,14 +1535,6 @@
   "Contact",
   "Контакты"
  ],
- "האתר מופעל על ידי": [
-  "The site is operated by",
-  "Сайтом управляет"
- ],
- "[שם הישות המשפטית]": [
-  "[legal entity name]",
-  "[название юридического лица]"
- ],
  "ניהול ההרשמה, התשלום והאזור האישי.": [
   "Managing registration, payment and the personal area.",
   "Управление регистрацией, оплатой и личным кабинетом."
@@ -1966,22 +1950,6 @@
  "פרסים ותעודות": [
   "Prizes and certificates",
   "Призы и сертификаты"
- ],
- "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי": [
-  "The Elite PMU 2027 competition (\"the Competition\") is organized by",
-  "Чемпионат Elite PMU 2027 («Чемпионат») организует"
- ],
- ", ח.פ./ע.מ.": [
-  ", company / business no.",
-  ", рег. номер"
- ],
- "[מספר]": [
-  "[number]",
-  "[номер]"
- ],
- "(\"המארגנת\"). התחרות מתקיימת אונליין בלבד.": [
-  "(\"the Organizer\"). The Competition is held online only.",
-  "(«Организатор»). Чемпионат проходит только онлайн."
  ],
  "התקנון מנוסח בלשון נקבה מטעמי נוחות, והוא פונה לכל המשתתפים.": [
   "The Hebrew terms are worded in the feminine for convenience only and apply to all participants.",
@@ -3343,42 +3311,6 @@
   "home page",
   "главной странице"
  ],
- "שם העסק:": [
-  "Business name:",
-  "Название:"
- ],
- "ח.פ./ע.מ.:": [
-  "Company / business no.:",
-  "Регистрационный номер:"
- ],
- "כתובת:": [
-  "Address:",
-  "Адрес:"
- ],
- "[כתובת העסק]": [
-  "[business address]",
-  "[адрес компании]"
- ],
- "אפשר לבטל את ההרשמה תוך 14 ימים מיום ההרשמה או מיום קבלת אישור ההרשמה, לפי המאוחר, ובלבד שהביטול נעשה לפחות שני ימי עסקים לפני סגירת ההגשה ב-28.02.27. במקרה כזה יוחזר מלוא הסכום ששולם, בניכוי דמי ביטול של 5% או 100 ₪, לפי הנמוך.": [
-  "You can cancel your registration within 14 days of registering or of receiving the registration confirmation, whichever is later, provided the cancellation is made at least two business days before submissions close on 28.02.27. In that case the full amount paid is refunded, less a cancellation fee of 5% or ₪100, whichever is lower.",
-  "Регистрацию можно отменить в течение 14 дней со дня регистрации или получения её подтверждения, в зависимости от того, что позже, но не позднее чем за два рабочих дня до закрытия приёма работ 28.02.27. В этом случае возвращается вся уплаченная сумма за вычетом сбора 5% или 100 ₪, в зависимости от того, что меньше."
- ],
- "בביטול במועד מאוחר יותר יוחזרו 50% מדמי ההשתתפות.": [
-  "For later cancellations, 50% of the entry fee is refunded.",
-  "При более поздней отмене возвращается 50% взноса."
- ],
- "אם הביטול נובע מתקלה או מאי-אספקה מצד המארגנת, או אם התחרות מתבטלת, יוחזר מלוא הסכום ללא דמי ביטול.": [
-  "If the cancellation results from a fault or non-delivery by the organizer, or if the competition is cancelled, the full amount is refunded with no cancellation fee.",
-  "Если отмена вызвана ошибкой организатора или неоказанием услуги либо конкурс отменён, возвращается вся сумма без сбора."
- ],
- "ההחזר יינתן תוך 14 ימים מקבלת הודעת הביטול, באותו אמצעי תשלום ככל האפשר.": [
-  "Refunds are made within 14 days of receiving the cancellation notice, by the same payment method where possible.",
-  "Возврат производится в течение 14 дней после получения уведомления об отмене, по возможности тем же способом оплаты."
- ],
- "אין באמור כדי לגרוע מזכויות לפי חוק הגנת הצרכן, התשמ\"א-1981, ובכלל זה הזכות המורחבת לביטול של אנשים עם מוגבלות, בני 65 ומעלה ועולים חדשים.": [
-  "Nothing here limits rights under the Israeli Consumer Protection Law, 1981, including the extended cancellation right of people with disabilities, people aged 65 and over and new immigrants.",
-  "Это не ограничивает права по израильскому закону о защите потребителей 1981 года, включая расширенное право на отмену для людей с инвалидностью, людей от 65 лет и новых репатриантов."
- ],
  "איך מבטלים": [
   "How to cancel",
   "Как отменить"
@@ -3390,10 +3322,6 @@
  "במייל:": [
   "By email:",
   "По эл. почте:"
- ],
- "בדואר:": [
-  "By post:",
-  "По почте:"
  ],
  "כדי שנמצא את ההרשמה, כדאי לציין שם מלא, האימייל שאיתו נרשמת והמספר הסידורי.": [
   "To help us find your registration, please give your full name, the email you registered with and your entry number.",
@@ -3410,14 +3338,6 @@
  "עוגיות ואחסון בדפדפן": [
   "Cookies and browser storage",
   "Cookie и хранение в браузере"
- ],
- ", מכתובת": [
-  ", of",
-  ", адрес"
- ],
- "(\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
-  "(\"we\"), organizer of the Elite PMU competition and controller of the database.",
-  "(«мы»), организатор конкурса Elite PMU и владелец базы данных."
  ],
  "פרטי הרשמה: שם, אימייל, טלפון, כתובת למשלוח דואר, מדינה, שנות ניסיון ותמונה.": [
   "Registration details: name, email, phone, postal address, country, years of experience and photo.",
@@ -3466,10 +3386,6 @@
  "האתר שומר בדפדפן רק מידע הכרחי: ההתחברות לאזור האישי והעדפות הנגישות. אין באתר עוגיות פרסום או מעקב.": [
   "The site stores only essential information in your browser: your sign-in to the personal area and your accessibility preferences. There are no advertising or tracking cookies.",
   "Сайт хранит в браузере только необходимое: вход в личный кабинет и настройки доступности. Рекламных и отслеживающих cookie нет."
- ],
- "המחיר סופי ובשקלים. האזור האישי נפתח מיד, והגשת העבודות אחרי אישור התשלום. אפשר לבטל תוך 14 ימים לפי מדיניות הביטולים.": [
-  "The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved. You can cancel within 14 days under the cancellation policy.",
-  "Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты. Отменить можно в течение 14 дней по правилам отмены."
  ],
  "אני בת 18 ומעלה, קראתי ואני מסכימה ל": [
   "I am 18 or over, and I have read and agree to the ",
@@ -3527,30 +3443,6 @@
   "Opening of submissions: after payment is approved, within one business day.",
   "Открытие подачи работ: после подтверждения оплаты, в течение одного рабочего дня."
  ],
- "תוצאות ותעודת השתתפות דיגיטלית: באתר, עד": [
-  "Results and digital certificate of participation: on the site, by",
-  "Результаты и цифровой сертификат участника: на сайте, до"
- ],
- "[מועד פרסום התוצאות]": [
-  "[results date]",
-  "[дата публикации результатов]"
- ],
- "גביעים לזוכות: במשלוח לכתובת שנמסרה בהרשמה, עד": [
-  "Trophies for the winners: sent to the address given at registration, within",
-  "Кубки победительницам: доставка по адресу из регистрации, в течение"
- ],
- "[מספר ימי המשלוח]": [
-  "[number of delivery days]",
-  "[срок доставки]"
- ],
- "ימי עסקים מפרסום התוצאות.": [
-  "business days of the results.",
-  "рабочих дней после публикации результатов."
- ],
- "משתתפת ששילמה תקבל את השירות, או את כספה בחזרה לפי סעיף הביטול.": [
-  "A contestant who has paid will receive the service, or her money back under the cancellation section.",
-  "Оплатившая участница получит услугу или возврат денег согласно разделу об отмене."
- ],
  "איך מבטלים: בטלפון, במייל או בדואר, לפי הפרטים ב": [
   "How to cancel: by phone, email or post, using the details on the ",
   "Как отменить: по телефону, эл. почте или почте, данные указаны на "
@@ -3566,10 +3458,6 @@
  "כל עבודה נבחנת לפי קריטריונים שנקבעו מראש לכל קטגוריה, בסולם של 1 עד 10 לכל קריטריון. הציון הסופי הוא ממוצע ציוני השופטות. עבודות שקיבלו ציון זהה חולקות את אותו מקום.": [
   "Each work is assessed by criteria set in advance for each category, on a scale of 1 to 10 per criterion. The final score is the average of the judges' scores. Works with equal scores share the same place.",
   "Каждая работа оценивается по заранее установленным для категории критериям, от 1 до 10 за каждый. Итоговый балл равен среднему баллу судей. Работы с одинаковым баллом делят место."
- ],
- "התוצאות יפורסמו בעמוד התוצאות הציבורי באתר.": [
-  "The results will be published on the site's public results page.",
-  "Результаты будут опубликованы на открытой странице результатов сайта."
  ],
  "העיצוב, התכנים, הלוגו והסימנים באתר שייכים למארגנת או למי שהתיר לה להשתמש בהם. אין להעתיק אותם בלי אישור בכתב.": [
   "The design, content, logo and marks on the site belong to the organizer or to those who allowed her to use them. They may not be copied without written permission.",
@@ -3595,12 +3483,60 @@
   "Browsing on the site is encrypted. Card details are not stored on the site: they are entered only on the page of a payment company that meets the PCI-DSS security standard.",
   "Соединение с сайтом зашифровано. Данные карты на сайте не хранятся: они вводятся только на странице платёжной компании, соответствующей стандарту безопасности PCI-DSS."
  ],
- "המארגנת רשאית לעדכן את התקנון, את המועדים ואת הרכב השופטות, ותודיע על כך למשתתפות. שינוי לא יפגע בזכויות של מי שכבר שילמה.": [
-  "The organizer may update the terms, the dates and the panel of judges, and will notify the contestants. A change will not harm the rights of anyone who has already paid.",
-  "Организатор может изменять правила, сроки и состав судей и сообщит об этом участницам. Изменения не ущемят права тех, кто уже оплатил участие."
- ],
  "על התקנון חל הדין הישראלי.": [
   "These terms are governed by Israeli law.",
   "К этим правилам применяется право Израиля."
+ ],
+ "שם העסק: יוכי אשל": [
+  "Business name: Yochi Eshel",
+  "Название: Йохи Эшель"
+ ],
+ "ע.מ.: 203723481": [
+  "Business no.: 203723481",
+  "Регистрационный номер: 203723481"
+ ],
+ "כתובת: הגנה 31, נתיבות": [
+  "Address: 31 Hagana St., Netivot, Israel",
+  "Адрес: Хагана 31, Нетивот, Израиль"
+ ],
+ "משתתפת שמבטלת את השתתפותה לאחר ההרשמה תקבל החזר של 50% מדמי ההשתתפות.": [
+  "A participant who cancels her participation after registering will receive a refund of 50% of the participation fee.",
+  "Участница, отменившая участие после регистрации, получит возврат 50% стоимости участия."
+ ],
+ "בדואר: הגנה 31, נתיבות": [
+  "By post: 31 Hagana St., Netivot, Israel",
+  "По почте: Хагана 31, Нетивот, Израиль"
+ ],
+ "האתר מופעל על ידי יוכי אשל, ע.מ. 203723481, מכתובת הגנה 31, נתיבות (\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
+  "The site is operated by Yochi Eshel, business no. 203723481, of 31 Hagana St., Netivot, Israel (\"we\"), organizer of the Elite PMU competition and controller of the database.",
+  "Сайтом управляет Йохи Эшель, рег. номер 203723481, адрес: Хагана 31, Нетивот, Израиль («мы»), организатор конкурса Elite PMU и владелец базы данных."
+ ],
+ "המחיר סופי ובשקלים. האזור האישי נפתח מיד, והגשת העבודות אחרי אישור התשלום.": [
+  "The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved.",
+  "Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты."
+ ],
+ "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי יוכי אשל, ע.מ. 203723481, מכתובת הגנה 31, נתיבות (\"המארגנת\"). התחרות מתקיימת אונליין בלבד.": [
+  "The Elite PMU 2027 competition (\"the Competition\") is organized by Yochi Eshel, business no. 203723481, of 31 Hagana St., Netivot, Israel (\"the Organizer\"). The Competition is held online only.",
+  "Конкурс Elite PMU 2027 («Конкурс») организует Йохи Эшель, рег. номер 203723481, адрес: Хагана 31, Нетивот, Израиль («Организатор»). Конкурс проводится только онлайн."
+ ],
+ "תוצאות ותעודת השתתפות דיגיטלית: באתר, ב-04.04.27.": [
+  "Results and digital certificate of participation: on the site, on 04.04.27.",
+  "Результаты и цифровой сертификат участника: на сайте, 04.04.27."
+ ],
+ "גביעים לזוכות: במשלוח לכתובת שנמסרה בהרשמה, לאחר פרסום התוצאות, ללא התחייבות למועד.": [
+  "Trophies for the winners: sent to the address given at registration, after the results are published, with no committed delivery date.",
+  "Кубки победительницам: доставка по адресу из регистрации после публикации результатов, без обязательства по сроку."
+ ],
+ "התוצאות יפורסמו בעמוד התוצאות הציבורי באתר ב-04.04.27.": [
+  "The results will be published on the site's public results page on 04.04.27.",
+  "Результаты будут опубликованы на открытой странице результатов сайта 04.04.27."
+ ],
+ "המארגנת רשאית לעדכן את התקנון, את המועדים ואת הרכב השופטות, ותודיע על כך למשתתפות במייל.": [
+  "The Organizer may update the terms, the dates and the panel of judges, and will notify participants by email.",
+  "Организатор вправе изменять правила, сроки и состав судей и сообщит об этом участницам по эл. почте."
+ ],
+ "פרסום משוער 04.04.27": [
+  "Expected publication 04.04.27",
+  "Предполагаемая публикация 04.04.27"
  ]
 }
