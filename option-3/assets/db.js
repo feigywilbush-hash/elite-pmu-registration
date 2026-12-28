@@ -59,7 +59,7 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
   if(page==='results.html')return loadPub();
   if(page!=='login.html')return Promise.resolve();
   /* the emailed link for a new password brings a session in the address */
-  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')&&h.get('type')==='recovery')try{keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=true}catch(e){D.badLink=true}
+  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')&&/^(recovery|invite)$/.test(h.get('type')))try{keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=true}catch(e){D.badLink=true}
   if(h.get('error'))D.badLink=true;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   if(D.recovery||q.has('join')||!S)return Promise.resolve();
   return token().then(function(t){return t&&who().then(function(w){location.replace(home(w));return true})},function(){})}
