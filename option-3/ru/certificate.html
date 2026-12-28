@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сертификат участника | Elite PMU</title>
-<script src="../assets/a11y.ru.js?v=3"></script>
+<script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 @font-face{font-family:"Playfair";src:url("../fonts/PlayfairDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
 .stage{display:grid;place-items:center;padding-block:10px max(90px,8vw)}
@@ -16,7 +16,7 @@
 .cert::before{content:"";position:absolute;inset:2.2cqw;border:1px solid rgba(142,110,46,.55);box-shadow:inset 0 0 0 .5cqw #F4EFE4,inset 0 0 0 calc(.5cqw + 1px) rgba(142,110,46,.35)}
 .cert .in{position:absolute;inset:5cqw 7cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
 .cert .logo-c{width:9cqw}
-.cert .en{font-family:"Playfair",Georgia,serif;font-style:italic;font-size:2cqw;letter-spacing:.3em;color:var(--gold-dk);margin-top:1.4cqw;direction:ltr}
+.cert .en{font-family:"Playfair",Georgia,serif;font-style:italic;font-size:2cqw;letter-spacing:.3em;color:#7A5A22;margin-top:1.4cqw;direction:ltr}
 .cert h1{font-size:5.6cqw;margin-top:.8cqw;letter-spacing:-.01em;line-height:1}
 .cert .pre{font-size:1.6cqw;color:var(--mute);margin-top:2.4cqw}
 .cert .name{font-size:6.4cqw;font-weight:700;line-height:1.05;margin-top:.6cqw;background:linear-gradient(135deg,#8E6E2E,#C49A4C 40%,#7A5A22 70%,#B58C44);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:2cqw;border-bottom:1px solid rgba(142,110,46,.4)}
@@ -38,6 +38,7 @@
   @page{size:A4 landscape;margin:0}
   .ph-sec,.actions,.lockbar{display:none!important}
   .stage{padding:0}
+  #main>.wrap{padding:0;margin:0;max-width:none;width:auto}
   .cert-frame{width:297mm;height:210mm;padding:0;box-shadow:none;background:none}
   .cert{width:297mm;height:210mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -63,7 +64,7 @@
           <div class="en">CERTIFICATE OF PARTICIPATION</div>
           <h1>Сертификат участника</h1>
           <p class="pre">Настоящим награждается</p>
-          <div class="name" data-me="full">Дана Леви</div>
+          <div class="name" data-me="cen"></div>
           <p class="what">за участие в международном чемпионате по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в категориях</span> <b id="cCats">Губы, Стрелка с растушёвкой и Пудровые брови</b> · уровень: <b id="cLv">Юниор</b></p>
           <div class="foot-c">
             <div class="sigs">
@@ -81,18 +82,19 @@
   </div>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=14"></script>
-<script src="../assets/scores.ru.js?v=1"></script>
-<script>
+<script src="../assets/db.ru.js?v=2"></script>
+<script type="ep" src="../assets/app.ru.js?v=17"></script>
+<script type="ep" src="../assets/scores.ru.js?v=3"></script>
+<script type="ep">
 
-(function(){var pub=!!published(),w=ME?worksOf(ME):null,sent=!ME||(ME.cats||[]).some(function(c){return w[c]}),open=pub&&sent;
+(function(){var pub=!!published(),w=worksOf(ME),sent=ME.cats.some(function(c){return w[c]}),open=pub&&sent;
 document.body.classList.toggle('locked',!open);document.getElementById('stage').hidden=!pub;document.querySelectorAll('.actions button').forEach(function(b){b.disabled=!open});
 if(open){document.getElementById('lockNote').hidden=true;document.getElementById('cH').textContent='готов к оформлению в рамку.';document.getElementById('cP').textContent='Можно скачать и распечатать. Формат A4, альбомная ориентация.'}
 else if(pub)document.getElementById('cL').textContent='Сертификат выдаётся тем, кто отправил хотя бы одну работу, а вашей работы мы не нашли.'})();
 </script>
-<script>(function(){var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}
+<script type="ep">(function(){var M=ME;
 setTimeout(function(){var cn=M&&M.cen;if(cn)document.querySelector('.name').textContent=cn;
-if(M&&M.cats&&M.cats.length){var c=M.cats.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
+if(M.cats.some(function(k){return M.works[k]})){var c=M.cats.filter(function(k){return M.works[k]}).map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
 if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
 </body>
 </html>

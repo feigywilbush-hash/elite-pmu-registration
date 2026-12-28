@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Submit work | Elite PMU</title>
-<script src="../assets/a11y.en.js?v=3"></script>
+<script src="../assets/a11y.en.js?v=4"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .slot .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
 .slot .lab{gap:8px;flex-wrap:wrap}.slot .drop{padding:10px;gap:3px;line-height:1.4}.smp{position:relative;display:block;width:min(200px,66%);aspect-ratio:4/3;flex:none;border-radius:8px;overflow:hidden;margin-bottom:6px;box-shadow:0 0 0 1px var(--line-gd)}.drop .smp img{width:100%;height:100%;object-fit:cover;display:block}.smp small{position:absolute;bottom:5px;inset-inline-start:5px;font-size:11px;line-height:1.5;padding:0 8px;border-radius:var(--pill);background:rgba(6,11,26,.82);color:#fff}.smp .pl{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(6,11,26,.75)}.smp .pl::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:7px solid transparent;border-left:11px solid #fff;border-right:0;translate:1px 0}
-.slot:nth-last-child(-n+2){grid-column:span 2}.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:230px}
+.slot:nth-last-child(-n+2){grid-column:span 2}.slot .drop{aspect-ratio:auto;min-height:250px}.slot:nth-last-child(-n+2) .drop{min-height:250px}
 .drop .vn{display:none}.drop.vid.has .vn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:absolute;inset:0;padding:16px;background:#0B1530;color:#fff;font-size:14px;overflow-wrap:anywhere}
 .lrow .num{font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold-hi)}.lrow .ic svg{width:26px;height:26px}
 .slot .lab span{font-weight:400;color:var(--mute-dk);font-size:13px}
@@ -39,7 +39,7 @@
 .sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
 .work-top{margin-top:20px}
 @media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:980px){.slot:nth-last-child(-n+2){grid-column:auto}.slot:nth-last-child(-n+2) .drop{aspect-ratio:4/3;height:auto}}
+@media (max-width:980px){.slot:nth-last-child(-n+2){grid-column:auto}}
 @media (max-width:760px){.slot{display:flex;flex-direction:column}.slot .lab{flex:1;flex-direction:column;justify-content:flex-end;gap:0}.slot .drop,.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:auto;min-height:150px}.smp{width:min(130px,86%)}.sub-bar .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="../assets/ltr.css?v=6">
@@ -49,7 +49,7 @@
 <section class="ph-sec wrap">
   <div class="ph-row">
     <div>
-      <span class="kicker">Submit work · <span data-ser>EP-27-0148</span></span>
+      <span class="kicker">Submit work · <span data-ser></span></span>
       <h1 class="rv">Your work, <span class="gd">perfectly framed.</span></h1>
       <p class="lead rv" style="--d:.08s">Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
     </div>
@@ -58,7 +58,7 @@
 </section>
 
 <section class="wrap sec-gap stack" style="gap:24px">
-  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Submission is not open yet: your payment is awaiting approval.</b><br>Once the competition manager approves the payment, we will email you and the submission form will open here. In the meantime you can go over the guidelines and examples.</div></div>
+  <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Submission is not open yet: your payment is awaiting approval.</b><br>Once the competition manager approves the payment, the submission form will open here. Meanwhile you can go over the guidelines and examples.</div></div>
 
   <div class="grid-side" id="guide">
     <div class="panel rv">
@@ -98,20 +98,17 @@
   </div>
 
   <div id="work" class="work-top">
-    <div class="tabs cat-tabs" role="tablist" aria-label="Choose a category" id="catTabs">
-      <button role="tab" aria-selected="false" data-c="lips">Lip Blush <span class="n">✓</span></button>
-      <button role="tab" aria-selected="true" data-c="liner">Smoky Eyeliner <span class="n">Send back</span></button>
-      <button role="tab" aria-selected="false" data-c="powder">Powder Brows</button>
+    <div class="tabs cat-tabs" role="group" aria-label="Choose a category" id="catTabs">
     </div>
   </div>
 
-  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>The competition team reopened this submission for correction.</b><br><span id="fixTxt">The "after" photo in daylight is missing.</span> Replace the photos that need it and send again.</div></div>
+  <div class="note rv" id="fixNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>The competition team reopened this submission for correction.</b><br><span id="fixTxt"></span> Replace the photos that need it and send again.</div></div>
 
   <form class="panel gold rv" onsubmit="return false" id="upForm">
-    <div class="panel-hd"><div><h2 id="catTitle">Smoky Eyeliner · Junior</h2><p>JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. Video up to 30 seconds.</p></div><span class="badge warn" id="catBadge">Reopened for correction</span></div>
+    <div class="panel-hd"><div><h2 id="catTitle"></h2><p>JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. MP4 or MOV video, up to 30 seconds and 50MB.</p></div><span class="badge" id="catBadge"></span></div>
     <div class="slots">
       <div class="slot"><div class="lab"><b>Before · full face</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · full face"><span class="smp"><img src="../img/shot-1.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
-      <div class="slot"><div class="lab"><b>After · full face</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · full face"><span class="smp"><img src="../img/shot-2.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose<span class="tag" style="background:rgba(242,184,75,.9);color:#2A1A00;top:8px;bottom:auto;inset-inline-end:8px">Replace</span></label></div>
+      <div class="slot"><div class="lab"><b>After · full face</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · full face"><span class="smp"><img src="../img/shot-2.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
       <div class="slot"><div class="lab"><b>Before · close-up</b><span>Sitting, with a lens</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · close-up"><span class="smp"><img src="../img/shot-3.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
       <div class="slot"><div class="lab"><b>After · close-up</b><span>Sitting, with a lens</span></div><label class="drop"><input type="file" accept="image/*" aria-label="After · close-up"><span class="smp"><img src="../img/shot-4.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
       <div class="slot"><div class="lab"><b>Before · right side</b><span>Sitting</span></div><label class="drop"><input type="file" accept="image/*" aria-label="Before · right side"><span class="smp"><img src="../img/shot-5.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
@@ -129,35 +126,49 @@
     <label class="check" style="margin-top:18px"><input type="checkbox" id="decl"> <span>I confirm that I did this work myself, that the photos have not been edited or filtered, and that I have the client's permission to use them.</span></label>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="decl2"> <span>I allow the competition to publish the photos and the video online, and I undertake not to publish them myself before the results are published.</span></label>
     <div class="sub-bar">
-      <div class="prog"><span id="progT">Files: 0 of 10</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
-      <div class="row"><button class="btn btn-line" data-toast="Draft saved">Save draft</button><button class="btn btn-gold" id="submitBtn">Send for review <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="prog"><span id="progT" role="status">Files: 0 of 10</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
+      <div class="row"><button class="btn btn-gold" id="submitBtn">Send for review <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </form>
 </section>
 </main>
-<script src="../assets/app.en.js?v=14"></script>
-<script>
+<script src="../assets/db.en.js?v=2"></script>
+<script type="ep" src="../assets/app.en.js?v=17"></script>
+<script type="ep">
 (function(){var f=document.getElementById('upForm');
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Files: '+n+' of 10';document.getElementById('progB').style.width=n*10+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
-document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('Missing files: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Please confirm both declarations');return}if(REAL){var ph=[].map.call(f.querySelectorAll('.drop.has img.prev'),function(im){try{var cv=document.createElement('canvas'),z=300;cv.width=z;cv.height=Math.round(z*1.25);var g=cv.getContext('2d'),r=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight);g.drawImage(im,(cv.width-im.naturalWidth*r)/2,(cv.height-im.naturalHeight*r)/2,im.naturalWidth*r,im.naturalHeight*r);return cv.toDataURL('image/jpeg',.8)}catch(e){return ''}}),th=ph[3];W['_'+CUR]=ph;W['v_'+CUR]=f.querySelector('.vid bdi').textContent;REG.wst[CUR]='review';putReg({ser:M.ser,wst:REG.wst});W[CUR]=th||1;try{localStorage.setItem('ep_works',JSON.stringify(W))}catch(e){delete W['_'+CUR];localStorage.setItem('ep_works',JSON.stringify(W))}toast('Your work was sent for review');setTimeout(function(){location.href='account.html'},1200);return}toast('Your work was sent for review')});
-var CUR,REAL=false,W={};var T={lips:['Lip Blush · Junior','ok','Approved','real-lips'],liner:['Smoky Eyeliner · Junior','warn','Reopened for correction','real-liner'],powder:['Powder Brows · Junior','idle','Not submitted yet',''],micro:['Microblading · Junior','idle','Not submitted yet',''],hyper:['Machine Hairstrokes · Junior','idle','Not submitted yet','']};
-var M;try{M=JSON.parse(localStorage.getItem('ep_reg')||'null')}catch(e){}var NM=CAT;
-var REAL=!!(M&&M.cats&&M.cats.length),W={};try{W=JSON.parse(localStorage.getItem('ep_works')||'{}')}catch(e){}
-var REG=REAL?regs().filter(function(r){return r.ser===M.ser})[0]||{}:{};REG.wst=REG.wst||{};function sent(k){return W[k]&&REG.wst[k]!=='fix'}
-if(REAL){Object.keys(T).forEach(function(k){var lv=LVL[M.lv]||LVL.junior;T[k]=W[k]?REG.wst[k]==='fix'?[NM[k]+' · '+lv,'warn','Reopened for correction','']:REG.wst[k]==='approved'?[NM[k]+' · '+lv,'ok','Approved','']:[NM[k]+' · '+lv,'gold','Awaiting review','']:[NM[k]+' · '+lv,'idle','Not submitted yet','']});var tb=document.getElementById('catTabs'),keys=M.cats;tb.innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-c="'+k+'">'+NM[k]+(sent(k)?' <span class="n">Sent</span>':'')+'</button>'}).join('');}
-function setCat(c){var t=T[c];document.getElementById('catTitle').textContent=t[0];var b=document.getElementById('catBadge');b.className='badge '+t[1];b.textContent=t[2];var fx=REAL&&REG.wst[c]==='fix';document.getElementById('fixNote').hidden=REAL?!fx:c!=='liner';if(fx)document.getElementById('fixTxt').textContent=(REG.wnote||{})[c]||'';CUR=c;
- document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.c===c)});
- f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var p=z.querySelector('img.prev');var tag=z.querySelector('.tag');if(tag)tag.style.display=!REAL&&c==='liner'?'':'none';
-  if(!t[3]||(i!==2&&i!==3)){if(p)p.remove();z.classList.remove('has')}else{if(!p){p=document.createElement('img');p.className='prev';p.alt='';z.appendChild(p)}p.src='../img/'+t[3]+'.webp?v=21';z.classList.add('has')}});
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('Missing files: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Please confirm both declarations');return}sendWork()});
+var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.drop:not(.vid)')),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
+function status(k){return W[k]?M.wst[k]:'none'}
+var CLOSED=RESULTS||Date.now()>=new Date('2027-03-01T00:00+02:00');
+function sent(k){var s=status(k);return s==='review'||s==='approved'||RESULTS||CLOSED&&s!=='fix'}
+
+function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){if(x!==btn)x.disabled=true});btn.setAttribute('aria-disabled','true');
+ function step(){btn.textContent='Uploading files: '+(++n)+' of 10'}
+ zones.reduce(function(p,z,i){return p.then(function(){step();var im=z.querySelector('img.prev'),file=z.querySelector('input').files[0];if(!file){paths[i]=old.photos[i];return}
+  var name=c+'-'+t+'-'+(i+1)+'.jpg';return DB.shrink(im,2600).then(function(b){return DB.upload('works',name,b)}).then(function(q){paths[i]=q;return DB.shrink(im,480)}).then(function(b){return DB.upload('works',name+'.s.jpg',b)})})},Promise.resolve())
+ .then(function(){step();return vf?DB.scrub(vf).then(function(b){return DB.upload('works',c+'-'+t+'.'+{'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'}[vf.type],b)}):old.video})
+ .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim()})})
+ .then(function(){toast('Your work was sent for review');setTimeout(function(){location.href='account.html'},1200)},function(e){busy=false;btn.removeAttribute('aria-disabled');f.querySelectorAll('input,button').forEach(function(x){x.disabled=false});btn.innerHTML=label;btn.focus();toast(e.message==='closed'?'Submissions are closed':e.message==='unreadable photo'?'We could not read photo '+n+'. Please upload a JPG or PNG':'The submission failed. Please check your connection and try again')})}
+addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
+var ST={none:['idle','Not submitted yet'],review:['gold','Awaiting review'],fix:['warn','Reopened for correction'],approved:['ok','Approved']};
+document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">Sent</span>':'')+'</button>'}).join('');
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lv];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · submissions closed':'');
+ document.getElementById('fixNote').hidden=!fx;document.getElementById('fixTxt').textContent=fx?M.wnote[c]:'';
+ document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
  
- var ps=W['_'+c]||[],vd=f.querySelector('.vid'),vn=REAL&&W['v_'+c]||'';vd.classList.toggle('has',!!vn);vd.querySelector('bdi').textContent=vn;
- if(REAL&&W[c]&&ps.length===9)f.querySelectorAll('.drop:not(.vid)').forEach(function(z,i){var u=ps[i];if(typeof u!=='string'||u.indexOf('data:image/')!==0)return;var p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p);z.classList.add('has')});
- f.querySelectorAll('input,button').forEach(function(x){x.disabled=REAL?!!sent(c):c==='lips'});prog()}
-document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setCat(b.dataset.c)});
-if(REAL&&M.pay&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}
-addEventListener('storage',function(e){if(e.key==='ep_reg')location.reload()});
-var q=new URLSearchParams(location.search).get('cat'),first=document.querySelector('#catTabs button');setCat(T[q]&&document.querySelector('#catTabs [data-c='+q+']')?q:(document.querySelector('#catTabs [data-c=liner]')?'liner':first.dataset.c));})();
+ var ps=W['_'+c]||[],vn=W['v_'+c]||'';
+ zones.forEach(function(z,i){z.querySelector('input').value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.toggle('has',!!ps[i]);if(!ps[i])return;p=document.createElement('img');p.className='prev';p.alt='';p.src=ps[i];z.appendChild(p)});
+ vid.querySelector('input').value='';vid.classList.toggle('has',!!vn);vid.querySelector('bdi').textContent=vn;
+ document.getElementById('tech').value=row.technique||'';document.getElementById('pig').value=row.pigment||'';
+ f.querySelectorAll('input,button').forEach(function(x){x.disabled=sent(c)});prog()}
+document.getElementById('catTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||busy||b.dataset.c===CUR)return;
+ 
+ if([].some.call(f.querySelectorAll('.drop input'),function(i){return i.files.length})&&!b.dataset.sure){b.dataset.sure=1;setTimeout(function(){delete b.dataset.sure},6000);toast('The files you chose were not sent and will be cleared. Press again to switch');return}
+ delete b.dataset.sure;setCat(b.dataset.c)});
+if(!CLOSED&&M.pay.s==='pending'){document.getElementById('payNote').hidden=false;f.style.display='none';document.getElementById('work').style.display=document.getElementById('toForm').style.display='none'}
+var q=new URLSearchParams(location.search).get('cat');setCat(M.cats.indexOf(q)>-1?q:M.cats.filter(function(k){return !sent(k)})[0]||M.cats[0]);})();
 </script>
 </body>
 </html>

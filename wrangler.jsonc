@@ -2,5 +2,6 @@
   // Cloudflare serves option-3/ as the site root.
   "name": "elite-pmu",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./option-3" }
+  "assets": { "directory": "./option-3" },
+  "previews": {}
 }

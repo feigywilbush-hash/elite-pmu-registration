@@ -106,7 +106,7 @@ sh.innerHTML='<style>'
 +'</style>'
 +'<div class="veil" hidden></div><div class="line" hidden></div>'
 +'<button type="button" class="fab" aria-label="Open accessibility menu" aria-haspopup="dialog" aria-expanded="false" title="Accessibility">'+MAN+'</button>'
-+'<div class="panel" role="dialog" aria-labelledby="ax-t" lang="he" hidden><div class="top">'+MAN+'<h2 id="ax-t" tabindex="-1">Accessibility</h2><button type="button" class="x" aria-label="Close accessibility menu">'+svg(I.close)+'</button></div>'
++'<div class="panel" role="dialog" aria-labelledby="ax-t" lang="en" hidden><div class="top">'+MAN+'<h2 id="ax-t" tabindex="-1">Accessibility</h2><button type="button" class="x" aria-label="Close accessibility menu">'+svg(I.close)+'</button></div>'
 +'<div class="body main"><h3>'+GROUPS[0][0]+'</h3><div class="size" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-s="1" aria-label="Increase text size">+</button><b aria-live="polite"></b><button type="button" data-s="-1" aria-label="Decrease text size">−</button></div>'
 +GROUPS.map(function(g,i){return (i?'<h3>'+g[0]+'</h3>':'')+'<div class="grid" role="group" aria-label="'+g[0]+'">'+g[1].map(function(t){return '<button type="button" class="t" data-k="'+t[0]+'"'+(t[0]==='map'?'':' aria-pressed="false"')+'>'+svg(I[t[0]])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'}).join('')
 +'</div><div class="body map" hidden><button type="button" class="back">'+svg(I.chev)+'Back to settings</button><nav aria-label="Page structure"></nav></div>'

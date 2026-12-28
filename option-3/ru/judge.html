@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Работы для оценки | Elite PMU</title>
-<script src="../assets/a11y.ru.js?v=3"></script>
+<script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=7">
+<link rel="stylesheet" href="../assets/app.css?v=8">
 <style>
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
 .piece{display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease)}
@@ -52,16 +52,17 @@
   </div>
 
   <div class="toolbar">
-    <div class="tabs" role="tablist" id="catT">
+    <div class="tabs" role="group" aria-label="Категория" id="catT">
     </div>
-    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="Фильтр по статусу" id="st"><option value="all">Все работы</option><option value="todo">Ожидают оценки</option><option value="done">Оценено</option></select><select class="select" style="height:46px;width:auto" aria-label="Уровень" id="lv"><option value="all">Все уровни</option><option value="junior">Юниор</option><option value="master">Мастер</option></select><select class="select" style="height:46px;width:auto" aria-label="Просмотр от имени судьи" id="who"></select></div>
+    <div class="seg"><select class="select" style="height:46px;width:auto" aria-label="Фильтр по статусу" id="st"><option value="all">Все работы</option><option value="todo">Ожидают оценки</option><option value="done">Оценено</option></select><select class="select" style="height:46px;width:auto" aria-label="Уровень" id="lv"><option value="all">Все уровни</option><option value="junior">Юниор</option><option value="master">Мастер</option></select></div>
   </div>
   <div class="gallery" id="gal"></div>
 </section>
 </main>
-<script src="../assets/app.ru.js?v=14"></script>
-<script src="../assets/scores.ru.js?v=1"></script>
-<script>
+<script src="../assets/db.ru.js?v=2"></script>
+<script type="ep" src="../assets/app.ru.js?v=17"></script>
+<script type="ep" src="../assets/scores.ru.js?v=3"></script>
+<script type="ep">
 
 (function(){function $(i){return document.getElementById(i)}
 var my=JUDGE?JUDGE.cats:[],jid=JUDGE?JUDGE.id:0,L=ALL.filter(function(w){return my.indexOf(w.c)>-1});
@@ -69,13 +70,10 @@ var done=0,tot=0;L.forEach(function(w){var s=scoreOf(w,jid);if(s!==null){done++;
 $('jDone').textContent=done+'/'+L.length;$('jBar').style.width=(L.length?done/L.length*100:0)+'%';$('jLeft').textContent=L.length-done;$('jAvg').textContent=done?(tot/done).toFixed(1):'–';
 $('mine').innerHTML=my.length?'<b>Ваши категории:</b>'+my.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join(''):'';
 tabs($('catT'),[['all','Все',L.length]].concat(CATS.filter(function(c){return my.indexOf(c)>-1}).map(function(c){return [c,CAT[c],L.filter(function(w){return w.c===c}).length]})),'all');
-
-judges().forEach(function(j){$('who').add(new Option('Просмотр: '+j.name,j.id,false,j.id===jid))});$('who').hidden=judges().length<2;
-$('who').addEventListener('change',function(){localStorage.setItem('ep_judge',this.value);location.reload()});
 function draw(){var cat=picked($('catT')),st=$('st').value,lv=$('lv').value;
  var X=L.filter(function(w){return (cat==='all'||w.c===cat)&&(lv==='all'||w.l===lv)&&(st==='all'||(st==='done')===(scoreOf(w,jid)!==null))});
  $('gal').innerHTML=X.map(function(w){var s=scoreOf(w,jid);
-  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'Работа '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">Оценить →</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!JUDGE?'Судьи ещё не добавлены. Их добавляют в разделе менеджера, вкладка "Судьи".':!L.length?'Сейчас нет работ для оценки в ваших категориях. Они появятся здесь после одобрения менеджером чемпионата.':'По этому фильтру работ нет.')+'</p>'}
+  return '<a class="piece'+(s!==null?' done':'')+'" href="judge-score.html?w='+encodeURIComponent(w.k)+'"><div class="frame"><div class="mat">'+pic(w.p,'Работа '+w.id)+'</div></div><div class="placard"><div><b>'+w.id+'</b><span>'+CAT[w.c]+' · '+LVL[w.l]+'</span></div>'+(s!==null?'<span class="sc">'+s+'</span>':'<span class="pend">Оценить →</span>')+'</div></a>'}).join('')||'<p class="muted" style="grid-column:1/-1">'+(!L.length?'Сейчас нет работ для оценки в ваших категориях. Они появятся здесь после одобрения менеджером чемпионата.':'По этому фильтру работ нет.')+'</p>'}
 onTab($('catT'),draw);$('st').addEventListener('change',draw);$('lv').addEventListener('change',draw);draw()})();
 </script>
 </body>

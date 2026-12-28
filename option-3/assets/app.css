@@ -223,7 +223,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;line-height:1.6;re
 .stat.hl .v{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* dropzone */
-.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;aspect-ratio:4/3;border-radius:12px;padding:16px;background:rgba(6,11,26,.4);border:1.5px dashed rgba(243,223,168,.4);color:var(--mute-dk);font-size:14px;cursor:pointer;transition:.25s;overflow:hidden}
+.drop{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;aspect-ratio:4/3;border-radius:12px;padding:16px;background:rgba(6,11,26,.4);border:1.5px dashed rgba(243,223,168,.4);color:var(--mute-dk);font-size:14px;cursor:pointer;transition:.25s;overflow:hidden}
 .drop:hover,.drop.over{border-color:var(--gold);background:rgba(217,182,110,.06);color:#fff}
 .drop svg{width:30px;height:30px;color:var(--gold-hi)}
 .drop b{color:#fff;font-size:15px}
@@ -348,3 +348,18 @@ body[data-hdr-mini] .hdr .lang{display:flex!important}
 /* Bit brand colors (Aqua, Spray, Cyprus) */
 .btn-bit{background:#18FFFF;color:#00353B;box-shadow:0 14px 30px -14px rgba(24,255,255,.55)}
 .btn-bit:hover{background:#80DEEA}
+
+/* accessibility: visible focus, hidden layers out of the Tab order, messages under fields */
+.drop:focus-within{outline:3px solid var(--gold-hi);outline-offset:3px}
+.input.err,.select.err{box-shadow:inset 0 0 0 2px #e7837a!important}
+.input.err:focus{outline:2px solid var(--gold-hi);outline-offset:2px}
+.check input.err{outline:2px solid #e7837a;outline-offset:3px}
+.ferr{display:block;font-size:13px;color:#ffb3ac;margin-top:2px}
+.drawer:not(.on),.modal:not(.on){visibility:hidden;transition:transform .5s var(--ease),opacity .3s,visibility 0s .5s}
+@media (max-width:980px){.hdr:not(.open) nav.main{visibility:hidden}}
+.input::placeholder{color:rgba(163,173,194,.86)}
+.tabs [aria-selected=true],.tabs [aria-pressed=true],.tabs [aria-current]{background:linear-gradient(135deg,#F6E4B1,#D9B66E);color:var(--ink)}
+.cp,.lnk,.foot a,.lang a{min-height:24px;display:inline-flex;align-items:center}
+button.who{color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer}
+@media (max-width:360px){.stat{padding:16px 12px}.stat .v{font-size:28px}.ph-sec h1{font-size:32px;overflow-wrap:anywhere}.opt .t,.panel h2,.works h3{overflow-wrap:anywhere}}
+.tbl-wrap{position:relative}
