@@ -275,21 +275,9 @@
   "We work to make it easy for everyone, including people with disabilities, to register, submit work and follow the competition.",
   "Мы стремимся к тому, чтобы каждая участница, включая людей с инвалидностью, могла легко зарегистрироваться, отправить работу и следить за ходом чемпионата."
  ],
- "עודכן לאחרונה:": [
-  "Last updated:",
-  "Последнее обновление:"
- ],
  "[תאריך]": [
   "[date]",
   "[дата]"
- ],
- "טיוטה לעיון.": [
-  "Draft for review.",
-  "Черновик для ознакомления."
- ],
- "הנוסח נכתב כבסיס עבודה ויש לאשר אותו מול עורכת דין לפני עלייה לאוויר. השדות בזהב ממתינים לפרטים.": [
-  "This text is a working draft and must be approved by a lawyer before the site goes live. The fields in gold are awaiting details.",
-  "Текст подготовлен как рабочая основа и должен быть согласован с юристом до запуска сайта. Поля, выделенные золотым, ожидают заполнения."
  ],
  "תוכן העניינים": [
   "Contents",
@@ -310,14 +298,6 @@
  "דפדפנים נתמכים": [
   "Supported browsers",
   "Поддерживаемые браузеры"
- ],
- "רכזת הנגישות": [
-  "Accessibility coordinator",
-  "Координатор по доступности"
- ],
- "האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג-2013, ולתקן הישראלי ת\"י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.": [
-  "The site was made accessible in accordance with the Israeli Equal Rights for Persons with Disabilities Regulations (Service Accessibility Adjustments), 5773-2013, and Israeli Standard SI 5568, which is based on the WCAG 2.0 guidelines at level AA.",
-  "Сайт адаптирован в соответствии с израильскими Правилами о равных правах людей с инвалидностью (адаптация доступности услуг) 2013 года и израильским стандартом SI 5568, основанным на рекомендациях WCAG 2.0 уровня AA."
  ],
  "ניווט מלא במקלדת וסימון ברור של הרכיב שבפוקוס.": [
   "Full keyboard navigation with a clear indication of the focused element.",
@@ -359,10 +339,6 @@
   "Some of the images uploaded by contestants may not include a full text description.",
   "Некоторые изображения, загруженные участницами, могут не иметь полного текстового описания."
  ],
- "[מגבלות נוספות לאחר בדיקה]": [
-  "[further limitations after review]",
-  "[другие ограничения после проверки]"
- ],
  "האתר נבדק בגרסאות העדכניות של Chrome, Safari, Edge ו-Firefox, במחשב ובמובייל.": [
   "The site was tested in the latest versions of Chrome, Safari, Edge and Firefox, on desktop and mobile.",
   "Сайт проверен в актуальных версиях Chrome, Safari, Edge и Firefox на компьютере и мобильных устройствах."
@@ -370,14 +346,6 @@
  "נתקלת בבעיה? נשמח לעזור ולתקן.": [
   "Ran into a problem? We will be happy to help and fix it.",
   "Столкнулись с проблемой? Мы с радостью поможем и всё исправим."
- ],
- "שם:": [
-  "Name:",
-  "Имя:"
- ],
- "[שם רכזת הנגישות]": [
-  "[accessibility coordinator name]",
-  "[имя координатора по доступности]"
  ],
  "טלפון:": [
   "Phone:",
@@ -1147,10 +1115,6 @@
   "Who can take part?",
   "Кто может принять участие?"
  ],
- "התחרות פתוחה למאפרות ולמקצועניות איפור קבוע מכל העולם, גם בתחילת הדרך וגם עם שנים של ניסיון. בהרשמה בוחרים רמה, ג'וניור או מאסטר, לפי הניסיון שלך. [תנאי זכאות]": [
-  "The competition is open to makeup artists and permanent makeup professionals from all over the world, both beginners and those with years of experience. When registering you choose a level, Junior or Master, according to your experience. [eligibility terms]",
-  "Чемпионат открыт для специалистов по перманентному макияжу со всего мира, независимо от уровня профессионального опыта.<br><br>Участники соревнуются в двух уровнях:<br>Юниор — опыт работы до 3 лет.<br>Мастер — опыт работы более 3 лет.<br><br>При регистрации необходимо выбрать категорию и уровень, соответствующий вашему профессиональному опыту."
- ],
  "איך מתבצע השיפוט?": [
   "How does the judging work?",
   "Как проходит судейство?"
@@ -1170,10 +1134,6 @@
  "מתי ואיך מעלים את העבודה?": [
   "When and how do I upload my work?",
   "Когда и как загрузить конкурсную работу?"
- ],
- "אחרי התשלום נפתח לך אזור אישי. שם מעלים את התמונות לפי הנחיות ההגשה של כל קטגוריה, עד מועד ההגשה. [מועדי ההגשה]": [
-  "After payment, your personal area opens. That is where you upload the photos, following the submission guidelines for each category, until the submission deadline. [submission dates]",
-  "После оплаты участия вы получите доступ к личному кабинету, где сможете загрузить фотографии конкурсной работы в соответствии с требованиями выбранной категории.<br><br>Работы принимаются до окончания установленного срока подачи заявок."
  ],
  "הבמה מחכה": [
   "The stage is waiting",
@@ -1579,10 +1539,6 @@
   "Your rights",
   "Ваши права"
  ],
- "עוגיות": [
-  "Cookies",
-  "Файлы cookie"
- ],
  "יצירת קשר": [
   "Contact",
   "Контакты"
@@ -1594,30 +1550,6 @@
  "[שם הישות המשפטית]": [
   "[legal entity name]",
   "[название юридического лица]"
- ],
- "(\"אנחנו\"), מארגנת תחרות Elite PMU.": [
-  "(\"we\"), the organizer of the Elite PMU competition.",
-  "(«мы»), организатор чемпионата Elite PMU."
- ],
- "פרטי תשלום: מעובדים ישירות אצל": [
-  "Payment details: processed directly by",
-  "Платёжные данные: обрабатываются напрямую через"
- ],
- "[ספק הסליקה]": [
-  "[payment provider]",
-  "[платёжный провайдер]"
- ],
- ". אנחנו לא שומרים את מספר הכרטיס.": [
-  ". We do not store your card number.",
-  ". Мы не храним номер карты."
- ],
- "העבודות שהעלית: תמונות והערות טכניות.": [
-  "The works you uploaded: photos and technical notes.",
-  "Загруженные вами работы: фотографии и технические примечания."
- ],
- "מידע טכני: כתובת IP, סוג דפדפן ועוגיות הכרחיות.": [
-  "Technical information: IP address, browser type and essential cookies.",
-  "Технические данные: IP-адрес, тип браузера и необходимые файлы cookie."
  ],
  "ניהול ההרשמה, התשלום והאזור האישי.": [
   "Managing registration, payment and the personal area.",
@@ -1634,46 +1566,6 @@
  "שליחת עדכונים על התחרות. דיוור שיווקי רק בהסכמה.": [
   "Sending updates about the competition. Marketing emails only with consent.",
   "Отправка новостей о чемпионате. Рекламные рассылки только с вашего согласия."
- ],
- "השופטות רואות את התמונות ואת המספר הסידורי בלבד. הפרטים האישיים גלויים רק לצוות הניהול. אנחנו משתפים מידע רק עם ספקים שנדרשים להפעלת האתר:": [
-  "The judges see only the photos and the serial number. Personal details are visible only to the management team. We share information only with providers needed to run the site:",
-  "Судьи видят только фотографии и порядковый номер. Личные данные доступны только команде управления. Мы передаём данные только поставщикам, необходимым для работы сайта:"
- ],
- "[אחסון]": [
-  "[hosting]",
-  "[хостинг]"
- ],
- "[סליקה]": [
-  "[payments]",
-  "[платежи]"
- ],
- "[שירות מיילים]": [
-  "[email service]",
-  "[почтовый сервис]"
- ],
- "המידע נשמר בשרתים מאובטחים ובהצפנה. נשמור את המידע למשך": [
-  "The information is kept on secure, encrypted servers. We will keep it for",
-  "Данные хранятся на защищённых серверах в зашифрованном виде. Мы храним их в течение"
- ],
- "[תקופה]": [
-  "[period]",
-  "[срок]"
- ],
- "מסיום התחרות, ואז נמחק אותו, למעט מה שנדרש לפי חוק.": [
-  "after the competition ends and then delete it, except where the law requires otherwise.",
-  "после окончания чемпионата, а затем удаляем, кроме случаев, предусмотренных законом."
- ],
- "את רשאית לעיין במידע עלייך, לתקן אותו או לבקש למחוק אותו, לפי חוק הגנת הפרטיות. אפשר לעדכן את רוב הפרטים ישירות באזור האישי.": [
-  "You may review the information about you, correct it or ask for it to be deleted, under the Israeli Protection of Privacy Law. Most details can be updated directly in the personal area.",
-  "Вы можете ознакомиться со своими данными, исправить их или попросить удалить в соответствии с израильским Законом о защите частной жизни. Большинство данных можно обновить прямо в личном кабинете."
- ],
- "האתר משתמש בעוגיות הכרחיות להתחברות ולתפעול.": [
-  "The site uses cookies that are essential for signing in and for operation.",
-  "Сайт использует файлы cookie, необходимые для входа и работы."
- ],
- "[עוגיות סטטיסטיקה, אם יהיו]": [
-  "[analytics cookies, if any]",
-  "[аналитические cookie, если будут]"
  ],
  "בכל שאלה על פרטיות:": [
   "For any privacy question:",
@@ -1895,10 +1787,6 @@
   "Your registration is saved immediately. Submitting works opens after we confirm the transfer, within one business day.",
   "Регистрация сохраняется сразу. Отправка работ откроется после подтверждения перевода, в течение одного рабочего дня."
  ],
- "קראתי ואני מסכימה ל": [
-  "I have read and agree to the ",
-  "Я прочитала и принимаю "
- ],
  "תקנון התחרות": [
   "competition terms",
   "правила чемпионата"
@@ -2079,14 +1967,6 @@
   "Prizes and certificates",
   "Призы и сертификаты"
  ],
- "זכויות בתמונות": [
-  "Image rights",
-  "Права на фотографии"
- ],
- "אחריות ושינויים": [
-  "Liability and changes",
-  "Ответственность и изменения"
- ],
  "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי": [
   "The Elite PMU 2027 competition (\"the Competition\") is organized by",
   "Чемпионат Elite PMU 2027 («Чемпионат») организует"
@@ -2123,10 +2003,6 @@
   "The Organizer may request proof of years of experience.",
   "Организатор вправе запросить подтверждение стажа."
  ],
- "[תנאי זכאות נוספים]": [
-  "[further eligibility terms]",
-  "[дополнительные условия участия]"
- ],
  "ההרשמה נעשית באתר בלבד, ומושלמת עם התשלום. דמי ההשתתפות נקבעים לפי מספר הקטגוריות: קטגוריה אחת 500 ₪, שתי קטגוריות 800 ₪, שלוש קטגוריות 1,100 ₪, במחיר הרשמה מוקדמת עד 30.01.27. לאחר מכן: 800 ₪, 1,200 ₪ ו-1,600 ₪.": [
   "Registration is made on the site only and is completed upon payment. The participation fee depends on the number of categories: one category ₪500, two categories ₪800, three categories ₪1,100, at the early registration price until 30.01.27. After that: ₪800, ₪1,200 and ₪1,600.",
   "Регистрация проводится только на сайте и завершается после оплаты. Стоимость участия зависит от количества категорий: одна категория 500 ₪, две категории 800 ₪, три категории 1,100 ₪ по цене ранней регистрации до 30.01.27. После этой даты: 800 ₪, 1,200 ₪ и 1,600 ₪."
@@ -2134,22 +2010,6 @@
  "ההרשמה פתוחה עד 28.02.27.": [
   "Registration is open until 28.02.27.",
   "Регистрация открыта до 28.02.27."
- ],
- "משתתפת שמבטלת את השתתפותה לאחר ההרשמה תקבל החזר של 50% מדמי ההשתתפות.": [
-  "A participant who cancels her participation after registering will receive a refund of 50% of the participation fee.",
-  "Участница, отменившая участие после регистрации, получит возврат 50% стоимости участия."
- ],
- "העבודות מוגשות באזור האישי בלבד, עד": [
-  "Works are submitted in the personal area only, until",
-  "Работы отправляются только через личный кабинет до"
- ],
- "[מועד ההגשה]": [
-  "[submission deadline]",
-  "[срок приёма работ]"
- ],
- ", לפי הנחיות ההגשה המפורסמות באתר.": [
-  ", following the submission guidelines published on the site.",
-  ", согласно требованиям, опубликованным на сайте."
  ],
  "עבודה אחת לכל קטגוריה, של לקוחה אחת וטיפול אחד.": [
   "One work per category, of one client and one treatment.",
@@ -2167,21 +2027,9 @@
   "Judging is blind: every work receives a serial number, and the judges see only the work, with no identifying details.",
   "Судейство слепое: каждая работа получает порядковый номер, и судьи видят только работу, без опознавательных данных."
  ],
- "כל עבודה נבחנת לפי קריטריונים שנקבעו מראש לכל קטגוריה, בסולם של 1 עד 10 לכל קריטריון. הציון הסופי הוא ממוצע ציוני השופטות.": [
-  "Every work is assessed by criteria set in advance for each category, on a scale of 1 to 10 for each criterion. The final score is the average of the judges' scores.",
-  "Каждая работа оценивается по критериям, заранее установленным для каждой категории, по шкале от 1 до 10. Итоговый балл равен среднему баллу судей."
- ],
- "[שיטת שקלול ושובר שוויון]": [
-  "[weighting method and tie-breaker]",
-  "[метод расчёта и правило при равенстве баллов]"
- ],
  "החלטות השופטות סופיות.": [
   "The judges' decisions are final.",
   "Решения судей окончательны."
- ],
- "התוצאות יפורסמו בעמוד התוצאות הציבורי באתר עד": [
-  "The results will be published on the site's public results page by",
-  "Результаты будут опубликованы на публичной странице результатов до"
  ],
  "כל משתתפת בוחרת כיצד תופיע בתוצאות: בשם מלא, בכינוי או במספר סידורי בלבד. ניתן לשנות את הבחירה עד מועד הפרסום.": [
   "Each participant chooses how to appear in the results: by full name, by nickname or by serial number only. The choice can be changed until the publication date.",
@@ -2191,10 +2039,6 @@
   "The winners in each category and level will receive a trophy and a winner's certificate. All participants will receive a digital certificate of participation to print.",
   "Победительницы в каждой категории и на каждом уровне получат кубок и диплом. Все участницы получат цифровой сертификат участника для печати."
  ],
- "[פרטי הפרסים ומשלוח]": [
-  "[prize details and shipping]",
-  "[призы и доставка]"
- ],
  "המשתתפת מצהירה שהעבודה בוצעה על ידה ושיש בידה הסכמה של הלקוחה לשימוש בתמונות.": [
   "The participant declares that she carried out the work herself and that she has the client's consent to use the photos.",
   "Участница подтверждает, что выполнила работу сама и имеет согласие клиентки на использование фотографий."
@@ -2202,22 +2046,6 @@
  "המשתתפת מעניקה למארגנת רישיון להציג את העבודות הזוכות באתר וברשתות החברתיות של התחרות, עם הקרדיט שבחרה.": [
   "The participant grants the Organizer a license to display the winning works on the site and on the Competition's social networks, with the credit she chose.",
   "Участница предоставляет Организатору лицензию на показ победивших работ на сайте и в социальных сетях Чемпионата с выбранным ею указанием авторства."
- ],
- "[היקף הרישיון]": [
-  "[scope of the license]",
-  "[объём лицензии]"
- ],
- "המארגנת רשאית לעדכן את התקנון, את המועדים ואת הרכב השופטות, ותודיע על כך למשתתפות במייל.": [
-  "The Organizer may update the terms, the dates and the panel of judges, and will notify participants by email.",
-  "Организатор вправе изменять правила, сроки и состав судей и сообщит об этом участницам по эл. почте."
- ],
- "[סעיף הגבלת אחריות]": [
-  "[limitation of liability clause]",
-  "[пункт об ограничении ответственности]"
- ],
- "לשאלות על התקנון:": [
-  "For questions about the terms:",
-  "Вопросы о правилах:"
  ],
  "הגשת עבודה | Elite PMU": [
   "Submit work | Elite PMU",
@@ -3151,10 +2979,6 @@
   "Prohibited for judges",
   "Для судей действует запрет"
  ],
- "פרטי הרשמה: שם, אימייל, טלפון, כתובת למשלוח דואר, מדינה ושנות ניסיון.": [
-  "Registration details: name, email, phone, postal address, country and years of experience.",
-  "Регистрационные данные: имя, эл. почта, телефон, почтовый адрес, страна и стаж."
- ],
  "הסרטון גדול מדי. אפשר להעלות עד 50MB": [
   "The video is too large. The limit is 50MB",
   "Видео слишком большое. Можно загрузить до 50 МБ"
@@ -3462,5 +3286,321 @@
  "הקבצים שבחרת עוד לא נשלחו ויימחקו. למעבר לוחצים שוב": [
   "The files you chose were not sent and will be cleared. Press again to switch",
   "Выбранные файлы ещё не отправлены и будут удалены. Нажмите ещё раз, чтобы перейти"
+ ],
+ "אודות ויצירת קשר": [
+  "About and contact",
+  "О нас и контакты"
+ ],
+ "ביטול עסקה": [
+  "Cancel a purchase",
+  "Отмена покупки"
+ ],
+ "עודכן לאחרונה: 28.12.2026": [
+  "Last updated: 28.12.2026",
+  "Последнее обновление: 28.12.2026"
+ ],
+ "פנייה בנושא נגישות": [
+  "Accessibility enquiries",
+  "Обращения по доступности"
+ ],
+ "אנחנו פועלות להנגיש את האתר לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג-2013, והתקן הישראלי ת\"י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.": [
+  "We work to make the site accessible under the Israeli Equal Rights for Persons with Disabilities Regulations (Service Accessibility Adjustments), 2013, and Israeli Standard 5568, based on WCAG 2.0 level AA.",
+  "Мы стремимся обеспечить доступность сайта согласно израильским правилам о равных правах людей с инвалидностью (доступность услуг) 2013 года и израильскому стандарту 5568, основанному на WCAG 2.0 уровня AA."
+ ],
+ "אודות ויצירת קשר | Elite PMU": [
+  "About and contact | Elite PMU",
+  "О нас и контакты | Elite PMU"
+ ],
+ "נעים": [
+  "Nice to",
+  "Будем"
+ ],
+ "להכיר.": [
+  "meet you.",
+  "знакомы."
+ ],
+ "מי אנחנו, איך יוצרים איתנו קשר ואיך מבטלים הרשמה.": [
+  "Who we are, how to contact us and how to cancel a registration.",
+  "Кто мы, как с нами связаться и как отменить регистрацию."
+ ],
+ "אודות": [
+  "About",
+  "О нас"
+ ],
+ "פרטי העסק": [
+  "Business details",
+  "Данные компании"
+ ],
+ "Elite PMU היא תחרות בינלאומית מקוונת לאנשי מקצוע בתחום האיפור הקבוע, בחמש קטגוריות ובשתי רמות. המשתתפות מגישות את העבודות באתר, וצוות שופטות מדרג אותן בשיפוט עיוור.": [
+  "Elite PMU is an international online competition for permanent makeup professionals, with five categories and two levels. Contestants submit their works on the site, and a panel of judges ranks them blind.",
+  "Elite PMU: международный онлайн-конкурс для специалистов перманентного макияжа, пять категорий и два уровня. Участницы загружают работы на сайте, а судьи оценивают их анонимно."
+ ],
+ "באתר נמכר שירות אחד: השתתפות בתחרות. המחיר נקבע לפי מספר הקטגוריות ומפורט ב": [
+  "The site sells one service: participation in the competition. The price depends on the number of categories and is listed on the ",
+  "На сайте продаётся одна услуга: участие в конкурсе. Цена зависит от числа категорий и указана на "
+ ],
+ "עמוד הבית": [
+  "home page",
+  "главной странице"
+ ],
+ "שם העסק:": [
+  "Business name:",
+  "Название:"
+ ],
+ "ח.פ./ע.מ.:": [
+  "Company / business no.:",
+  "Регистрационный номер:"
+ ],
+ "כתובת:": [
+  "Address:",
+  "Адрес:"
+ ],
+ "[כתובת העסק]": [
+  "[business address]",
+  "[адрес компании]"
+ ],
+ "אפשר לבטל את ההרשמה תוך 14 ימים מיום ההרשמה או מיום קבלת אישור ההרשמה, לפי המאוחר, ובלבד שהביטול נעשה לפחות שני ימי עסקים לפני סגירת ההגשה ב-28.02.27. במקרה כזה יוחזר מלוא הסכום ששולם, בניכוי דמי ביטול של 5% או 100 ₪, לפי הנמוך.": [
+  "You can cancel your registration within 14 days of registering or of receiving the registration confirmation, whichever is later, provided the cancellation is made at least two business days before submissions close on 28.02.27. In that case the full amount paid is refunded, less a cancellation fee of 5% or ₪100, whichever is lower.",
+  "Регистрацию можно отменить в течение 14 дней со дня регистрации или получения её подтверждения, в зависимости от того, что позже, но не позднее чем за два рабочих дня до закрытия приёма работ 28.02.27. В этом случае возвращается вся уплаченная сумма за вычетом сбора 5% или 100 ₪, в зависимости от того, что меньше."
+ ],
+ "בביטול במועד מאוחר יותר יוחזרו 50% מדמי ההשתתפות.": [
+  "For later cancellations, 50% of the entry fee is refunded.",
+  "При более поздней отмене возвращается 50% взноса."
+ ],
+ "אם הביטול נובע מתקלה או מאי-אספקה מצד המארגנת, או אם התחרות מתבטלת, יוחזר מלוא הסכום ללא דמי ביטול.": [
+  "If the cancellation results from a fault or non-delivery by the organizer, or if the competition is cancelled, the full amount is refunded with no cancellation fee.",
+  "Если отмена вызвана ошибкой организатора или неоказанием услуги либо конкурс отменён, возвращается вся сумма без сбора."
+ ],
+ "ההחזר יינתן תוך 14 ימים מקבלת הודעת הביטול, באותו אמצעי תשלום ככל האפשר.": [
+  "Refunds are made within 14 days of receiving the cancellation notice, by the same payment method where possible.",
+  "Возврат производится в течение 14 дней после получения уведомления об отмене, по возможности тем же способом оплаты."
+ ],
+ "אין באמור כדי לגרוע מזכויות לפי חוק הגנת הצרכן, התשמ\"א-1981, ובכלל זה הזכות המורחבת לביטול של אנשים עם מוגבלות, בני 65 ומעלה ועולים חדשים.": [
+  "Nothing here limits rights under the Israeli Consumer Protection Law, 1981, including the extended cancellation right of people with disabilities, people aged 65 and over and new immigrants.",
+  "Это не ограничивает права по израильскому закону о защите потребителей 1981 года, включая расширенное право на отмену для людей с инвалидностью, людей от 65 лет и новых репатриантов."
+ ],
+ "איך מבטלים": [
+  "How to cancel",
+  "Как отменить"
+ ],
+ "בטלפון:": [
+  "By phone:",
+  "По телефону:"
+ ],
+ "במייל:": [
+  "By email:",
+  "По эл. почте:"
+ ],
+ "בדואר:": [
+  "By post:",
+  "По почте:"
+ ],
+ "כדי שנמצא את ההרשמה, כדאי לציין שם מלא, האימייל שאיתו נרשמת והמספר הסידורי.": [
+  "To help us find your registration, please give your full name, the email you registered with and your entry number.",
+  "Чтобы мы нашли вашу регистрацию, укажите полное имя, эл. почту, с которой вы регистрировались, и порядковый номер."
+ ],
+ "התחרות פתוחה למאפרות ולמקצועניות איפור קבוע מכל העולם, גם בתחילת הדרך וגם עם שנים של ניסיון. בהרשמה בוחרים רמה, ג'וניור או מאסטר, לפי הניסיון שלך. ההשתתפות מגיל 18 ומעלה.": [
+  "The competition is open to makeup artists and permanent makeup professionals from all over the world, both beginners and those with years of experience. When registering you choose a level, Junior or Master, according to your experience. Contestants must be 18 or over.",
+  "Конкурс открыт для визажистов и специалистов перманентного макияжа со всего мира, как начинающих, так и с многолетним опытом. При регистрации вы выбираете уровень, Junior или Master, в соответствии с опытом. Участие с 18 лет."
+ ],
+ "אחרי התשלום נפתח לך אזור אישי. שם מעלים את התמונות לפי הנחיות ההגשה של כל קטגוריה, עד 28.02.27.": [
+  "After payment your personal area opens. There you upload the photos following the submission guidelines of each category, until 28.02.27.",
+  "После оплаты открывается личный кабинет. Там вы загружаете фотографии по правилам подачи для каждой категории, до 28.02.27."
+ ],
+ "עוגיות ואחסון בדפדפן": [
+  "Cookies and browser storage",
+  "Cookie и хранение в браузере"
+ ],
+ ", מכתובת": [
+  ", of",
+  ", адрес"
+ ],
+ "(\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
+  "(\"we\"), organizer of the Elite PMU competition and controller of the database.",
+  "(«мы»), организатор конкурса Elite PMU и владелец базы данных."
+ ],
+ "פרטי הרשמה: שם, אימייל, טלפון, כתובת למשלוח דואר, מדינה, שנות ניסיון ותמונה.": [
+  "Registration details: name, email, phone, postal address, country, years of experience and photo.",
+  "Данные регистрации: имя, эл. почта, телефон, почтовый адрес, страна, стаж и фотография."
+ ],
+ "פרטי תשלום: אמצעי התשלום, הסכום ואסמכתא אם העלית. פרטי כרטיס אשראי מוקלדים רק בעמוד של חברת הסליקה, ואנחנו לא מקבלים ולא שומרים אותם.": [
+  "Payment details: payment method, amount and a receipt if you uploaded one. Card details are entered only on the payment company's page; we neither receive nor store them.",
+  "Данные оплаты: способ, сумма и квитанция, если вы её загрузили. Данные карты вводятся только на странице платёжной компании, мы их не получаем и не храним."
+ ],
+ "העבודות שהעלית: תמונות, סרטון והערות טכניות.": [
+  "The works you uploaded: photos, video and technical notes.",
+  "Загруженные работы: фотографии, видео и технические заметки."
+ ],
+ "מידע טכני שנדרש להפעלת האתר, כמו כתובת IP וסוג דפדפן.": [
+  "Technical information needed to run the site, such as IP address and browser type.",
+  "Техническая информация, нужная для работы сайта, например IP-адрес и тип браузера."
+ ],
+ "אין חובה חוקית למסור את המידע, אבל בלי פרטי ההרשמה לא נוכל לצרף אותך לתחרות.": [
+  "You are not legally required to provide this information, but without the registration details we cannot enter you in the competition.",
+  "Закон не обязывает вас предоставлять эти данные, но без данных регистрации мы не сможем допустить вас к конкурсу."
+ ],
+ "משלוח גביעים ותעודות.": [
+  "Sending trophies and certificates.",
+  "Отправка кубков и сертификатов."
+ ],
+ "השופטות רואות את העבודות, את ההערות הטכניות ואת המספר הסידורי בלבד. הפרטים האישיים גלויים רק לצוות הניהול.": [
+  "The judges see only the works, the technical notes and the entry number. Personal details are visible only to the management team.",
+  "Судьи видят только работы, технические заметки и порядковый номер. Личные данные доступны только команде организаторов."
+ ],
+ "אנחנו לא מוכרים מידע. אנחנו משתפים אותו רק עם ספקים שנדרשים להפעלת התחרות: Cloudflare לאחסון האתר, Supabase לשמירת הנתונים והקבצים, חברת הסליקה בתשלום בכרטיס, וחברת המשלוחים בשליחת גביע.": [
+  "We do not sell information. We share it only with providers needed to run the competition: Cloudflare for hosting the site, Supabase for storing data and files, the payment company for card payments, and the delivery company when a trophy is sent.",
+  "Мы не продаём данные. Мы передаём их только поставщикам, нужным для проведения конкурса: Cloudflare для размещения сайта, Supabase для хранения данных и файлов, платёжной компании при оплате картой и службе доставки при отправке кубка."
+ ],
+ "חלק מהספקים שומרים מידע בשרתים מחוץ לישראל.": [
+  "Some of these providers store information on servers outside Israel.",
+  "Некоторые из них хранят данные на серверах за пределами Израиля."
+ ],
+ "התקשורת עם האתר מוצפנת, והגישה למידע מוגבלת לפי תפקיד. נשמור את המידע רק כל עוד הוא נדרש לניהול התחרות, לטיפול בפניות ולעמידה בחוק, ואז נמחק אותו.": [
+  "Communication with the site is encrypted, and access to information is limited by role. We keep the information only as long as needed to run the competition, handle enquiries and comply with the law, and then delete it.",
+  "Связь с сайтом зашифрована, доступ к данным ограничен по ролям. Мы храним данные только пока они нужны для проведения конкурса, работы с обращениями и соблюдения закона, а затем удаляем."
+ ],
+ "את רשאית לעיין במידע עלייך, לתקן אותו או לבקש למחוק אותו, לפי חוק הגנת הפרטיות, התשמ\"א-1981. אפשר לעדכן חלק מהפרטים ישירות באזור האישי, ולכל בקשה אחרת לפנות אלינו.": [
+  "You may view your information, correct it or ask for its deletion under the Israeli Privacy Protection Law, 1981. Some details can be updated directly in your personal area; for any other request, contact us.",
+  "Вы можете ознакомиться со своими данными, исправить их или попросить удалить согласно израильскому закону о защите частной жизни 1981 года. Часть данных можно изменить в личном кабинете, по остальным вопросам обращайтесь к нам."
+ ],
+ "האתר שומר בדפדפן רק מידע הכרחי: ההתחברות לאזור האישי והעדפות הנגישות. אין באתר עוגיות פרסום או מעקב.": [
+  "The site stores only essential information in your browser: your sign-in to the personal area and your accessibility preferences. There are no advertising or tracking cookies.",
+  "Сайт хранит в браузере только необходимое: вход в личный кабинет и настройки доступности. Рекламных и отслеживающих cookie нет."
+ ],
+ "המחיר סופי ובשקלים. האזור האישי נפתח מיד, והגשת העבודות אחרי אישור התשלום. אפשר לבטל תוך 14 ימים לפי מדיניות הביטולים.": [
+  "The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved. You can cancel within 14 days under the cancellation policy.",
+  "Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты. Отменить можно в течение 14 дней по правилам отмены."
+ ],
+ "אני בת 18 ומעלה, קראתי ואני מסכימה ל": [
+  "I am 18 or over, and I have read and agree to the ",
+  "Мне есть 18 лет, я прочитала и принимаю "
+ ],
+ ", ל": [
+  ", the ",
+  ", "
+ ],
+ "מדיניות הביטולים": [
+  "cancellation policy",
+  "правила отмены"
+ ],
+ "אספקת השירות": [
+  "Service delivery",
+  "Предоставление услуги"
+ ],
+ "זכויות בתמונות ובאתר": [
+  "Rights in the photos and the site",
+  "Права на фотографии и сайт"
+ ],
+ "אחריות": [
+  "Liability",
+  "Ответственность"
+ ],
+ "פרטיות ואבטחת מידע": [
+  "Privacy and data security",
+  "Конфиденциальность и безопасность данных"
+ ],
+ "שינויים ודין חל": [
+  "Changes and governing law",
+  "Изменения и применимое право"
+ ],
+ "תקנון זה חל על השימוש באתר, על ההרשמה לתחרות ועל התשלום. אישור התקנון בעמוד התשלום הוא תנאי להרשמה.": [
+  "These terms apply to the use of the site, to registration and to payment. Accepting them on the payment page is a condition of registration.",
+  "Эти правила действуют при использовании сайта, регистрации и оплате. Их принятие на странице оплаты является условием регистрации."
+ ],
+ "המחירים בשקלים חדשים והם סופיים, כולל מע\"מ ככל שהוא חל. הסכום המלא מוצג לפני אישור התשלום.": [
+  "Prices are in Israeli shekels and are final, including VAT where it applies. The full amount is shown before you confirm payment.",
+  "Цены указаны в израильских шекелях и являются окончательными, включая НДС, если он применяется. Полная сумма показывается до подтверждения оплаты."
+ ],
+ "אפשר לשלם באמצעי התשלום המוצגים בעמוד התשלום. תשלום בכרטיס אשראי, כאשר הוא מוצע, נעשה בעמוד מאובטח של חברת סליקה חיצונית.": [
+  "You can pay by the methods shown on the payment page. Card payment, when offered, is made on a secure page of an external payment company.",
+  "Оплатить можно способами, указанными на странице оплаты. Оплата картой, если она доступна, проходит на защищённой странице внешней платёжной компании."
+ ],
+ "השירות הוא השתתפות בתחרות מקוונת, והוא ניתן דרך האתר:": [
+  "The service is participation in an online competition, and it is provided through the site:",
+  "Услуга представляет собой участие в онлайн-конкурсе и предоставляется через сайт:"
+ ],
+ "האזור האישי והמספר הסידורי: מיד עם סיום ההרשמה.": [
+  "Personal area and entry number: immediately on completing registration.",
+  "Личный кабинет и порядковый номер: сразу после регистрации."
+ ],
+ "פתיחת הגשת העבודות: לאחר אישור התשלום, תוך יום עסקים.": [
+  "Opening of submissions: after payment is approved, within one business day.",
+  "Открытие подачи работ: после подтверждения оплаты, в течение одного рабочего дня."
+ ],
+ "תוצאות ותעודת השתתפות דיגיטלית: באתר, עד": [
+  "Results and digital certificate of participation: on the site, by",
+  "Результаты и цифровой сертификат участника: на сайте, до"
+ ],
+ "[מועד פרסום התוצאות]": [
+  "[results date]",
+  "[дата публикации результатов]"
+ ],
+ "גביעים לזוכות: במשלוח לכתובת שנמסרה בהרשמה, עד": [
+  "Trophies for the winners: sent to the address given at registration, within",
+  "Кубки победительницам: доставка по адресу из регистрации, в течение"
+ ],
+ "[מספר ימי המשלוח]": [
+  "[number of delivery days]",
+  "[срок доставки]"
+ ],
+ "ימי עסקים מפרסום התוצאות.": [
+  "business days of the results.",
+  "рабочих дней после публикации результатов."
+ ],
+ "משתתפת ששילמה תקבל את השירות, או את כספה בחזרה לפי סעיף הביטול.": [
+  "A contestant who has paid will receive the service, or her money back under the cancellation section.",
+  "Оплатившая участница получит услугу или возврат денег согласно разделу об отмене."
+ ],
+ "איך מבטלים: בטלפון, במייל או בדואר, לפי הפרטים ב": [
+  "How to cancel: by phone, email or post, using the details on the ",
+  "Как отменить: по телефону, эл. почте или почте, данные указаны на "
+ ],
+ "עמוד ביטול עסקה": [
+  "cancellation page",
+  "странице отмены"
+ ],
+ "העבודות מוגשות באזור האישי בלבד, עד 28.02.27, לפי הנחיות ההגשה המפורסמות באתר.": [
+  "Works are submitted only in the personal area, until 28.02.27, following the submission guidelines on the site.",
+  "Работы подаются только в личном кабинете, до 28.02.27, по правилам подачи, опубликованным на сайте."
+ ],
+ "כל עבודה נבחנת לפי קריטריונים שנקבעו מראש לכל קטגוריה, בסולם של 1 עד 10 לכל קריטריון. הציון הסופי הוא ממוצע ציוני השופטות. עבודות שקיבלו ציון זהה חולקות את אותו מקום.": [
+  "Each work is assessed by criteria set in advance for each category, on a scale of 1 to 10 per criterion. The final score is the average of the judges' scores. Works with equal scores share the same place.",
+  "Каждая работа оценивается по заранее установленным для категории критериям, от 1 до 10 за каждый. Итоговый балл равен среднему баллу судей. Работы с одинаковым баллом делят место."
+ ],
+ "התוצאות יפורסמו בעמוד התוצאות הציבורי באתר.": [
+  "The results will be published on the site's public results page.",
+  "Результаты будут опубликованы на открытой странице результатов сайта."
+ ],
+ "העיצוב, התכנים, הלוגו והסימנים באתר שייכים למארגנת או למי שהתיר לה להשתמש בהם. אין להעתיק אותם בלי אישור בכתב.": [
+  "The design, content, logo and marks on the site belong to the organizer or to those who allowed her to use them. They may not be copied without written permission.",
+  "Дизайн, материалы, логотип и знаки на сайте принадлежат организатору или тем, кто разрешил их использовать. Копировать их без письменного разрешения нельзя."
+ ],
+ "המארגנת אחראית לתוכן שהיא מפרסמת באתר, לניהול התחרות ולאספקת השירות כמפורט בתקנון.": [
+  "The organizer is responsible for the content she publishes on the site, for running the competition and for providing the service as described in these terms.",
+  "Организатор отвечает за публикуемые на сайте материалы, проведение конкурса и предоставление услуги согласно этим правилам."
+ ],
+ "כל משתתפת אחראית לנכונות הפרטים שמסרה, לתוכן שהעלתה ולטיפול שביצעה בלקוחה.": [
+  "Each contestant is responsible for the accuracy of the details she gave, for the content she uploaded and for the treatment she performed on the client.",
+  "Каждая участница отвечает за точность указанных данных, за загруженные материалы и за процедуру, выполненную клиентке."
+ ],
+ "המארגנת לא תישא באחריות לעיכוב או לתקלה שנגרמו מסיבות שאינן בשליטתה, כגון תקלת תקשורת או כוח עליון. אין באמור כדי להגביל אחריות שלא ניתן להגביל לפי דין.": [
+  "The organizer is not liable for a delay or fault caused by reasons beyond her control, such as a communications failure or force majeure. Nothing here limits liability that cannot be limited by law.",
+  "Организатор не отвечает за задержки и сбои по не зависящим от него причинам, таким как сбой связи или форс-мажор. Это не ограничивает ответственность, которую нельзя ограничить по закону."
+ ],
+ "המידע האישי נשמר ומשמש לפי": [
+  "Personal information is stored and used under the",
+  "Личные данные хранятся и используются согласно"
+ ],
+ "הגלישה באתר מוצפנת. פרטי כרטיס אשראי אינם נשמרים באתר: הם מוקלדים רק בעמוד של חברת סליקה העומדת בתקן האבטחה PCI-DSS.": [
+  "Browsing on the site is encrypted. Card details are not stored on the site: they are entered only on the page of a payment company that meets the PCI-DSS security standard.",
+  "Соединение с сайтом зашифровано. Данные карты на сайте не хранятся: они вводятся только на странице платёжной компании, соответствующей стандарту безопасности PCI-DSS."
+ ],
+ "המארגנת רשאית לעדכן את התקנון, את המועדים ואת הרכב השופטות, ותודיע על כך למשתתפות. שינוי לא יפגע בזכויות של מי שכבר שילמה.": [
+  "The organizer may update the terms, the dates and the panel of judges, and will notify the contestants. A change will not harm the rights of anyone who has already paid.",
+  "Организатор может изменять правила, сроки и состав судей и сообщит об этом участницам. Изменения не ущемят права тех, кто уже оплатил участие."
+ ],
+ "על התקנון חל הדין הישראלי.": [
+  "These terms are governed by Israeli law.",
+  "К этим правилам применяется право Израиля."
  ]
 }

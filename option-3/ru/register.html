@@ -182,8 +182,9 @@
           <p class="small muted" style="margin-top:12px">Регистрация сохраняется сразу. Отправка работ откроется после подтверждения перевода, в течение одного рабочего дня.</p>
         </div>
 
-        <div class="stack" style="margin-top:24px;gap:14px">
-          <label class="check"><input type="checkbox" id="agree"> <span>Я прочитала и принимаю <a href="terms.html" target="_blank">правила чемпионата</a> и <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
+        <p class="small muted" style="margin-top:20px">Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты. Отменить можно в течение 14 дней по правилам отмены.</p>
+        <div class="stack" style="margin-top:16px;gap:14px">
+          <label class="check"><input type="checkbox" id="agree"> <span>Мне есть 18 лет, я прочитала и принимаю <a href="terms.html" target="_blank">правила чемпионата</a>, <a href="contact.html#cancel" target="_blank">правила отмены</a> и <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
           <label class="check"><input type="checkbox" id="own"> <span>Я подтверждаю, что отправляемые работы выполнены мной и что модель дала согласие на публикацию фотографий.</span></label>
         </div>
         <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Назад</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Регистрация на чемпионат <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -216,7 +217,7 @@
 </section>
 </main>
 <script src="../assets/db.ru.js?v=2"></script>
-<script type="ep" src="../assets/app.ru.js?v=16"></script>
+<script type="ep" src="../assets/app.ru.js?v=17"></script>
 <script type="ep">
 (function(){
  
@@ -240,12 +241,13 @@
   if(!navigator.clipboard){toast(msg.replace('Номер скопирован','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  // The payment is approved by a manager (admin.html); works can be submitted only after that. The number and the sum are set by the database.
+ var TERMS='2026-12-28'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('Сохраняем регистрацию');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),
-   o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),level:r('level'),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,lang:document.documentElement.lang};
+   o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),level:r('level'),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
   DB.enter(g('em'),document.getElementById('pw').value)
-   .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register',{d:o})})
+   .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
    .then(function(x){fillSer(x.ser);go(4)},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'Аккаунт команды конкурса не может быть зарегистрирован как участница':e.code==='23514'?'Одно из полей заполнено неверно. Вернитесь к шагу с данными и проверьте':e.code==='23505'||e.code==='invalid_credentials'?'Этот email уже зарегистрирован. Можно войти в личный кабинет':e.code==='weak_password'?'Пароль слишком простой, выберите другой':e.code==='email_address_invalid'||e.code==='validation_failed'?'Некорректный адрес email':e.status===429?'Слишком много попыток. Подождите несколько минут':'Регистрация не сохранена. Проверьте подключение и попробуйте ещё раз')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
