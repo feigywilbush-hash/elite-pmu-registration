@@ -71,7 +71,7 @@
   "Lip Blush",
   "Губы"
  ],
- "אייליינר": [
+ "אייליינר מעושן": [
   "Smoky Eyeliner",
   "Стрелка с растушёвкой"
  ],
@@ -863,7 +863,7 @@
   "in the categories",
   "в категориях"
  ],
- "שפתיים, אייליינר וגבות פודרה": [
+ "שפתיים, אייליינר מעושן וגבות פודרה": [
   "Lip Blush, Smoky Eyeliner and Powder Brows",
   "Губы, Стрелка с растушёвкой и Пудровые брови"
  ],
@@ -3443,9 +3443,9 @@
   "Opening of submissions: after payment is approved, within one business day.",
   "Открытие подачи работ: после подтверждения оплаты, в течение одного рабочего дня."
  ],
- "איך מבטלים: בטלפון, במייל או בדואר, לפי הפרטים ב": [
-  "How to cancel: by phone, email or post, using the details on the ",
-  "Как отменить: по телефону, эл. почте или почте, данные указаны на "
+ "איך מבטלים: בטלפון או במייל, לפי הפרטים ב": [
+  "How to cancel: by phone or email, using the details on the ",
+  "Как отменить: по телефону или эл. почте, данные указаны на "
  ],
  "עמוד ביטול עסקה": [
   "cancellation page",
@@ -3491,33 +3491,21 @@
   "Business name: Yochi Eshel",
   "Название: Йохи Эшель"
  ],
- "ע.מ.: 203723481": [
-  "Business no.: 203723481",
-  "Регистрационный номер: 203723481"
- ],
- "כתובת: הגנה 31, נתיבות": [
-  "Address: 31 Hagana St., Netivot, Israel",
-  "Адрес: Хагана 31, Нетивот, Израиль"
- ],
  "משתתפת שמבטלת את השתתפותה לאחר ההרשמה תקבל החזר של 50% מדמי ההשתתפות.": [
   "A participant who cancels her participation after registering will receive a refund of 50% of the participation fee.",
   "Участница, отменившая участие после регистрации, получит возврат 50% стоимости участия."
  ],
- "בדואר: הגנה 31, נתיבות": [
-  "By post: 31 Hagana St., Netivot, Israel",
-  "По почте: Хагана 31, Нетивот, Израиль"
- ],
- "האתר מופעל על ידי יוכי אשל, ע.מ. 203723481, מכתובת הגנה 31, נתיבות (\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
-  "The site is operated by Yochi Eshel, business no. 203723481, of 31 Hagana St., Netivot, Israel (\"we\"), organizer of the Elite PMU competition and controller of the database.",
-  "Сайтом управляет Йохи Эшель, рег. номер 203723481, адрес: Хагана 31, Нетивот, Израиль («мы»), организатор конкурса Elite PMU и владелец базы данных."
+ "האתר מופעל על ידי יוכי אשל (\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
+  "The site is operated by Yochi Eshel (\"we\"), organizer of the Elite PMU competition and controller of the database.",
+  "Сайтом управляет Йохи Эшель («мы»), организатор конкурса Elite PMU и владелец базы данных."
  ],
  "המחיר סופי ובשקלים. האזור האישי נפתח מיד, והגשת העבודות אחרי אישור התשלום.": [
   "The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved.",
   "Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты."
  ],
- "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי יוכי אשל, ע.מ. 203723481, מכתובת הגנה 31, נתיבות (\"המארגנת\"). התחרות מתקיימת אונליין בלבד.": [
-  "The Elite PMU 2027 competition (\"the Competition\") is organized by Yochi Eshel, business no. 203723481, of 31 Hagana St., Netivot, Israel (\"the Organizer\"). The Competition is held online only.",
-  "Конкурс Elite PMU 2027 («Конкурс») организует Йохи Эшель, рег. номер 203723481, адрес: Хагана 31, Нетивот, Израиль («Организатор»). Конкурс проводится только онлайн."
+ "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי יוכי אשל (\"המארגנת\"). התחרות מתקיימת אונליין בלבד.": [
+  "The Elite PMU 2027 competition (\"the Competition\") is organized by Yochi Eshel (\"the Organizer\"). The Competition is held online only.",
+  "Конкурс Elite PMU 2027 («Конкурс») организует Йохи Эшель («Организатор»). Конкурс проводится только онлайн."
  ],
  "תוצאות ותעודת השתתפות דיגיטלית: באתר, ב-04.04.27.": [
   "Results and digital certificate of participation: on the site, on 04.04.27.",

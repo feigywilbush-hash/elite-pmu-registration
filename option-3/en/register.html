@@ -217,7 +217,7 @@
 </section>
 </main>
 <script src="../assets/db.en.js?v=2"></script>
-<script type="ep" src="../assets/app.en.js?v=17"></script>
+<script type="ep" src="../assets/app.en.js?v=19"></script>
 <script type="ep">
 (function(){
  
@@ -241,7 +241,7 @@
   if(!navigator.clipboard){toast(msg.replace('Number copied','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  // The payment is approved by a manager (admin.html); works can be submitted only after that. The number and the sum are set by the database.
- var TERMS='2026-12-28'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
+ var TERMS='2026-12-29'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('Saving your registration');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),
