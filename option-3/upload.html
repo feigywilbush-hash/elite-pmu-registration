@@ -50,6 +50,7 @@
 .sub-bar .prog{flex:1;min-width:200px;max-width:360px}
 .sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
 .work-top{margin-top:20px}
+.joint{margin-top:18px}.joint .slot .drop{min-height:170px}.joint .drop svg{width:44px;height:44px}.joint .drop img.prev{object-fit:contain;background:var(--navy-900,#0b1530)}
 @media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){.slot:nth-last-child(-n+2){grid-column:auto}}
 @media (max-width:760px){.slot{display:flex;flex-direction:column}.slot .lab{flex:1;flex-direction:column;justify-content:flex-end;gap:0}.slot .drop,.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:auto;min-height:150px}.smp{width:min(130px,86%)}.sub-bar .btn{width:100%}}
@@ -62,7 +63,7 @@
     <div>
       <span class="kicker">הגשת עבודה · <span data-ser></span></span>
       <h1 class="rv">העבודה שלך, <span class="gd">במסגרת מושלמת.</span></h1>
-      <p class="lead rv" style="--d:.08s">מעלים תשע תמונות וסרטון קצר לכל קטגוריה. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.</p>
+      <p class="lead rv" style="--d:.08s">מעלים תשע תמונות וסרטון קצר לכל קטגוריה. בשפתיים ובאייליינר מוסיפים גם תמונה משותפת עם המודליסטית. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.</p>
     </div>
     <a class="btn btn-line" id="toForm" href="#work">מעבר לטופס ההעלאה</a>
   </div>
@@ -183,6 +184,7 @@
       <div class="slot"><div class="lab"><b>תמונה בשכיבה</b><span>באיכות גבוהה</span></div><label class="drop"><input type="file" accept="image/*" aria-label="תמונה בשכיבה"><span class="smp"><img src="img/shot-9.webp?v=1" alt="" loading="lazy"><small>דוגמה</small></span><b>גררי לכאן</b>או לחצי לבחירה</label></div>
       <div class="slot"><div class="lab"><b>סרטון בשכיבה</b><span>עד 30 שניות</span></div><label class="drop vid"><input type="file" accept="video/*" aria-label="סרטון בשכיבה"><span class="smp"><img src="img/shot-10.webp?v=1" alt="" loading="lazy"><i class="pl" aria-hidden="true"></i><small>דוגמה</small></span><b>גררי לכאן</b>או לחצי לבחירה<span class="vn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg><bdi></bdi></span></label></div>
     </div>
+    <div class="joint" id="joint"><div class="slot"><div class="lab"><b>תמונה משותפת איתך ועם המודליסטית</b><span>רק מנהלות התחרות רואות אותה, השופטות לא</span></div><label class="drop"><input type="file" accept="image/*" aria-label="תמונה משותפת איתך ועם המודליסטית"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>גררי לכאן</b>או לחצי לבחירה</label></div></div>
     <div class="form-grid" style="margin-top:22px">
       <div class="field"><label for="tech">טכניקה וציוד <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="tech" placeholder="למשל: מכונה רוטרית, מחט 1RL"></div>
       <div class="field"><label for="pig">פיגמנט <span class="muted" style="font-weight:400">(לא חובה)</span></label><input class="input" id="pig" placeholder="שם החברה והגוון"></div>
@@ -197,24 +199,26 @@
   </form>
 </section>
 </main>
-<script src="assets/db.js?v=5"></script>
+<script src="assets/db.js?v=6"></script>
 <script type="ep" src="assets/app.js?v=21"></script>
 <script type="ep">
-(function(){var f=document.getElementById('upForm');
-function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='קבצים: '+n+' מתוך 10';document.getElementById('progB').style.width=n*10+'%'}
+(function(){var f=document.getElementById('upForm'),TOT=10;
+function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='קבצים: '+n+' מתוך '+TOT;document.getElementById('progB').style.width=n/TOT*100+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
-document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<10){toast('קבצים חסרים: '+(10-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('צריך לאשר את שתי ההצהרות');return}sendWork()});
-var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.drop:not(.vid)')),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
+document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<TOT){toast('קבצים חסרים: '+(TOT-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('צריך לאשר את שתי ההצהרות');return}sendWork()});
+var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.slots .drop:not(.vid)')),jz=f.querySelector('#joint .drop'),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
 function status(k){return W[k]?M.wst[k]:'none'}
 var CLOSED=RESULTS||Date.now()>=new Date('2027-03-01T00:00+02:00');
 function sent(k){var s=status(k);return s==='review'||s==='approved'||RESULTS||CLOSED&&s!=='fix'}
 /* uploads the files one after the other, each photo with a small copy for the lists; photos that were not replaced keep their place */
-function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){if(x!==btn)x.disabled=true});btn.setAttribute('aria-disabled','true');
- function step(){btn.textContent='מעלים קבצים: '+(++n)+' מתוך 10'}
+function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],jp=null,n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){if(x!==btn)x.disabled=true});btn.setAttribute('aria-disabled','true');
+ function step(){btn.textContent='מעלים קבצים: '+(++n)+' מתוך '+TOT}
  zones.reduce(function(p,z,i){return p.then(function(){step();var im=z.querySelector('img.prev'),file=z.querySelector('input').files[0];if(!file){paths[i]=old.photos[i];return}
   var name=c+'-'+t+'-'+(i+1)+'.jpg';return DB.shrink(im,2600).then(function(b){return DB.upload('works',name,b)}).then(function(q){paths[i]=q;return DB.shrink(im,480)}).then(function(b){return DB.upload('works',name+'.s.jpg',b)})})},Promise.resolve())
+ /* the photo with the model goes to the storage that judges cannot open */
+ .then(function(){if(TOT<11)return;step();if(!jz.querySelector('input').files[0])return;return DB.shrink(jz.querySelector('img.prev'),2000).then(function(b){return DB.upload('photos','joint-'+c+'-'+t+'.jpg',b)}).then(function(q){jp=q})})
  .then(function(){step();return vf?DB.scrub(vf).then(function(b){return DB.upload('works',c+'-'+t+'.'+{'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'}[vf.type],b)}):old.video})
- .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim()})})
+ .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim(),joint_path:jp})})
  .then(function(){toast('העבודה נשלחה לבדיקה');setTimeout(function(){location.href='account.html'},1200)},function(e){busy=false;btn.removeAttribute('aria-disabled');f.querySelectorAll('input,button').forEach(function(x){x.disabled=false});btn.innerHTML=label;btn.focus();toast(e.message==='closed'?'ההגשה נסגרה':e.message==='unreadable photo'?'לא הצלחנו לקרוא את תמונה '+n+'. אפשר להעלות JPG או PNG':'השליחה לא הצליחה. כדאי לבדוק את החיבור ולנסות שוב')})}
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','טרם הוגשה'],review:['gold','ממתינה לבדיקה'],fix:['warn','נפתחה לתיקון'],approved:['ok','אושרה']};
@@ -227,7 +231,8 @@ function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;docume
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
  /* photos already sent stay in place, so only the ones to correct need replacing */
  var ps=W['_'+c]||[],vn=W['v_'+c]||'';
- zones.forEach(function(z,i){z.querySelector('input').value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.toggle('has',!!ps[i]);if(!ps[i])return;p=document.createElement('img');p.className='prev';p.alt='';p.src=ps[i];z.appendChild(p)});
+ function put(z,u){z.querySelector('input').value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.toggle('has',!!u);if(!u)return;p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p)}
+ zones.forEach(function(z,i){put(z,ps[i])});TOT=g==='brows'?10:11;document.getElementById('joint').hidden=TOT<11;put(jz,TOT>10&&W['joint_'+c]);
  vid.querySelector('input').value='';vid.classList.toggle('has',!!vn);vid.querySelector('bdi').textContent=vn;
  document.getElementById('tech').value=row.technique||'';document.getElementById('pig').value=row.pigment||'';
  f.querySelectorAll('input,button').forEach(function(x){x.disabled=sent(c)});prog()}

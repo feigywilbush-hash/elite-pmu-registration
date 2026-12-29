@@ -2731,10 +2731,6 @@
   "Files:",
   "Файлы:"
  ],
- "מתוך 10": [
-  "of 10",
-  "из 10"
- ],
  "קבצים חסרים:": [
   "Missing files:",
   "Не хватает файлов:"
@@ -2742,10 +2738,6 @@
  "צריך לאשר את שתי ההצהרות": [
   "Please confirm both declarations",
   "Нужно подтвердить оба заявления"
- ],
- "מעלים תשע תמונות וסרטון קצר לכל קטגוריה. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.": [
-  "Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.",
-  "Загрузите девять фото и короткое видео для каждой категории. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление."
  ],
  "שמירת הסיסמה": [
   "Save password",
@@ -3626,5 +3618,25 @@
  "הנוסח המלא ב": [
   "The full text is in the ",
   "Полный текст в "
+ ],
+ "מעלים תשע תמונות וסרטון קצר לכל קטגוריה. בשפתיים ובאייליינר מוסיפים גם תמונה משותפת עם המודליסטית. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.": [
+  "Upload nine photos and a short video for each category. For lips and eyeliner, also add a photo together with your model. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.",
+  "Загрузите девять фото и короткое видео для каждой категории. Для губ и подводки добавьте также совместное фото с моделью. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление."
+ ],
+ "תמונה משותפת איתך ועם המודליסטית": [
+  "You and your model together",
+  "Вы вместе с моделью"
+ ],
+ "רק מנהלות התחרות רואות אותה, השופטות לא": [
+  "Seen only by the competition managers, not by the judges",
+  "Видят только организаторы конкурса, судьи не видят"
+ ],
+ "תמונה משותפת": [
+  "Joint photo",
+  "Совместное фото"
+ ],
+ "לא מוצגת לשופטות": [
+  "Not shown to the judges",
+  "Судьям не показывается"
  ]
 }
