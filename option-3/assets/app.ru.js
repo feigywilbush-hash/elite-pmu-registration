@@ -22,6 +22,10 @@ var WHO={contestant:['','','Участница'],judge:['С',NAME||'Судья',
 
 var CAT={lips:'Губы',liner:'Стрелка с растушёвкой',powder:'Пудровые брови',micro:'Микроблейдинг',hyper:'Аппаратная волосковая техника'},LVL={junior:'Юниор',master:'Мастер'};
 
+function lvText(m,cs){return ['junior','master'].filter(function(l){return cs.some(function(c){return m.lvs[c]===l})}).map(function(l){return LVL[l]}).join(' + ')}
+function mixed(m,cs){return cs.some(function(c){return m.lvs[c]!==m.lvs[cs[0]]})}
+function catsText(m,cs){var x=mixed(m,cs);return cs.map(function(c){return CAT[c]+(x?' ('+LVL[m.lvs[c]]+')':'')})}
+
 var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
 function regs(){return DATA.regs||[]}

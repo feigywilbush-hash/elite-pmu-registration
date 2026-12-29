@@ -123,8 +123,8 @@
   </form>
 </section>
 </main>
-<script src="../assets/db.en.js?v=3"></script>
-<script type="ep" src="../assets/app.en.js?v=19"></script>
+<script src="../assets/db.en.js?v=4"></script>
+<script type="ep" src="../assets/app.en.js?v=20"></script>
 <script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG=M;
@@ -134,7 +134,7 @@ document.getElementById('regAt').textContent='Completed · '+new Date(M.at).toLo
 var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='Stage 1 of 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='Awaiting payment approval';js[1].className='';js[1].querySelector('span').textContent='Opens after payment approval'}
-M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Remaining '+DAYS+' days left to submit.':'';
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c+' · '+LVL[M.lvs[k]];var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Remaining '+DAYS+' days left to submit.':'';
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Approved':'Awaiting review';w.querySelector('.msg').textContent=okd?'The work was approved and sent to the judges.':'Your work was received and is being reviewed by the competition team.';ln.className='btn btn-line btn-sm';ln.textContent='View submission';
   if(ws==='fix'){b.className='badge warn';b.textContent='Reopened for correction';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='Correct the submission'}
   if(typeof W[k]==='string'){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='The work submitted in the category '+c;mt.appendChild(im)}}
@@ -143,7 +143,7 @@ M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttrib
 
 if(!PEND){var ok=M.cats.filter(function(k){return M.wst[k]==='approved'}).length,out=M.cats.some(function(k){return !W[k]||M.wst[k]==='fix'}),st=RESULTS?5:ok===M.cats.length||(!DAYS&&ok)?4:out?2:3;
  document.getElementById('stg').textContent='Stage '+st+' of 5';document.querySelectorAll('.journey li').forEach(function(l,i){l.className=i+1<st||st===5?'done':i+1===st?'now':''})}
-var n=M.cats.length;document.getElementById('plN').textContent=n===1?'One category':n+' categories';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
+var n=M.cats.length;document.getElementById('plN').textContent=n===1?'One category':n+' categories';document.getElementById('plLv').textContent=lvText(M,M.cats);
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
 <script type="ep">(function(){if(!RESULTS||!ME.cats.some(function(k){return ME.works[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
 /* the small certificate shows the name in English, shrunk to fit */

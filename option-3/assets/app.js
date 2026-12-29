@@ -21,6 +21,10 @@ var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'
 var WHO={contestant:['','','מתמודדת'],judge:['ש',NAME||'שופטת','שופטת'],admin:[NAME.charAt(0),NAME,'מנהלת']};
 /* names by key: registration data is stored as keys, so it reads the same in every language */
 var CAT={lips:'שפתיים',liner:'אייליינר מעושן',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'},LVL={junior:'ג\'וניור',master:'מאסטר'};
+/* each category has its own level. lvText: the levels of some categories in short; catsText: the categories, with the level of each when they differ */
+function lvText(m,cs){return ['junior','master'].filter(function(l){return cs.some(function(c){return m.lvs[c]===l})}).map(function(l){return LVL[l]}).join(' + ')}
+function mixed(m,cs){return cs.some(function(c){return m.lvs[c]!==m.lvs[cs[0]]})}
+function catsText(m,cs){var x=mixed(m,cs);return cs.map(function(c){return CAT[c]+(x?' ('+LVL[m.lvs[c]]+')':'')})}
 /* a name in English letters, for the certificate */
 var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}

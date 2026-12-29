@@ -66,7 +66,7 @@
           <h1>Сертификат участника</h1>
           <p class="pre">Настоящим награждается</p>
           <div class="name" data-me="cen"></div>
-          <p class="what">за участие в международном чемпионате по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в категориях</span> <b id="cCats">Губы, Стрелка с растушёвкой и Пудровые брови</b> · уровень: <b id="cLv">Юниор</b></p>
+          <p class="what">за участие в международном чемпионате по перманентному макияжу <b>Elite PMU 2027</b><br><span id="cCatsL">в категориях</span> <b id="cCats">Губы, Стрелка с растушёвкой и Пудровые брови</b><span id="cLvW"> · уровень: <b id="cLv">Юниор</b></span></p>
           <div class="foot-c">
             <div class="sigs">
               <div class="sig"><i>Y. Eshel</i><b>Йохи Эшель</b>Команда чемпионата</div>
@@ -83,9 +83,9 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=3"></script>
-<script type="ep" src="../assets/app.ru.js?v=19"></script>
-<script type="ep" src="../assets/scores.ru.js?v=3"></script>
+<script src="../assets/db.ru.js?v=4"></script>
+<script type="ep" src="../assets/app.ru.js?v=20"></script>
+<script type="ep" src="../assets/scores.ru.js?v=4"></script>
 <script type="ep">
 
 (function(){
@@ -103,7 +103,7 @@ else if(pub)document.getElementById('cL').textContent='Сертификат вы
 <script type="ep">(function(){var M=ME;if(!M)return;
 setTimeout(function(){var cn=M&&M.cen;if(cn)document.querySelector('.name').textContent=cn;
 var sent=M.cats.filter(function(k){return M.works[k]});if(DB.certs&&!sent.length)sent=M.cats;
-if(sent.length){var c=sent.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
-if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
+if(sent.length){var c=catsText(M,sent);document.getElementById('cCatsL').textContent=c.length===1?'в категории':'в категориях';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' и '+c[c.length-1]:c[0]}
+var L=sent.length?sent:M.cats;document.getElementById('cLvW').hidden=mixed(M,L);document.getElementById('cLv').textContent=lvText(M,L)},20)})();</script>
 </body>
 </html>

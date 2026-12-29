@@ -65,7 +65,7 @@
           <h1>תעודת השתתפות</h1>
           <p class="pre">מוענקת בזאת ל</p>
           <div class="name" data-me="cen"></div>
-          <p class="what">על השתתפות בתחרות הבינלאומית באיפור קבוע <b>Elite PMU 2027</b><br><span id="cCatsL">בקטגוריות</span> <b id="cCats">שפתיים, אייליינר מעושן וגבות פודרה</b> · רמת <b id="cLv">ג'וניור</b></p>
+          <p class="what">על השתתפות בתחרות הבינלאומית באיפור קבוע <b>Elite PMU 2027</b><br><span id="cCatsL">בקטגוריות</span> <b id="cCats">שפתיים, אייליינר מעושן וגבות פודרה</b><span id="cLvW"> · רמת <b id="cLv">ג'וניור</b></span></p>
           <div class="foot-c">
             <div class="sigs">
               <div class="sig"><i>Y. Eshel</i><b>יוכי אשל</b>צוות התחרות</div>
@@ -82,9 +82,9 @@
   </div>
 </section>
 </main>
-<script src="assets/db.js?v=3"></script>
-<script type="ep" src="assets/app.js?v=19"></script>
-<script type="ep" src="assets/scores.js?v=3"></script>
+<script src="assets/db.js?v=4"></script>
+<script type="ep" src="assets/app.js?v=20"></script>
+<script type="ep" src="assets/scores.js?v=4"></script>
 <script type="ep">
 /* printing opens when the results are published, for contestants who submitted at least one work */
 (function(){
@@ -102,7 +102,7 @@ else if(pub)document.getElementById('cL').textContent='התעודה ניתנת �
 <script type="ep">(function(){var M=ME;if(!M)return;
 setTimeout(function(){var cn=M&&M.cen;if(cn)document.querySelector('.name').textContent=cn;
 var sent=M.cats.filter(function(k){return M.works[k]});if(DB.certs&&!sent.length)sent=M.cats;
-if(sent.length){var c=sent.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'בקטגוריית':'בקטגוריות';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' ו'+c[c.length-1]:c[0]}
-if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
+if(sent.length){var c=catsText(M,sent);document.getElementById('cCatsL').textContent=c.length===1?'בקטגוריית':'בקטגוריות';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' ו'+c[c.length-1]:c[0]}
+var L=sent.length?sent:M.cats;document.getElementById('cLvW').hidden=mixed(M,L);document.getElementById('cLv').textContent=lvText(M,L)},20)})();</script>
 </body>
 </html>

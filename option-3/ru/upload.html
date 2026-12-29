@@ -132,8 +132,8 @@
   </form>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=3"></script>
-<script type="ep" src="../assets/app.ru.js?v=19"></script>
+<script src="../assets/db.ru.js?v=4"></script>
+<script type="ep" src="../assets/app.ru.js?v=20"></script>
 <script type="ep">
 (function(){var f=document.getElementById('upForm');
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Файлы: '+n+' из 10';document.getElementById('progB').style.width=n*10+'%'}
@@ -154,7 +154,7 @@ function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','Ещё не отправлена'],review:['gold','Ожидает проверки'],fix:['warn','Открыта для исправления'],approved:['ok','Одобрена']};
 document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');
-function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lv];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · приём работ закрыт':'');
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · приём работ закрыт':'');
  document.getElementById('fixNote').hidden=!fx;document.getElementById('fixTxt').textContent=fx?M.wnote[c]:'';
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
  

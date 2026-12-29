@@ -74,9 +74,9 @@
     </form>
   </div>
 </main>
-<script src="assets/db.js?v=3"></script>
-<script type="ep" src="assets/app.js?v=19"></script>
-<script type="ep" src="assets/scores.js?v=3"></script>
+<script src="assets/db.js?v=4"></script>
+<script type="ep" src="assets/app.js?v=20"></script>
+<script type="ep" src="assets/scores.js?v=4"></script>
 <script type="ep">
 (function(){var CR=[['סימטריה','התאמה בין שתי העיניים'],['ניקיון הקו','קו חד, בלי פיזור פיגמנט'],['עובי וזנב','עובי אחיד וזנב שמחמיא לעין'],['רוויית צבע','פיגמנט אחיד לכל האורך'],['התאמה לעין','צורה שמתאימה למבנה העין'],['עדינות לעור','בלי טראומה ונפיחות מיותרת'],['רושם כללי','איכות העבודה כמכלול'],['צילום והגשה','עמידה בהנחיות ההגשה'],['מורכבות','רמת הקושי הטכני'],['גימור','פרטים קטנים וסיומים']];
 var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=MY.filter(function(x){return x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
