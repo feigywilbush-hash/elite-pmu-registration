@@ -851,30 +851,6 @@
   "Certificate of participation | Elite PMU",
   "Сертификат участника | Elite PMU"
  ],
- "מוענקת בזאת ל": [
-  "This is awarded to",
-  "Настоящим награждается"
- ],
- "על השתתפות בתחרות הבינלאומית באיפור קבוע": [
-  "for taking part in the international permanent makeup competition",
-  "за участие в международном чемпионате по перманентному макияжу"
- ],
- "בקטגוריות": [
-  "in the categories",
-  "в категориях"
- ],
- "שפתיים, אייליינר מעושן וגבות פודרה": [
-  "Lip Blush, Smoky Eyeliner and Powder Brows",
-  "Губы, Стрелка с растушёвкой и Пудровые брови"
- ],
- "· רמת": [
-  "· Level:",
-  "· уровень:"
- ],
- "צוות התחרות": [
-  "Competition team",
-  "Команда чемпионата"
- ],
  "צופיה ידעי": [
   "Tzofia Yadai",
   "Цофия Ядаи"
@@ -883,14 +859,6 @@
   "Elen Sokolov",
   "Элен Соколов"
  ],
- "תאריך": [
-  "Date",
-  "Дата"
- ],
- "אימות": [
-  "Verification",
-  "Проверка"
- ],
  "הדפסה": [
   "Print",
   "Печать"
@@ -898,14 +866,6 @@
  "הורדה כ-PDF": [
   "Download as PDF",
   "Скачать PDF"
- ],
- "בקטגוריית": [
-  "in the category",
-  "в категории"
- ],
- "ו": [
-  "and ",
-  "и "
  ],
  "Elite PMU | תחרות בינלאומית באיפור קבוע": [
   "Elite PMU | International Permanent Makeup Competition",
@@ -2162,10 +2122,6 @@
  "upload.html|תקנון": [
   "terms",
   "«Правила»"
- ],
- "certificate.html|מספר מתמודדת": [
-  "Contestant no.",
-  "Номер участницы"
  ],
  "account.html|שלום": [
   "Hello",
