@@ -46,6 +46,7 @@
 .jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-dk)}
 .jrow b{font-size:18px}.jrow small{display:block;color:var(--mute-dk);font-size:13px;overflow-wrap:anywhere}
 .jrow .row{gap:6px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:760px){.jrow{grid-template-columns:minmax(0,1fr)}.jrow .row{margin-top:4px}}
 #jForm{display:flex;flex-direction:column;gap:18px}
 #jc{border:0;padding:0;margin:0;gap:12px}#jc legend{margin-bottom:10px;padding:0}
 .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
@@ -145,7 +146,7 @@
   </div>
 </div>
 <script src="../assets/db.en.js?v=6"></script>
-<script type="ep" src="../assets/app.en.js?v=22"></script>
+<script type="ep" src="../assets/app.en.js?v=23"></script>
 <script type="ep" src="../assets/scores.en.js?v=5"></script>
 <script type="ep">
 
@@ -186,8 +187,13 @@ function draw(){load();
  $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div><b>'+esc(j.name)+'</b><small>J-'+jcode(j)+' · <bdi dir="ltr">'+esc(j.email)+'</bdi></small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></div><div class="row">'+(j.code?'<button class="btn btn-gold btn-xs" data-jl>Copy sign-in link</button>':'')+'<button class="btn btn-line btn-xs" data-je>Edit</button><button class="btn btn-line btn-xs" data-jx>Remove</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">No judges have been added yet.</p>'}
 draw();
 ['q','fc','fl'].forEach(function(i){$(i).addEventListener('input',draw)});
-document.querySelector('[data-tabs]').addEventListener('tab',function(e){$('flt').hidden=e.detail.getAttribute('aria-controls')!=='t1'});
-if(location.hash==='#judges')setTimeout(function(){$('jTab').click()});
+document.querySelector('[data-tabs]').addEventListener('tab',function(e){var t=e.detail.getAttribute('aria-controls');$('flt').hidden=t!=='t1';here(t==='t3')});
+
+var NV=document.querySelectorAll('nav.main a[href^="admin.html"]');
+function here(j){NV.forEach(function(a){if(/#judges$/.test(a.getAttribute('href'))===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});history.replaceState(null,'',location.pathname+location.search+(j?'#judges':''))}
+function openTab(b){b.click();var h=$('hdr');if(h.classList.contains('open'))h.querySelector('.burger').click();scrollTo(0,b.getBoundingClientRect().top+scrollY-h.offsetHeight-24)}
+NV.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openTab(/#judges$/.test(a.getAttribute('href'))?$('jTab'):document.querySelector('[data-tabs] [aria-controls=t1]'))})});
+if(location.hash==='#judges')setTimeout(function(){openTab($('jTab'))});
 
 $('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);act(b,DB.rpc('set_payment',{reg:m.rid,paid:true}),'Payment approved, submissions are open')});
 function mark(b,m,c,s,note,done){return act(b,DB.rpc('review_work',{work:m.w['id_'+c],new_status:s,note:note}),done)}
