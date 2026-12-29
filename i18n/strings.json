@@ -2331,10 +2331,6 @@
   "Not yet, judging is not finished:",
   "Пока нет, судейство не завершено:"
  ],
- "שופטות": [
-  "Judges",
-  "Судьи"
- ],
  "השופטות": [
   "The judges",
   "Судьи"
@@ -3630,5 +3626,21 @@
  "ניהול שופטות": [
   "Manage judges",
   "Управление судьями"
+ ],
+ "admin-judges.html|ניהול": [
+  "Manage",
+  "Управление"
+ ],
+ "admin-judges.html|שופטות": [
+  "judges",
+  "судьями"
+ ],
+ "הוספה, קטגוריות וקישורי כניסה": [
+  "Adding judges, categories and sign-in links",
+  "Добавление, категории и ссылки для входа"
+ ],
+ "ניהול שופטות | Elite PMU": [
+  "Manage judges | Elite PMU",
+  "Управление судьями | Elite PMU"
  ]
 }
