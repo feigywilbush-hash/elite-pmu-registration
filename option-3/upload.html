@@ -16,12 +16,24 @@
 .drop .vn{display:none}.drop.vid.has .vn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:absolute;inset:0;padding:16px;background:#0B1530;color:#fff;font-size:14px;overflow-wrap:anywhere}
 .lrow .num{font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold-hi)}.lrow .ic svg{width:26px;height:26px}
 .slot .lab span{font-weight:400;color:var(--mute-dk);font-size:13px}
-.guide-list{counter-reset:g;display:grid;gap:0}
-.guide-list li{counter-increment:g;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line-dk)}
-.guide-list li:last-child{border-bottom:0}
-.guide-list li::before{content:counter(g,decimal-leading-zero);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.guide-list b{display:block;font-size:16px}
-.guide-list span{font-size:14.5px;color:var(--mute-dk);line-height:1.55}
+#guide .panel-hd{align-items:center;flex-wrap:wrap;gap:16px}
+.gset[hidden]{display:none}.gbox{position:relative;margin-top:34px;padding:38px 20px 20px;border-radius:16px;background:rgba(6,11,26,.35);box-shadow:inset 0 0 0 1px var(--line-gd)}
+.gpill{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:8px 30px 9px;border-radius:999px;font-size:17px;line-height:1.2;white-space:nowrap}
+.gpill.b{background:var(--gold-grad);color:var(--ink)}.gpill.a{background:#0B1530;color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.gph{display:grid;grid-template-columns:.8fr 1.75fr 1fr 1fr;gap:16px}
+.gph figure{margin:0;min-width:0}.gph img{display:block;width:100%;height:clamp(150px,16.5vw,218px);object-fit:cover;border-radius:12px}
+.gph figcaption{margin-top:10px;text-align:center;line-height:1.35}.gph figcaption b{display:block;font-size:15.5px}.gph figcaption span{font-size:13.5px;color:var(--mute-dk)}
+.gh{margin-top:34px;font-size:19px;text-align:center}
+.grules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.grules li{padding:4px 14px;text-align:center;line-height:1.4}.grules li+li{border-inline-start:1px solid var(--line-gd)}
+.grules svg{display:block;width:40px;height:40px;margin:0 auto 12px;color:var(--gold-hi)}.grules b{display:block;font-size:15px;text-wrap:balance}.grules span{font-size:13.5px;color:var(--mute-dk)}
+.gmore{margin-top:34px;padding-top:2px;border-top:1px solid var(--line-dk)}.gmore .gh{margin-top:26px;text-align:start}
+.gmore ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px;margin:14px 0 16px}.gmore li{position:relative;padding-inline-start:18px;font-size:14.5px;line-height:1.55;color:var(--mute-dk)}.gmore li b{color:#fff}
+.gmore li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.smp.w{aspect-ratio:2/1}
+@media (max-width:860px){.gbox{padding:32px 12px 14px}.gph{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.gph .f2{grid-column:1/-1;order:-1}.gph img{height:auto;aspect-ratio:1/1.05}.gph .f2 img{aspect-ratio:2/1}.gph figcaption b{font-size:14px}.gph figcaption span{font-size:12.5px}
+.grules{grid-template-columns:minmax(0,1fr)}.grules li,.grules li+li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;text-align:start;padding:12px 2px;border:0;border-bottom:1px solid var(--line-dk)}.grules li:last-child{border-bottom:0}.grules svg{width:32px;height:32px;margin:0;grid-row:span 2}.grules li>b:last-child{grid-row:span 2}.grules span{grid-column:2}
+.gmore ul{grid-template-columns:minmax(0,1fr)}#guide .tabs{width:100%}}
 .ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ex figure{display:flex;flex-direction:column;gap:10px}
 .ex .img{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-dk)}
@@ -59,30 +71,84 @@
 <section class="wrap sec-gap stack" style="gap:24px">
   <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>ההגשה עדיין סגורה: התשלום שלך ממתין לאישור.</b><br>אחרי שמנהלת התחרות תאשר את התשלום, טופס ההגשה ייפתח כאן. בינתיים אפשר לעבור על ההנחיות והדוגמאות.</div></div>
 
-  <div class="grid-side" id="guide">
-    <div class="panel rv">
-      <div class="panel-hd"><div><h2>הנחיות ההגשה</h2><p>אותן הנחיות לכל הקטגוריות. הנוסח המלא ב<a href="terms.html" style="color:var(--gold-hi)">תקנון</a>.</p></div></div>
-      <ol class="guide-list">
-        <li><div><b>עבודה אחת, לקוחה אחת</b><span>כל התמונות והסרטון בקטגוריה הם של אותה לקוחה ואותו טיפול.</span></div></li>
-        <li><div><b>תמונות באיכות גבוהה, בפלאפון</b><span>באור יום ובלי פלאש, לפחות 2000 פיקסלים בצד הארוך.</span></div></li>
-        <li><div><b>בישיבה, לפני ואחרי</b><span>כל התמונות מצולמות בישיבה, חוץ מהתמונה האחרונה ומהסרטון שמצולמים בשכיבה.</span></div></li>
-        <li><div><b>בלי קונסילר ובלי איפור</b><span>גם בלי לחות, גלוס או וזלין.</span></div></li>
-        <li><div><b>בלי עריכה ובלי פילטרים</b><span>קל לזהות איפור, עריכה או פילטר, ובמקרה כזה העבודה תיפסל.</span></div></li>
-        <li><div><b>סרטון עד 30 שניות</b><span>בשכיבה ומקרוב, רק של האזור המטופל.</span></div></li>
-        <li><div><b>בלי סימנים מזהים</b><span>בלי לוגו, סימן מים או שם הסטודיו. העבודה מזוהה לפי מספר סידורי בלבד.</span></div></li>
-        <li><div><b>לא מפרסמים לפני התוצאות</b><span>אסור להעלות את התמונות לרשת עד פרסום תוצאות התחרות.</span></div></li>
-        <li><div><b>חל איסור לשופטות</b></div></li>
-      </ol>
-    </div>
-    <div class="stack">
-      <div class="panel rv">
-        <h3>מה מעלים</h3>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-8 5-13 12-13s12 5 12 13c0 10-6 20-12 20S12 30 12 20Z"/><path d="M17.500 21.500h4M26.500 21.500h4M21.500 32.500h5M24 23v4"/></svg></span><div class="tx"><b>כל הפנים</b><span>לפני ואחרי, בישיבה</span></div><span class="num" dir="ltr">1–2</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V9h6M34 9h6v6M40 33v6h-6M14 39H8v-6"/><path d="M12 24c3.500-5 7.500-7 12-7s8.500 2 12 7c-3.500 5-7.500 7-12 7s-8.500-2-12-7Z"/><circle cx="24" cy="24" r="3.500"/></svg></span><div class="tx"><b>תקריב של האזור המטופל</b><span>לפני ואחרי, בישיבה, עם עדשה</span></div><span class="num" dir="ltr">3–4</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></svg></span><div class="tx"><b>כל צד, ימין ושמאל</b><span>לפני ואחרי, בישיבה</span></div><span class="num" dir="ltr">5–6</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v25M5 35h38M43 35v4"/><circle cx="12" cy="25" r="5.500"/><path d="M21 31c0-4.500 2.500-7 6-7h7c5 0 8 3 8 7Z"/></svg></span><div class="tx"><b>תמונה בשכיבה</b><span>באיכות גבוהה</span></div><span class="num" dir="ltr">7</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg></span><div class="tx"><b>סרטון בשכיבה</b><span>עד 30 שניות, מקרוב, רק האזור המטופל</span></div><span class="num" dir="ltr">+</span></div>
+  <div class="panel rv" id="guide">
+    <div class="panel-hd"><div><h2>הנחיות לצילום</h2><p>סט צילומים חובה להגשה, לפי הקטגוריה.</p></div>
+      <div class="tabs" data-tabs role="tablist" aria-label="הנחיות לפי קטגוריה" id="gTabs"><button type="button" role="tab" aria-selected="true" aria-controls="g-brows">גבות</button><button type="button" role="tab" aria-selected="false" aria-controls="g-lips">שפתיים</button><button type="button" role="tab" aria-selected="false" aria-controls="g-eyes">עיניים</button></div></div>
+      <div class="gset" id="g-brows">
+        <section class="gbox"><h3 class="gpill b">לפני העבודה</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-brows-1.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-brows-2.webp?v=1" alt="" loading="lazy"><figcaption><b>גבות</b><span>תקריב משותף</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-brows-3.webp?v=1" alt="" loading="lazy"><figcaption><b>גבה ימנית</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-brows-4.webp?v=1" alt="" loading="lazy"><figcaption><b>גבה שמאלית</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">אחרי העבודה</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-brows-5.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-brows-6.webp?v=1" alt="" loading="lazy"><figcaption><b>גבות</b><span>תקריב משותף</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-brows-7.webp?v=1" alt="" loading="lazy"><figcaption><b>גבה ימנית</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-brows-8.webp?v=1" alt="" loading="lazy"><figcaption><b>גבה שמאלית</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">דרישות צילום חובה</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h19l8 8v28H11Z"/><path d="M29 6v9h9M17 23h15M17 29h15M17 35h9"/></svg><b>יש להגיש את כל הסט</b><span>לפני ואחרי</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><circle cx="24" cy="24" r="6"/></svg><b>תמונות חדות ובאיכות גבוהה</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>תאורה טבעית וברורה</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>אותו מרחק, אותה זווית ואותה תאורה</b><span>בצילום לפני ואחרי</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>ללא פילטרים וללא ריטוש</b></li>
+        </ul>
       </div>
+      <div class="gset" id="g-lips" hidden>
+        <section class="gbox"><h3 class="gpill b">לפני הטיפול</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-lips-1.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-lips-2.webp?v=1" alt="" loading="lazy"><figcaption><b>שפתיים</b><span>תקריב מלא</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-lips-3.webp?v=1" alt="" loading="lazy"><figcaption><b>צד ימין</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-lips-4.webp?v=1" alt="" loading="lazy"><figcaption><b>צד שמאל</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">אחרי הטיפול</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-lips-5.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-lips-6.webp?v=1" alt="" loading="lazy"><figcaption><b>שפתיים</b><span>תקריב מלא</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-lips-7.webp?v=1" alt="" loading="lazy"><figcaption><b>צד ימין</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-lips-8.webp?v=1" alt="" loading="lazy"><figcaption><b>צד שמאל</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">דרישות צילום חובה</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>תאורה טבעית</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>רינג לייט</b><span>תאורת טבעת</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>אותו מרחק, אותה תאורה ואותן זוויות</b><span>בצילום לפני ואחרי</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>ללא פילטרים וללא ריטוש</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>תמונה משותפת איתך</b><span>עם המודליסטית</span></li>
+        </ul>
+      </div>
+      <div class="gset" id="g-eyes" hidden>
+        <section class="gbox"><h3 class="gpill b">לפני הטיפול</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-eyes-1.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-eyes-2.webp?v=1" alt="" loading="lazy"><figcaption><b>שתי העיניים</b><span>תקריב מלא</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-eyes-3.webp?v=1" alt="" loading="lazy"><figcaption><b>עין ימין</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-eyes-4.webp?v=1" alt="" loading="lazy"><figcaption><b>עין שמאל</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">אחרי הטיפול</h3><div class="gph">
+          <figure class="f1"><img src="img/guide-eyes-5.webp?v=1" alt="" loading="lazy"><figcaption><b>פנים מלאות</b><span>אנפס</span></figcaption></figure>
+          <figure class="f2"><img src="img/guide-eyes-6.webp?v=1" alt="" loading="lazy"><figcaption><b>שתי העיניים</b><span>תקריב מלא</span></figcaption></figure>
+          <figure class="f3"><img src="img/guide-eyes-7.webp?v=1" alt="" loading="lazy"><figcaption><b>עין ימין</b><span>תקריב</span></figcaption></figure>
+          <figure class="f4"><img src="img/guide-eyes-8.webp?v=1" alt="" loading="lazy"><figcaption><b>עין שמאל</b><span>תקריב</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">דרישות צילום חובה</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>תאורה טבעית</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>רינג לייט</b><span>תאורת טבעת</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>אותו מרחק, אותה תאורה ואותן זוויות</b><span>בצילום לפני ואחרי</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>ללא פילטרים וללא ריטוש</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>תמונה משותפת איתך</b><span>עם המודליסטית</span></li>
+        </ul>
+      </div>
+    <div class="gmore"><h3 class="gh">חשוב לדעת לפני ההגשה</h3>
+      <ul>
+        <li><b>תמונה וסרטון בשכיבה.</b> מוסיפים לסט תמונה אחת בשכיבה וסרטון עד 30 שניות, מקרוב, של האזור המטופל.</li>
+        <li><b>בלי קונסילר ובלי איפור.</b> גם בלי לחות, גלוס או וזלין.</li>
+        <li><b>בלי סימנים מזהים.</b> בלי לוגו, סימן מים או שם הסטודיו.</li>
+        <li><b>לא מפרסמים לפני התוצאות.</b> אסור להעלות את התמונות לרשת עד פרסום תוצאות התחרות.</li>
+        <li><b>חל איסור לשופטות</b></li>
+      </ul>
+      <p class="muted small">הנוסח המלא ב<a href="terms.html" style="color:var(--gold-hi)">תקנון</a>.</p>
     </div>
   </div>
 
@@ -153,7 +219,10 @@ function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','טרם הוגשה'],review:['gold','ממתינה לבדיקה'],fix:['warn','נפתחה לתיקון'],approved:['ok','אושרה']};
 document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">נשלחה</span>':'')+'</button>'}).join('');
-function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · ההגשה נסגרה':'');
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=c==='lips'?'lips':c==='liner'?'eyes':'brows';document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
+ /* the example in each box is of the chosen category: the place of the box's photo in the guide */
+ [1,5,2,6,3,4,7,8].forEach(function(n,i){var b=zones[i].querySelector('.smp');b.classList.toggle('w',i===2||i===3);b.querySelector('img').src='img/guide-'+g+'-'+n+'.webp?v=1'});
+ var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · ההגשה נסגרה':'');
  document.getElementById('fixNote').hidden=!fx;document.getElementById('fixTxt').textContent=fx?M.wnote[c]:'';
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
  /* photos already sent stay in place, so only the ones to correct need replacing */

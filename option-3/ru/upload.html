@@ -16,12 +16,24 @@
 .drop .vn{display:none}.drop.vid.has .vn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:absolute;inset:0;padding:16px;background:#0B1530;color:#fff;font-size:14px;overflow-wrap:anywhere}
 .lrow .num{font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold-hi)}.lrow .ic svg{width:26px;height:26px}
 .slot .lab span{font-weight:400;color:var(--mute-dk);font-size:13px}
-.guide-list{counter-reset:g;display:grid;gap:0}
-.guide-list li{counter-increment:g;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line-dk)}
-.guide-list li:last-child{border-bottom:0}
-.guide-list li::before{content:counter(g,decimal-leading-zero);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.guide-list b{display:block;font-size:16px}
-.guide-list span{font-size:14.5px;color:var(--mute-dk);line-height:1.55}
+#guide .panel-hd{align-items:center;flex-wrap:wrap;gap:16px}
+.gset[hidden]{display:none}.gbox{position:relative;margin-top:34px;padding:38px 20px 20px;border-radius:16px;background:rgba(6,11,26,.35);box-shadow:inset 0 0 0 1px var(--line-gd)}
+.gpill{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:8px 30px 9px;border-radius:999px;font-size:17px;line-height:1.2;white-space:nowrap}
+.gpill.b{background:var(--gold-grad);color:var(--ink)}.gpill.a{background:#0B1530;color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.gph{display:grid;grid-template-columns:.8fr 1.75fr 1fr 1fr;gap:16px}
+.gph figure{margin:0;min-width:0}.gph img{display:block;width:100%;height:clamp(150px,16.5vw,218px);object-fit:cover;border-radius:12px}
+.gph figcaption{margin-top:10px;text-align:center;line-height:1.35}.gph figcaption b{display:block;font-size:15.5px}.gph figcaption span{font-size:13.5px;color:var(--mute-dk)}
+.gh{margin-top:34px;font-size:19px;text-align:center}
+.grules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.grules li{padding:4px 14px;text-align:center;line-height:1.4}.grules li+li{border-inline-start:1px solid var(--line-gd)}
+.grules svg{display:block;width:40px;height:40px;margin:0 auto 12px;color:var(--gold-hi)}.grules b{display:block;font-size:15px;text-wrap:balance}.grules span{font-size:13.5px;color:var(--mute-dk)}
+.gmore{margin-top:34px;padding-top:2px;border-top:1px solid var(--line-dk)}.gmore .gh{margin-top:26px;text-align:start}
+.gmore ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px;margin:14px 0 16px}.gmore li{position:relative;padding-inline-start:18px;font-size:14.5px;line-height:1.55;color:var(--mute-dk)}.gmore li b{color:#fff}
+.gmore li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.smp.w{aspect-ratio:2/1}
+@media (max-width:860px){.gbox{padding:32px 12px 14px}.gph{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.gph .f2{grid-column:1/-1;order:-1}.gph img{height:auto;aspect-ratio:1/1.05}.gph .f2 img{aspect-ratio:2/1}.gph figcaption b{font-size:14px}.gph figcaption span{font-size:12.5px}
+.grules{grid-template-columns:minmax(0,1fr)}.grules li,.grules li+li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;text-align:start;padding:12px 2px;border:0;border-bottom:1px solid var(--line-dk)}.grules li:last-child{border-bottom:0}.grules svg{width:32px;height:32px;margin:0;grid-row:span 2}.grules li>b:last-child{grid-row:span 2}.grules span{grid-column:2}
+.gmore ul{grid-template-columns:minmax(0,1fr)}#guide .tabs{width:100%}}
 .ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ex figure{display:flex;flex-direction:column;gap:10px}
 .ex .img{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-dk)}
@@ -60,30 +72,84 @@
 <section class="wrap sec-gap stack" style="gap:24px">
   <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>Отправка пока закрыта: ваша оплата ожидает подтверждения.</b><br>Когда менеджер конкурса подтвердит оплату, здесь откроется форма отправки. А пока можно изучить правила и примеры.</div></div>
 
-  <div class="grid-side" id="guide">
-    <div class="panel rv">
-      <div class="panel-hd"><div><h2>Требования к работам</h2><p>Одинаковые требования для всех категорий. Полный текст: раздел <a href="terms.html" style="color:var(--gold-hi)">«Правила»</a>.</p></div></div>
-      <ol class="guide-list">
-        <li><div><b>Одна работа, одна клиентка</b><span>Все фото и видео в категории — одной клиентки и одной процедуры.</span></div></li>
-        <li><div><b>Фото высокого качества, на телефон</b><span>При дневном свете и без вспышки, не менее 2000 пикселей по длинной стороне.</span></div></li>
-        <li><div><b>Сидя, до и после</b><span>Все фото делаются сидя, кроме последнего фото и видео — они снимаются лёжа.</span></div></li>
-        <li><div><b>Без консилера и макияжа</b><span>А также без увлажняющих средств, блеска и вазелина.</span></div></li>
-        <li><div><b>Без обработки и фильтров</b><span>Макияж, обработку и фильтры легко заметить, и такая работа будет дисквалифицирована.</span></div></li>
-        <li><div><b>Видео до 30 секунд</b><span>Лёжа, крупным планом, только обработанная зона.</span></div></li>
-        <li><div><b>Без опознавательных знаков</b><span>Без логотипа, водяного знака и названия студии. Работа определяется только по порядковому номеру.</span></div></li>
-        <li><div><b>Не публиковать до результатов</b><span>Нельзя выкладывать фотографии в интернет до объявления результатов чемпионата.</span></div></li>
-        <li><div><b>Для судей действует запрет</b></div></li>
-      </ol>
-    </div>
-    <div class="stack">
-      <div class="panel rv">
-        <h3>Что загрузить</h3>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-8 5-13 12-13s12 5 12 13c0 10-6 20-12 20S12 30 12 20Z"/><path d="M17.500 21.500h4M26.500 21.500h4M21.500 32.500h5M24 23v4"/></svg></span><div class="tx"><b>Лицо полностью</b><span>До и после, сидя</span></div><span class="num" dir="ltr">1–2</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V9h6M34 9h6v6M40 33v6h-6M14 39H8v-6"/><path d="M12 24c3.500-5 7.500-7 12-7s8.500 2 12 7c-3.500 5-7.500 7-12 7s-8.500-2-12-7Z"/><circle cx="24" cy="24" r="3.500"/></svg></span><div class="tx"><b>Обработанная зона крупно</b><span>До и после, сидя, с линзой</span></div><span class="num" dir="ltr">3–4</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 40v-7c-3-3-4-7-4-11 0-9 6-15 14-15 7 0 11 4 11 10l3.500 7-3.500 1.500V31c0 2-1 3-3 3h-4v6"/><path d="M29 19.500h3"/></svg></span><div class="tx"><b>Каждая сторона, правая и левая</b><span>До и после, сидя</span></div><span class="num" dir="ltr">5–6</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v25M5 35h38M43 35v4"/><circle cx="12" cy="25" r="5.500"/><path d="M21 31c0-4.500 2.500-7 6-7h7c5 0 8 3 8 7Z"/></svg></span><div class="tx"><b>Фото лёжа</b><span>Высокое качество</span></div><span class="num" dir="ltr">7</span></div>
-        <div class="lrow"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg></span><div class="tx"><b>Видео лёжа</b><span>До 30 секунд, крупно, только обработанная зона</span></div><span class="num" dir="ltr">+</span></div>
+  <div class="panel rv" id="guide">
+    <div class="panel-hd"><div><h2>Требования к фото</h2><p>Обязательный набор фото по категориям.</p></div>
+      <div class="tabs" data-tabs role="tablist" aria-label="Требования по категориям" id="gTabs"><button type="button" role="tab" aria-selected="true" aria-controls="g-brows">Брови</button><button type="button" role="tab" aria-selected="false" aria-controls="g-lips">Губы</button><button type="button" role="tab" aria-selected="false" aria-controls="g-eyes">Глаза</button></div></div>
+      <div class="gset" id="g-brows">
+        <section class="gbox"><h3 class="gpill b">До работы</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-brows-1.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-brows-2.webp?v=1" alt="" loading="lazy"><figcaption><b>Брови</b><span>Общий крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-brows-3.webp?v=1" alt="" loading="lazy"><figcaption><b>Правая бровь</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-brows-4.webp?v=1" alt="" loading="lazy"><figcaption><b>Левая бровь</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">После работы</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-brows-5.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-brows-6.webp?v=1" alt="" loading="lazy"><figcaption><b>Брови</b><span>Общий крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-brows-7.webp?v=1" alt="" loading="lazy"><figcaption><b>Правая бровь</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-brows-8.webp?v=1" alt="" loading="lazy"><figcaption><b>Левая бровь</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">Обязательные требования к съёмке</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h19l8 8v28H11Z"/><path d="M29 6v9h9M17 23h15M17 29h15M17 35h9"/></svg><b>Отправьте весь набор</b><span>До и после</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><circle cx="24" cy="24" r="6"/></svg><b>Чёткие фото высокого качества</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>Ясный естественный свет</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>То же расстояние, ракурс и свет</b><span>На фото до и после</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>Без фильтров и ретуши</b></li>
+        </ul>
       </div>
+      <div class="gset" id="g-lips" hidden>
+        <section class="gbox"><h3 class="gpill b">До процедуры</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-lips-1.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-lips-2.webp?v=1" alt="" loading="lazy"><figcaption><b>Губы</b><span>Полный крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-lips-3.webp?v=1" alt="" loading="lazy"><figcaption><b>Правая сторона</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-lips-4.webp?v=1" alt="" loading="lazy"><figcaption><b>Левая сторона</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">После процедуры</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-lips-5.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-lips-6.webp?v=1" alt="" loading="lazy"><figcaption><b>Губы</b><span>Полный крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-lips-7.webp?v=1" alt="" loading="lazy"><figcaption><b>Правая сторона</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-lips-8.webp?v=1" alt="" loading="lazy"><figcaption><b>Левая сторона</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">Обязательные требования к съёмке</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>Естественный свет</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>Кольцевая лампа</b><span>Кольцевой свет</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>То же расстояние, свет и ракурсы</b><span>На фото до и после</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>Без фильтров и ретуши</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>Совместное фото с вами</b><span>С моделью</span></li>
+        </ul>
+      </div>
+      <div class="gset" id="g-eyes" hidden>
+        <section class="gbox"><h3 class="gpill b">До процедуры</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-eyes-1.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-eyes-2.webp?v=1" alt="" loading="lazy"><figcaption><b>Оба глаза</b><span>Полный крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-eyes-3.webp?v=1" alt="" loading="lazy"><figcaption><b>Правый глаз</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-eyes-4.webp?v=1" alt="" loading="lazy"><figcaption><b>Левый глаз</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <section class="gbox"><h3 class="gpill a">После процедуры</h3><div class="gph">
+          <figure class="f1"><img src="../img/guide-eyes-5.webp?v=1" alt="" loading="lazy"><figcaption><b>Лицо полностью</b><span>Анфас</span></figcaption></figure>
+          <figure class="f2"><img src="../img/guide-eyes-6.webp?v=1" alt="" loading="lazy"><figcaption><b>Оба глаза</b><span>Полный крупный план</span></figcaption></figure>
+          <figure class="f3"><img src="../img/guide-eyes-7.webp?v=1" alt="" loading="lazy"><figcaption><b>Правый глаз</b><span>Крупный план</span></figcaption></figure>
+          <figure class="f4"><img src="../img/guide-eyes-8.webp?v=1" alt="" loading="lazy"><figcaption><b>Левый глаз</b><span>Крупный план</span></figcaption></figure>
+        </div></section>
+        <h3 class="gh">Обязательные требования к съёмке</h3>
+        <ul class="grules">
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7.500"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M36.700 11.300l-3.500 3.500M14.800 33.200l-3.500 3.500"/></svg><b>Естественный свет</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>Кольцевая лампа</b><span>Кольцевой свет</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>То же расстояние, свет и ракурсы</b><span>На фото до и после</span></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>Без фильтров и ретуши</b></li>
+          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>Совместное фото с вами</b><span>С моделью</span></li>
+        </ul>
+      </div>
+    <div class="gmore"><h3 class="gh">Важно знать перед отправкой</h3>
+      <ul>
+        <li><b>Фото и видео лёжа.</b> Добавьте к набору одно фото лёжа и видео до 30 секунд крупным планом обработанной зоны.</li>
+        <li><b>Без консилера и макияжа.</b> А также без увлажняющих средств, блеска и вазелина.</li>
+        <li><b>Без опознавательных знаков.</b> Без логотипа, водяного знака или названия студии.</li>
+        <li><b>Не публикуйте до результатов.</b> Нельзя выкладывать фотографии в интернет до объявления результатов чемпионата.</li>
+        <li><b>Для судей действует запрет</b></li>
+      </ul>
+      <p class="muted small">Полный текст в <a href="terms.html" style="color:var(--gold-hi)">«Правила»</a>.</p>
     </div>
   </div>
 
@@ -154,7 +220,10 @@ function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','Ещё не отправлена'],review:['gold','Ожидает проверки'],fix:['warn','Открыта для исправления'],approved:['ok','Одобрена']};
 document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');
-function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · приём работ закрыт':'');
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=c==='lips'?'lips':c==='liner'?'eyes':'brows';document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
+ 
+ [1,5,2,6,3,4,7,8].forEach(function(n,i){var b=zones[i].querySelector('.smp');b.classList.toggle('w',i===2||i===3);b.querySelector('img').src='../img/guide-'+g+'-'+n+'.webp?v=1'});
+ var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · приём работ закрыт':'');
  document.getElementById('fixNote').hidden=!fx;document.getElementById('fixTxt').textContent=fx?M.wnote[c]:'';
  document.querySelectorAll('#catTabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
  
