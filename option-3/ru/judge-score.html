@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=8">
+<link rel="stylesheet" href="../assets/app.css?v=9">
 <style>
 .js-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px 22px}
 .js-top .crumb{display:flex;align-items:center;gap:14px}
@@ -75,9 +75,9 @@
     </form>
   </div>
 </main>
-<script src="../assets/db.ru.js?v=4"></script>
-<script type="ep" src="../assets/app.ru.js?v=20"></script>
-<script type="ep" src="../assets/scores.ru.js?v=4"></script>
+<script src="../assets/db.ru.js?v=5"></script>
+<script type="ep" src="../assets/app.ru.js?v=21"></script>
+<script type="ep" src="../assets/scores.ru.js?v=5"></script>
 <script type="ep">
 (function(){var CR=[['Симметрия','Соответствие обоих глаз'],['Чистота линии','Чёткая линия без растекания пигмента'],['Толщина и кончик','Ровная толщина и кончик, подходящий к глазу'],['Насыщенность цвета','Равномерный пигмент по всей длине'],['Соответствие глазу','Форма, подходящая к строению глаза'],['Бережность к коже','Без травм и лишнего отёка'],['Общее впечатление','Качество работы в целом'],['Фото и оформление','Соответствие требованиям к работам'],['Сложность','Уровень технической сложности'],['Завершённость','Мелкие детали и финальные штрихи']];
 var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=MY.filter(function(x){return x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];

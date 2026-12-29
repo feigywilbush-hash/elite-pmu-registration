@@ -52,11 +52,28 @@ var LOAD={
  judge:function(){return rpc('judge_works').then(function(j){D.locked=j.locked;D.judge={id:j.id,name:j.name,cats:j.categories};D.judges=[D.judge];D.scores={};
   return sign('works',[].concat.apply([],j.works.map(function(w){return w.photos.map(small)}))).then(function(T){D.all=j.works.map(function(w){if(w.score){D.scores[w.id]={};D.scores[w.id][j.id]=w.score}
    return {k:w.id,id:'#'+w.ser,c:w.category,l:w.level,n:'',p:T[small(w.photos[3])]||'',ps:w.photos.map(function(p){return T[small(p)]||''}),paths:w.photos,video:w.video,locked:!!w.locked,tech:w.technique,pig:w.pigment}})})})}};
+/* view=1 in the address, opened from the managers' site map: the page is shown with sample data, and nothing is saved or sent.
+   The contestants' and judges' pages open this way only for a manager; the database is not asked for anyone's details. */
+function sample(role,page){var IM=[1,2,3,4,5,6,7,8,9].map(function(n){return 'img/shot-'+n+'.webp'}),day='2027-01-10T10:00:00Z';
+ function wk(c,p){return {k:'sample-'+c,c:c,n:'',p:p,ps:IM,paths:IM,video:'',locked:false,tech:'',pig:''}}
+ if(role==='contestant'){var r={id:'sample',ser:'EP-27-0000',first_name:'דנה',last_name:'לוי',email:'dana@example.com',phone:'050-000-0000',cert_name:'Dana Levi',address:'רחוב הדוגמה 1',categories:['powder','lips'],levels:{powder:'master',lips:'junior'},level:'master',display:'full',country:'il',years:'3-5',created_at:day,amount:800,pay_method:'bit',pay_status:'paid'},T={};
+  IM.forEach(function(p){T[small(p)]=p});D.me=toReg(r,[{id:'sample-w',registration_id:'sample',category:'powder',status:'approved',photos:IM,video:'',submitted_at:day}],{},T,{});D.regs=[D.me];
+  if(page==='certificate.html')D.pub={at:day,groups:{}}}
+ else{D.judge={id:1,name:'שופטת לדוגמה',cats:['powder','lips','liner']};D.judges=[D.judge];D.name=D.judge.name;
+  D.all=[['powder','master',IM[3],'#0001'],['lips','junior','img/real-lips.webp','#0002'],['liner','master','img/real-liner.webp','#0003']].map(function(x){var w=wk(x[0],x[2]);w.l=x[1];w.id=x[3];if(x[0]!=='powder'){w.ps=[];w.paths=[]}return w});
+  D.scores={'sample-lips':{1:{v:[9,8,9,8,9,9,8,9,8,9],cm:'',done:true}}}}}
+function viewing(){D.view=true;
+ var stop=function(){toast('זו תצוגה בלבד, שום דבר לא נשמר');return new Promise(function(){})};
+ ['rpc','upload','saveMe','enter','signIn','signUp','forgot','newPassword'].forEach(function(k){D[k]=stop});
+ D.sign=function(b,l){var o={};l.forEach(function(p){if(p)o[p]=p});return Promise.resolve(o)};D.signOut=function(){return Promise.resolve()};
+ /* links between these pages keep the view */
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||!/\/(account|upload|certificate|judge|judge-score|register|login)\.html$/.test(a.pathname))return;var u=new URL(a.href);u.searchParams.set('view','1');a.href=u.href},true)}
 function who(){return rpc('whoami')}
 function home(w){return w.role==='contestant'&&!w.registered?'register.html':HOME[w.role]}
 /* resolves to true when the page is about to be replaced */
 function load(){var role=document.body.dataset.role,page=document.body.dataset.page,q=new URLSearchParams(location.search);
  if(role==='public'){
+  if(q.has('view')){viewing();if(q.has('reset'))D.recovery=true;return Promise.resolve()}
   if(page==='results.html')return loadPub();
   if(page!=='login.html')return Promise.resolve();
   /* the emailed link for a new password brings a session in the address */
@@ -66,6 +83,8 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
   return token().then(function(t){return t&&who().then(function(w){location.replace(home(w));return true})},function(){})}
  return token().then(function(t){if(!t){location.replace('login.html');return true}
   return who().then(function(w){D.certs=!!w.certificates;
+   if(w.role==='admin'&&role!=='admin'&&q.has('view')&&!(page==='certificate.html'&&D.certs)){D.certs=false;viewing();sample(role,page);return}
+   if(w.role==='admin'&&page==='pages.html'){D.name=w.name||'';return}
    /* a manager with this permission opens everyone's certificate: certificate.html?ser=number */
    if(page==='certificate.html'&&D.certs){role=document.body.dataset.role='admin';D.name=w.name||'';return LOAD.admin().then(function(){D.me=D.regs.filter(function(m){return m.ser===q.get('ser')})[0]||D.regs[0]||null})}
    if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}

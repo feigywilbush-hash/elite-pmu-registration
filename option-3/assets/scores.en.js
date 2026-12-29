@@ -12,7 +12,7 @@ function jcode(j){return ('0'+j.id).slice(-2)}
 var ALL=[];
 function gather(){ALL=DB.all||[];if(DB.all)return;regs().forEach(function(m){m.cats.forEach(function(c){if(m.wst[c]==='approved')ALL.push({k:m.works['id_'+c],id:'#'+m.ser.slice(-4),c:c,l:m.lvs[c],n:shownName(m),p:okImg(m.works[c])})})})}
 gather();
-function okImg(x){return typeof x==='string'&&/^https?:\/\/[^"<>]+\/storage\/v1\/object\/sign\//.test(x)?x:''}
+function okImg(x){if(DB.view&&/^(\.\.\/)?img\/[\w.-]+$/.test(x))return x;return typeof x==='string'&&/^https?:\/\/[^"<>]+\/storage\/v1\/object\/sign\//.test(x)?x:''}
 function pic(src,alt){return src?'<img src="'+src+'" alt="'+(alt||'')+'">':'<span class="muted small" style="display:grid;place-items:center;height:100%">No photo</span>'}
 function sum(v){return v.reduce(function(a,b){return a+b},0)}
 function entry(w,j){return (DB.scores[w.k]||{})[j]||null}

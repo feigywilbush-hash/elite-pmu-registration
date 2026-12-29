@@ -14,7 +14,7 @@ var NAV={
  public:[['index.html','דף הבית'],['results.html','תוצאות'],['login.html','כניסה']],
  contestant:[['account.html','האזור שלי'],['upload.html','הגשת עבודה']].concat(RESULTS?[['certificate.html','תעודת השתתפות']]:[],[['account.html#details','הפרטים שלי']]),
  judge:[['judge.html','עבודות לשיפוט'],['judge-score.html','מסך שיפוט']],
- admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']].concat(DATA.certs?[['certificate.html','תעודות']]:[])
+ admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']].concat(DATA.certs?[['certificate.html','תעודות']]:[],[['pages.html','מפת אתר']])
 };
 /* who is signed in; the data comes from assets/db.js */
 var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');
@@ -55,6 +55,9 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · תחרות בינלאומית באיפור קבוע</span><span class="tels">צור קשר: <a class="tel" dir="ltr" href="tel:+972504173604">050-417-3604</a> <a class="tel" dir="ltr" href="tel:+972544443109">054-444-3109</a></span><nav aria-label="קישורים משפטיים"><a href="contact.html">אודות ויצירת קשר</a><a href="contact.html#cancel">ביטול עסקה</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
+
+/* a page opened from the managers' site map */
+if(DATA.view)(function(){var v=document.createElement('div');v.className='viewbar';v.innerHTML='<span>תצוגה עם נתונים לדוגמה</span><a href="pages.html">חזרה למפת האתר</a>';document.body.appendChild(v)})();
 
 /* reveal */
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
