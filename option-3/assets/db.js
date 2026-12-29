@@ -59,12 +59,15 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
   if(page==='results.html')return loadPub();
   if(page!=='login.html')return Promise.resolve();
   /* the emailed link for a new password brings a session in the address */
-  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')&&h.get('type')==='recovery')try{keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=true}catch(e){D.badLink=true}
+  var h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')&&/^(recovery|invite)$/.test(h.get('type')))try{keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')});D.recovery=true}catch(e){D.badLink=true}
   if(h.get('error'))D.badLink=true;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   if(D.recovery||q.has('join')||!S)return Promise.resolve();
   return token().then(function(t){return t&&who().then(function(w){location.replace(home(w));return true})},function(){})}
  return token().then(function(t){if(!t){location.replace('login.html');return true}
-  return who().then(function(w){if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
+  return who().then(function(w){D.certs=!!w.certificates;
+   /* a manager with this permission opens everyone's certificate: certificate.html?ser=number */
+   if(page==='certificate.html'&&D.certs){role=document.body.dataset.role='admin';D.name=w.name||'';return LOAD.admin().then(function(){D.me=D.regs.filter(function(m){return m.ser===q.get('ser')})[0]||D.regs[0]||null})}
+   if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
 Object.assign(D,{rpc:rpc,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},

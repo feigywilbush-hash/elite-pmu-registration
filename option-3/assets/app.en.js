@@ -14,7 +14,7 @@ var NAV={
  public:[['index.html','Home'],['results.html','Results'],['login.html','Sign in']],
  contestant:[['account.html','My area'],['upload.html','Submit work']].concat(RESULTS?[['certificate.html','Certificate of participation']]:[],[['account.html#details','My details']]),
  judge:[['judge.html','Works to judge'],['judge-score.html','Scoring screen']],
- admin:[['admin.html','Contestants and works'],['admin-results.html','Results and report'],['results.html','Public page']]
+ admin:[['admin.html','Contestants and works'],['admin-results.html','Results and report'],['results.html','Public page']].concat(DATA.certs?[['certificate.html','Certificates']]:[])
 };
 
 var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');

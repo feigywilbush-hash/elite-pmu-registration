@@ -54,6 +54,7 @@
 </section>
 <section class="wrap">
   <div class="note info lockbar no-print" id="lockNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span id="cL">התעודה תופיע כאן אחרי פרסום התוצאות.</span></div></div>
+  <div class="field no-print" id="pickF" hidden style="max-width:420px;margin:0 auto 26px"><label for="pick">מתמודדת</label><select class="select" id="pick"></select></div>
   <div class="stage" id="stage" data-locked="התעודה תיפתח להדפסה עם פרסום התוצאות">
     <div class="cert-frame rv">
       <div class="cert" id="cert">
@@ -68,7 +69,7 @@
           <div class="foot-c">
             <div class="sigs">
               <div class="sig"><i>Y. Eshel</i><b>יוכי אשל</b>צוות התחרות</div>
-              <div class="sig"><i>T. Yadai</i><b>צופיה ידעי</b>צוות התחרות</div>
+              <div class="sig"><i>Z. Yadayi</i><b>צופיה ידעי</b>צוות התחרות</div>
               <div class="sig"><i>A. Sokolov</i><b>אלן סוקולוב</b>צוות התחרות</div>
             </div>
             <span></span>
@@ -81,19 +82,27 @@
   </div>
 </section>
 </main>
-<script src="assets/db.js?v=2"></script>
+<script src="assets/db.js?v=3"></script>
 <script type="ep" src="assets/app.js?v=19"></script>
 <script type="ep" src="assets/scores.js?v=3"></script>
 <script type="ep">
 /* printing opens when the results are published, for contestants who submitted at least one work */
-(function(){var pub=!!published(),w=worksOf(ME),sent=ME.cats.some(function(c){return w[c]}),open=pub&&sent;
+(function(){
+/* a manager who may see all the certificates picks one, at any time */
+if(DB.certs){document.querySelector('.ph-sec h1').innerHTML='התעודות <span class="gd">של כולן.</span>';document.getElementById('cP').textContent='כך התעודה תיראה אצל כל מתמודדת. הצפייה פתוחה רק לך, גם לפני פרסום התוצאות.';
+ if(!ME){document.getElementById('stage').hidden=true;document.getElementById('cL').textContent='עוד אין הרשמות. כל הרשמה חדשה תופיע כאן.';return}
+ var s=document.getElementById('pick');document.getElementById('lockNote').hidden=true;document.getElementById('pickF').hidden=false;
+ regs().forEach(function(m){s.add(new Option(m.ser+' · '+(m.fn+' '+(m.ln||'')).trim(),m.ser,false,m===ME))});
+ s.addEventListener('change',function(){location.search='?ser='+encodeURIComponent(s.value)});return}
+var pub=!!published(),w=worksOf(ME),sent=ME.cats.some(function(c){return w[c]}),open=pub&&sent;
 document.body.classList.toggle('locked',!open);document.getElementById('stage').hidden=!pub;document.querySelectorAll('.actions button').forEach(function(b){b.disabled=!open});
 if(open){document.getElementById('lockNote').hidden=true;document.getElementById('cH').textContent='מוכנה למסגור.';document.getElementById('cP').textContent='אפשר להוריד ולהדפיס. מודפסת ב-A4 לרוחב.'}
 else if(pub)document.getElementById('cL').textContent='התעודה ניתנת למי שהגישה עבודה אחת לפחות, ולא נמצאה הגשה שלך.'})();
 </script>
-<script type="ep">(function(){var M=ME;
+<script type="ep">(function(){var M=ME;if(!M)return;
 setTimeout(function(){var cn=M&&M.cen;if(cn)document.querySelector('.name').textContent=cn;
-if(M.cats.some(function(k){return M.works[k]})){var c=M.cats.filter(function(k){return M.works[k]}).map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'בקטגוריית':'בקטגוריות';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' ו'+c[c.length-1]:c[0]}
+var sent=M.cats.filter(function(k){return M.works[k]});if(DB.certs&&!sent.length)sent=M.cats;
+if(sent.length){var c=sent.map(function(k){return CAT[k]});document.getElementById('cCatsL').textContent=c.length===1?'בקטגוריית':'בקטגוריות';document.getElementById('cCats').textContent=c.length>1?c.slice(0,-1).join(', ')+' ו'+c[c.length-1]:c[0]}
 if(M&&M.lv)document.getElementById('cLv').textContent=LVL[M.lv]},20)})();</script>
 </body>
 </html>
