@@ -103,7 +103,7 @@
           <div class="blk-hd"><h3 id="gCat">קטגוריות</h3><span id="catCount">נבחרו: 0</span></div>
           <div class="opts c5" id="cats" role="group" aria-labelledby="gCat">
             <label class="opt cat"><input type="checkbox" name="cat" value="lips" data-n="שפתיים"><span class="in"><span class="pic"><img src="img/real-lips.webp?v=21" alt="" loading="lazy"></span><span class="t">שפתיים</span><span class="tick"></span></span></label>
-            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="אייליינר"><span class="in"><span class="pic"><img src="img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">אייליינר</span><span class="tick"></span></span></label>
+            <label class="opt cat"><input type="checkbox" name="cat" value="liner" data-n="אייליינר מעושן"><span class="in"><span class="pic"><img src="img/real-liner.webp?v=21" alt="" loading="lazy"></span><span class="t">אייליינר מעושן</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="powder" data-n="גבות פודרה"><span class="in"><span class="pic"><img src="img/real-powder.webp?v=21" alt="" loading="lazy"></span><span class="t">גבות פודרה</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="micro" data-n="מיקרובליידינג"><span class="in"><span class="pic"><img src="img/real-micro.webp?v=21" alt="" loading="lazy"></span><span class="t">מיקרובליידינג</span><span class="tick"></span></span></label>
             <label class="opt cat"><input type="checkbox" name="cat" value="hyper" data-n="שיטת השערה במכשיר"><span class="in"><span class="pic"><img src="img/real-hyper.webp?v=21" alt="" loading="lazy"></span><span class="t">שיטת השערה במכשיר</span><span class="tick"></span></span></label>
@@ -216,7 +216,7 @@
 </section>
 </main>
 <script src="assets/db.js?v=2"></script>
-<script type="ep" src="assets/app.js?v=17"></script>
+<script type="ep" src="assets/app.js?v=19"></script>
 <script type="ep">
 (function(){
  /* the early price ends on 30.01.27 and registration on 28.02.27; the database keeps the same dates (db/3-hardening.sql) */
@@ -240,7 +240,7 @@
   if(!navigator.clipboard){toast(msg.replace('המספר הועתק','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  // The payment is approved by a manager (admin.html); works can be submitted only after that. The number and the sum are set by the database.
- var TERMS='2026-12-28'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
+ var TERMS='2026-12-29'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('שומרים את ההרשמה');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),

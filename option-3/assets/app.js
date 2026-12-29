@@ -20,7 +20,7 @@ var NAV={
 var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');
 var WHO={contestant:['','','מתמודדת'],judge:['ש',NAME||'שופטת','שופטת'],admin:[NAME.charAt(0),NAME,'מנהלת']};
 /* names by key: registration data is stored as keys, so it reads the same in every language */
-var CAT={lips:'שפתיים',liner:'אייליינר',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'},LVL={junior:'ג\'וניור',master:'מאסטר'};
+var CAT={lips:'שפתיים',liner:'אייליינר מעושן',powder:'גבות פודרה',micro:'מיקרובליידינג',hyper:'שיטת השערה במכשיר'},LVL={junior:'ג\'וניור',master:'מאסטר'};
 /* a name in English letters, for the certificate */
 var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
@@ -48,7 +48,7 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  var out=h.querySelector('.who');if(out)out.addEventListener('click',function(e){e.preventDefault();DATA.signOut().then(function(){location.href='login.html'})});
  var bg=h.querySelector('.burger');if(bg){var nv=h.querySelector('nav.main');nv.id='mainNav';bg.setAttribute('aria-controls','mainNav');var menu=function(o){h.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};bg.addEventListener('click',function(){var o=!h.classList.contains('open');menu(o);if(o){var a=nv.querySelector('a');if(a)setTimeout(function(){a.focus()},60)}});
   h.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){menu(false);bg.focus()}});nv.addEventListener('focusout',function(e){if(h.classList.contains('open')&&e.relatedTarget&&!h.contains(e.relatedTarget))menu(false)})}
- if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · תחרות בינלאומית באיפור קבוע</span><span class="tels">צור קשר: <a class="tel" dir="ltr" href="tel:+972504173604">050-417-3604</a> <a class="tel" dir="ltr" href="tel:+972548867109">054-886-7109</a></span><nav aria-label="קישורים משפטיים"><a href="contact.html">אודות ויצירת קשר</a><a href="contact.html#cancel">ביטול עסקה</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div>';b.appendChild(f)}
+ if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · תחרות בינלאומית באיפור קבוע</span><span class="tels">צור קשר: <a class="tel" dir="ltr" href="tel:+972504173604">050-417-3604</a> <a class="tel" dir="ltr" href="tel:+972544443109">054-444-3109</a></span><nav aria-label="קישורים משפטיים"><a href="contact.html">אודות ויצירת קשר</a><a href="contact.html#cancel">ביטול עסקה</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
 
