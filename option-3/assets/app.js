@@ -14,7 +14,7 @@ var NAV={
  public:[['index.html','דף הבית'],['results.html','תוצאות'],['login.html','כניסה']],
  contestant:[['account.html','האזור שלי'],['upload.html','הגשת עבודה']].concat(RESULTS?[['certificate.html','תעודת השתתפות']]:[],[['account.html#details','הפרטים שלי']]),
  judge:[['judge.html','עבודות לשיפוט'],['judge-score.html','מסך שיפוט']],
- admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח'],['results.html','עמוד ציבורי']].concat(DATA.certs?[['certificate.html','תעודות']]:[],[['pages.html','מפת אתר']])
+ admin:[['admin.html','מתמודדות ועבודות'],['admin-results.html','תוצאות ודוח']].concat(DATA.certs?[['certificate.html','תעודות']]:[],[['pages.html','מפת אתר']])
 };
 /* who is signed in; the data comes from assets/db.js */
 var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');
