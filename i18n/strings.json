@@ -579,18 +579,6 @@
   "Results and report | Elite PMU admin",
   "Результаты и отчёт | Управление Elite PMU"
  ],
- "ממשק תוצאות": [
-  "Results dashboard",
-  "Панель результатов"
- ],
- "הציונים מתכנסים": [
-  "The scores come together",
-  "Оценки складываются"
- ],
- "לדירוג.": [
-  "into a ranking.",
-  "в рейтинг."
- ],
  "ריכוז הציונים של כל השופטות, ממוצע ודירוג סופי לכל קטגוריה ורמה. כשהכל מוכן, נועלים, מפרסמים ומדפיסים דוח.": [
   "All the judges' scores in one place, with the average and final ranking for each category and level. When everything is ready, lock, publish and print a report.",
   "Оценки всех судей, средний балл и итоговый рейтинг по каждой категории и уровню. Когда всё готово, зафиксируйте результаты, опубликуйте их и распечатайте отчёт."
@@ -674,10 +662,6 @@
  "ניהול התחרות | Elite PMU": [
   "Competition management | Elite PMU",
   "Управление чемпионатом | Elite PMU"
- ],
- "ניהול · Elite PMU 2027": [
-  "Management · Elite PMU 2027",
-  "Управление · Elite PMU 2027"
  ],
  "מאחורי": [
   "Behind",
@@ -3634,5 +3618,13 @@
  "לא מוצגת לשופטות": [
   "Not shown to the judges",
   "Судьям не показывается"
+ ],
+ "admin-results.html|ממשק": [
+  "Results",
+  "Панель"
+ ],
+ "admin-results.html|תוצאות": [
+  "dashboard",
+  "результатов"
  ]
 }
