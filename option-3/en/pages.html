@@ -33,13 +33,13 @@
 <section class="wrap zones" id="z"></section>
 </main>
 <script src="../assets/db.en.js?v=6"></script>
-<script type="ep" src="../assets/app.en.js?v=23"></script>
+<script type="ep" src="../assets/app.en.js?v=24"></script>
 <script type="ep">
 (function(){var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 var Z=[['Public pages','What every visitor sees',[['index.html','Home','Landing page and packages'],['register.html?view=1','Registration and payment','Categories, level, details, payment'],['login.html?view=1','Sign in','Email, password and password recovery'],['login.html?view=1&reset=1','Choose a new password','The screen the emailed link opens'],['results.html','Results','Public winners page']]],
 ['Contestants\' personal area','After registration and payment',[['account.html?view=1','My area','Serial number, stages, works, display name, details'],['upload.html?view=1','Submit work','Upload form, guidelines and examples'],['certificate.html?view=1','Certificate of participation','To print at the end of the competition']]],
 ['Judges\' area','Blind judging by number',[['judge.html?view=1','Works to judge','Gallery by serial number only'],['judge-score.html?view=1','Scoring screen','Scoring by criteria']]],
-['Admin area','For the site managers',[['admin.html','Contestants and works','View, approve works, reopen for correction'],['admin-results.html','Results and report','Scores, ranking and a printable report']]],
+['Admin area','For the site managers',[['admin.html','Contestants and works','View, approve works, reopen for correction'],['admin-judges.html','Manage judges','Adding judges, categories and sign-in links'],['admin-results.html','Results and report','Scores, ranking and a printable report']]],
 ['Legal pages','Open to every visitor',[['contact.html','About and contact','Business details and cancellation'],['terms.html','Terms','Site and competition terms'],['accessibility.html','Accessibility statement','According to SI 5568'],['privacy.html','Privacy policy','What is collected and who sees it']]]];
 document.getElementById('z').innerHTML=Z.map(function(z,i){return '<div class="panel zone rv'+(i===0?' gold':'')+'"><h2>'+z[0]+'</h2><p class="muted">'+z[1]+'</p><ul>'+z[2].map(function(p){return '<li><a href="'+p[0].replace('&','&amp;')+'"'+(/^admin/.test(p[0])?'':' target="_blank"')+'><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'+A+'</a></li>'}).join('')+'</ul></div>'}).join('');
 document.querySelectorAll('#z .rv').forEach(function(e){e.classList.add('in')})})();

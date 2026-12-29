@@ -33,13 +33,13 @@
 <section class="wrap zones" id="z"></section>
 </main>
 <script src="../assets/db.ru.js?v=6"></script>
-<script type="ep" src="../assets/app.ru.js?v=23"></script>
+<script type="ep" src="../assets/app.ru.js?v=24"></script>
 <script type="ep">
 (function(){var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 var Z=[['Публичные страницы','Что видит каждый посетитель',[['index.html','Главная','Главная страница и пакеты'],['register.html?view=1','Регистрация и оплата','Категории, уровень, данные, оплата'],['login.html?view=1','Войти','Эл. почта, пароль и его восстановление'],['login.html?view=1&reset=1','Выбор нового пароля','Экран по ссылке из письма'],['results.html','Результаты','Публичная страница победительниц']]],
 ['Личный кабинет участниц','После регистрации и оплаты',[['account.html?view=1','Мой кабинет','Номер, этапы, работы, отображение имени, данные'],['upload.html?view=1','Отправить работу','Форма загрузки, требования и примеры'],['certificate.html?view=1','Сертификат участника','Для печати по окончании чемпионата']]],
 ['Кабинет судей','Слепое судейство по номеру',[['judge.html?view=1','Работы для оценки','Галерея только по номерам'],['judge-score.html?view=1','Экран оценки','Оценка по критериям']]],
-['Управление','Для менеджеров сайта',[['admin.html','Участницы и работы','Просмотр, одобрение работ, открытие для исправления'],['admin-results.html','Результаты и отчёт','Сводка оценок, рейтинг и отчёт для печати']]],
+['Управление','Для менеджеров сайта',[['admin.html','Участницы и работы','Просмотр, одобрение работ, открытие для исправления'],['admin-judges.html','Управление судьями','Добавление, категории и ссылки для входа'],['admin-results.html','Результаты и отчёт','Сводка оценок, рейтинг и отчёт для печати']]],
 ['Правовые страницы','Открыты для всех',[['contact.html','О нас и контакты','Данные компании и отмена'],['terms.html','Правила участия','Правила сайта и чемпионата'],['accessibility.html','Доступность сайта','По стандарту SI 5568'],['privacy.html','Конфиденциальность','Что собирается и кто это видит']]]];
 document.getElementById('z').innerHTML=Z.map(function(z,i){return '<div class="panel zone rv'+(i===0?' gold':'')+'"><h2>'+z[0]+'</h2><p class="muted">'+z[1]+'</p><ul>'+z[2].map(function(p){return '<li><a href="'+p[0].replace('&','&amp;')+'"'+(/^admin/.test(p[0])?'':' target="_blank"')+'><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'+A+'</a></li>'}).join('')+'</ul></div>'}).join('');
 document.querySelectorAll('#z .rv').forEach(function(e){e.classList.add('in')})})();

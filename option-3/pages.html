@@ -32,13 +32,13 @@
 <section class="wrap zones" id="z"></section>
 </main>
 <script src="assets/db.js?v=6"></script>
-<script type="ep" src="assets/app.js?v=23"></script>
+<script type="ep" src="assets/app.js?v=24"></script>
 <script type="ep">
 (function(){var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 var Z=[['עמודים ציבוריים','מה שכל גולשת רואה',[['index.html','דף הבית','דף הנחיתה והמסלולים'],['register.html?view=1','הרשמה ותשלום','קטגוריות, רמה, פרטים, תשלום'],['login.html?view=1','כניסה','אימייל, סיסמה ושכחתי סיסמה'],['login.html?view=1&reset=1','בחירת סיסמה חדשה','המסך שנפתח מהקישור במייל'],['results.html','תוצאות','עמוד הזוכות הציבורי']]],
 ['אזור אישי למתמודדות','אחרי הרשמה ותשלום',[['account.html?view=1','האזור שלי','מספר סידורי, שלבים, עבודות, תצוגת שם, פרטים'],['upload.html?view=1','הגשת עבודה','טופס העלאה, הנחיות ודוגמאות'],['certificate.html?view=1','תעודת השתתפות','להדפסה בסיום התחרות']]],
 ['אזור שופטות','שיפוט עיוור לפי מספר',[['judge.html?view=1','עבודות לשיפוט','גלריה לפי מספר סידורי בלבד'],['judge-score.html?view=1','מסך שיפוט','ניקוד לפי קריטריונים']]],
-['אזור ניהול','למנהלות האתר',[['admin.html','מתמודדות ועבודות','צפייה, אישור עבודות, פתיחה לתיקון'],['admin-results.html','תוצאות ודוח','ריכוז ציונים, דירוג ודוח להדפסה']]],
+['אזור ניהול','למנהלות האתר',[['admin.html','מתמודדות ועבודות','צפייה, אישור עבודות, פתיחה לתיקון'],['admin-judges.html','ניהול שופטות','הוספה, קטגוריות וקישורי כניסה'],['admin-results.html','תוצאות ודוח','ריכוז ציונים, דירוג ודוח להדפסה']]],
 ['עמודים משפטיים','פתוחים לכל גולשת',[['contact.html','אודות ויצירת קשר','פרטי העסק וביטול עסקה'],['terms.html','תקנון','תקנון האתר והתחרות'],['accessibility.html','הצהרת נגישות','לפי ת״י 5568'],['privacy.html','מדיניות פרטיות','מה נאסף ומי רואה']]]];
 document.getElementById('z').innerHTML=Z.map(function(z,i){return '<div class="panel zone rv'+(i===0?' gold':'')+'"><h2>'+z[0]+'</h2><p class="muted">'+z[1]+'</p><ul>'+z[2].map(function(p){return '<li><a href="'+p[0].replace('&','&amp;')+'"'+(/^admin/.test(p[0])?'':' target="_blank"')+'><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'+A+'</a></li>'}).join('')+'</ul></div>'}).join('');
 document.querySelectorAll('#z .rv').forEach(function(e){e.classList.add('in')})})();

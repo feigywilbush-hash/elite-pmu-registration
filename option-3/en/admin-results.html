@@ -99,14 +99,14 @@ tr.p1 td{background:rgba(217,182,110,.06)}
   </div>
 </div>
 <script src="../assets/db.en.js?v=6"></script>
-<script type="ep" src="../assets/app.en.js?v=23"></script>
+<script type="ep" src="../assets/app.en.js?v=24"></script>
 <script type="ep" src="../assets/scores.en.js?v=5"></script>
 <script type="ep">
 (function(){document.getElementById('pd').textContent=new Date().toLocaleDateString('he-IL');
 function $(i){return document.getElementById(i)}
 tabs($('cats'),CATTABS,'lips');tabs($('lvl'),LVTABS,'master');
 var J=judges();$('jSum').textContent='Works: '+ALL.length+' · Judges: '+J.length;
-$('jds').innerHTML=J.map(function(j){var X=ALL.filter(function(w){return j.cats.indexOf(w.c)>-1}),n=X.filter(function(w){return scoreOf(w,j.id)!==null}).length;return '<div class="jd"><b>'+esc(j.name)+'</b><span>J-'+jcode(j)+' · '+n+'/'+X.length+(X.length&&n===X.length?' · Done':'')+'</span><div class="bar"><i style="width:'+(X.length?n/X.length*100:0)+'%"></i></div></div>'}).join('')||'<p class="muted">No judges have been added yet. <a href="admin.html#judges" style="color:var(--gold-hi)">Add judges</a></p>';
+$('jds').innerHTML=J.map(function(j){var X=ALL.filter(function(w){return j.cats.indexOf(w.c)>-1}),n=X.filter(function(w){return scoreOf(w,j.id)!==null}).length;return '<div class="jd"><b>'+esc(j.name)+'</b><span>J-'+jcode(j)+' · '+n+'/'+X.length+(X.length&&n===X.length?' · Done':'')+'</span><div class="bar"><i style="width:'+(X.length?n/X.length*100:0)+'%"></i></div></div>'}).join('')||'<p class="muted">No judges have been added yet. <a href="admin-judges.html" style="color:var(--gold-hi)">Add judges</a></p>';
 function table(c,l){var G=group(c,l),g=G.rows,pl=places(g.map(function(x){return x.a}));if(!g.length)return '<p class="muted" style="padding:18px 0">No approved works in this category yet.</p>';
  return '<table class="tbl"><thead><tr><th>Place</th><th>Number</th><th>Contestant</th>'+G.judges.map(function(j){return '<th class="sc" title="'+esc(j.name)+'">J-'+jcode(j)+'</th>'}).join('')+'<th class="sc">Average</th><th>Notes</th></tr></thead><tbody>'+g.map(function(x,i){var d=x.s.filter(function(v){return v!==null}),sp=d.length?Math.max.apply(0,d)-Math.min.apply(0,d):0;
   return '<tr class="'+(x.all&&pl[i]<4?'p'+pl[i]:'')+'"><td><span class="rank">'+(x.a===null?'–':pl[i])+'</span></td><td class="serial">'+x.w.id+'</td><td>'+(esc(x.w.n)||'Anonymous')+'</td>'+x.s.map(function(v){return '<td class="sc">'+(v===null?'–':v)+'</td>'}).join('')+'<td class="avg">'+(x.a===null?'–':x.a.toFixed(1))+'</td><td>'+(!G.judges.length?'<span class="muted small">No judge for this category</span>':!x.all?'<span class="muted small">Awaiting scores</span>':sp>15?'<span class="spread">Gap of '+sp+' pts, to review</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}

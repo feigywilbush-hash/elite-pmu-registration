@@ -99,14 +99,14 @@ tr.p1 td{background:rgba(217,182,110,.06)}
   </div>
 </div>
 <script src="../assets/db.ru.js?v=6"></script>
-<script type="ep" src="../assets/app.ru.js?v=23"></script>
+<script type="ep" src="../assets/app.ru.js?v=24"></script>
 <script type="ep" src="../assets/scores.ru.js?v=5"></script>
 <script type="ep">
 (function(){document.getElementById('pd').textContent=new Date().toLocaleDateString('he-IL');
 function $(i){return document.getElementById(i)}
 tabs($('cats'),CATTABS,'lips');tabs($('lvl'),LVTABS,'master');
 var J=judges();$('jSum').textContent='Работы: '+ALL.length+' · Судьи: '+J.length;
-$('jds').innerHTML=J.map(function(j){var X=ALL.filter(function(w){return j.cats.indexOf(w.c)>-1}),n=X.filter(function(w){return scoreOf(w,j.id)!==null}).length;return '<div class="jd"><b>'+esc(j.name)+'</b><span>С-'+jcode(j)+' · '+n+'/'+X.length+(X.length&&n===X.length?' · Готово':'')+'</span><div class="bar"><i style="width:'+(X.length?n/X.length*100:0)+'%"></i></div></div>'}).join('')||'<p class="muted">Судьи ещё не добавлены. <a href="admin.html#judges" style="color:var(--gold-hi)">Добавить судей</a></p>';
+$('jds').innerHTML=J.map(function(j){var X=ALL.filter(function(w){return j.cats.indexOf(w.c)>-1}),n=X.filter(function(w){return scoreOf(w,j.id)!==null}).length;return '<div class="jd"><b>'+esc(j.name)+'</b><span>С-'+jcode(j)+' · '+n+'/'+X.length+(X.length&&n===X.length?' · Готово':'')+'</span><div class="bar"><i style="width:'+(X.length?n/X.length*100:0)+'%"></i></div></div>'}).join('')||'<p class="muted">Судьи ещё не добавлены. <a href="admin-judges.html" style="color:var(--gold-hi)">Добавить судей</a></p>';
 function table(c,l){var G=group(c,l),g=G.rows,pl=places(g.map(function(x){return x.a}));if(!g.length)return '<p class="muted" style="padding:18px 0">В этой категории пока нет одобренных работ.</p>';
  return '<table class="tbl"><thead><tr><th>Место</th><th>Номер</th><th>Участница</th>'+G.judges.map(function(j){return '<th class="sc" title="'+esc(j.name)+'">С-'+jcode(j)+'</th>'}).join('')+'<th class="sc">Среднее</th><th>Примечания</th></tr></thead><tbody>'+g.map(function(x,i){var d=x.s.filter(function(v){return v!==null}),sp=d.length?Math.max.apply(0,d)-Math.min.apply(0,d):0;
   return '<tr class="'+(x.all&&pl[i]<4?'p'+pl[i]:'')+'"><td><span class="rank">'+(x.a===null?'–':pl[i])+'</span></td><td class="serial">'+x.w.id+'</td><td>'+(esc(x.w.n)||'Анонимно')+'</td>'+x.s.map(function(v){return '<td class="sc">'+(v===null?'–':v)+'</td>'}).join('')+'<td class="avg">'+(x.a===null?'–':x.a.toFixed(1))+'</td><td>'+(!G.judges.length?'<span class="muted small">Нет судьи в категории</span>':!x.all?'<span class="muted small">Ожидает оценок</span>':sp>15?'<span class="spread">Разница '+sp+' б., проверить</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
