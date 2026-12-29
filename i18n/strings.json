@@ -851,30 +851,6 @@
   "Certificate of participation | Elite PMU",
   "Сертификат участника | Elite PMU"
  ],
- "מוענקת בזאת ל": [
-  "This is awarded to",
-  "Настоящим награждается"
- ],
- "על השתתפות בתחרות הבינלאומית באיפור קבוע": [
-  "for taking part in the international permanent makeup competition",
-  "за участие в международном чемпионате по перманентному макияжу"
- ],
- "בקטגוריות": [
-  "in the categories",
-  "в категориях"
- ],
- "שפתיים, אייליינר מעושן וגבות פודרה": [
-  "Lip Blush, Smoky Eyeliner and Powder Brows",
-  "Губы, Стрелка с растушёвкой и Пудровые брови"
- ],
- "· רמת": [
-  "· Level:",
-  "· уровень:"
- ],
- "צוות התחרות": [
-  "Competition team",
-  "Команда чемпионата"
- ],
  "צופיה ידעי": [
   "Tzofia Yadai",
   "Цофия Ядаи"
@@ -883,14 +859,6 @@
   "Elen Sokolov",
   "Элен Соколов"
  ],
- "תאריך": [
-  "Date",
-  "Дата"
- ],
- "אימות": [
-  "Verification",
-  "Проверка"
- ],
  "הדפסה": [
   "Print",
   "Печать"
@@ -898,14 +866,6 @@
  "הורדה כ-PDF": [
   "Download as PDF",
   "Скачать PDF"
- ],
- "בקטגוריית": [
-  "in the category",
-  "в категории"
- ],
- "ו": [
-  "and ",
-  "и "
  ],
  "Elite PMU | תחרות בינלאומית באיפור קבוע": [
   "Elite PMU | International Permanent Makeup Competition",
@@ -1399,10 +1359,6 @@
   "Register for the competition",
   "Регистрация на чемпионат"
  ],
- "מפת העמודים | Elite PMU": [
-  "Site map | Elite PMU",
-  "Карта страниц | Elite PMU"
- ],
  "עמודים ציבוריים": [
   "Public pages",
   "Публичные страницы"
@@ -1474,10 +1430,6 @@
  "עמודים משפטיים": [
   "Legal pages",
   "Правовые страницы"
- ],
- "טיוטות לאישור": [
-  "Drafts for approval",
-  "Черновики на согласование"
  ],
  "תקנון האתר והתחרות": [
   "Site and competition terms",
@@ -1567,9 +1519,9 @@
   "starts here.",
   "начинается здесь."
  ],
- "שלושה שלבים קצרים: בוחרים קטגוריות ורמה, ממלאים פרטים ומשלמים. מיד אחרי התשלום נפתח לך אזור אישי עם מספר סידורי.": [
-  "Three short steps: choose categories and a level, fill in your details and pay. Right after payment, your personal area opens with a serial number.",
-  "Три коротких шага: выберите категории и уровень, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером."
+ "שלושה שלבים קצרים: בוחרים קטגוריות ורמה לכל אחת, ממלאים פרטים ומשלמים. מיד אחרי התשלום נפתח לך אזור אישי עם מספר סידורי.": [
+  "Three short steps: choose categories and a level for each, fill in your details and pay. Right after payment, your personal area opens with a serial number.",
+  "Три коротких шага: выберите категории и уровень для каждой, заполните данные и оплатите. Сразу после оплаты откроется личный кабинет с порядковым номером."
  ],
  "שלבי ההרשמה": [
   "Registration steps",
@@ -1591,17 +1543,9 @@
   "Selected: 0",
   "Выбрано: 0"
  ],
- "רמה אחת לכל הקטגוריות": [
-  "One level for all categories",
-  "Один уровень для всех категорий"
- ],
- "ניסיון של עד 3 שנים": [
-  "Up to 3 years of experience",
-  "Опыт до 3 лет"
- ],
- "ניסיון של מעל 3 שנים, עבודות ברמה מתקדמת": [
-  "More than 3 years of experience, advanced work",
-  "Опыт более 3 лет, работы продвинутого уровня"
+ "לכל קטגוריה בנפרד": [
+  "For each category separately",
+  "Для каждой категории отдельно"
  ],
  "להמשך": [
   "Continue",
@@ -1847,9 +1791,9 @@
   "You have chosen the maximum, three categories.",
   "Выбран максимум: три категории."
  ],
- "ברמת מאסטר אפשר לבחור רק ניסיון של מעל 3 שנים.": [
-  "At Master level you can choose only more than 3 years of experience.",
-  "На уровне «Мастер» можно выбрать только опыт более 3 лет."
+ "מי שמתחרה כמאסטר, גם בקטגוריה אחת, בוחרת ניסיון של מעל 3 שנים.": [
+  "If you compete as a Master, even in one category, choose more than 3 years of experience.",
+  "Если вы участвуете как «Мастер» хотя бы в одной категории, выберите опыт более 3 лет."
  ],
  "ברמת ג'וניור אפשר לבחור רק ניסיון של עד 3 שנים.": [
   "At Junior level you can choose only up to 3 years of experience.",
@@ -2071,22 +2015,6 @@
   "Send for review",
   "Отправить на проверку"
  ],
- "אותן הנחיות לכל הקטגוריות. הנוסח המלא ב": [
-  "The same guidelines apply to all categories. The full text is in the ",
-  "Одинаковые требования для всех категорий. Полный текст: раздел "
- ],
- "עבודה אחת, לקוחה אחת": [
-  "One work, one client",
-  "Одна работа, одна клиентка"
- ],
- "בלי עריכה ובלי פילטרים": [
-  "No editing and no filters",
-  "Без обработки и фильтров"
- ],
- "בלי סימנים מזהים": [
-  "No identifying marks",
-  "Без опознавательных знаков"
- ],
  "דוגמאות: מה עובר ומה חוזר": [
   "Examples: what passes and what is returned",
   "Примеры: что принимается, а что возвращается"
@@ -2170,10 +2098,6 @@
  "upload.html|תקנון": [
   "terms",
   "«Правила»"
- ],
- "certificate.html|מספר מתמודדת": [
-  "Contestant no.",
-  "Номер участницы"
  ],
  "account.html|שלום": [
   "Hello",
@@ -2668,12 +2592,8 @@
   "Загрузите свою фотографию в белой одежде."
  ],
  "pages.html|מפת": [
-  "Page",
+  "Site",
   "Карта"
- ],
- "pages.html|העמודים": [
-  "map",
-  "страниц"
  ],
  "מעבר לטופס ההעלאה": [
   "Go to the upload form",
@@ -2739,81 +2659,13 @@
   "The photos may not be published online until the competition results are published.",
   "Нельзя публиковать фотографии в интернете до объявления результатов чемпионата."
  ],
- "כל התמונות והסרטון בקטגוריה הם של אותה לקוחה ואותו טיפול.": [
-  "All the photos and the video in a category are of the same client and the same treatment.",
-  "Все фото и видео в категории — одной клиентки и одной процедуры."
- ],
- "תמונות באיכות גבוהה, בפלאפון": [
-  "High-quality photos, taken on a phone",
-  "Фото высокого качества, на телефон"
- ],
- "באור יום ובלי פלאש, לפחות 2000 פיקסלים בצד הארוך.": [
-  "In daylight and without flash, at least 2000 pixels on the long side.",
-  "При дневном свете и без вспышки, не менее 2000 пикселей по длинной стороне."
- ],
- "בישיבה, לפני ואחרי": [
-  "Sitting, before and after",
-  "Сидя, до и после"
- ],
- "כל התמונות מצולמות בישיבה, חוץ מהתמונה האחרונה ומהסרטון שמצולמים בשכיבה.": [
-  "All the photos are taken sitting, except the last photo and the video, which are taken lying down.",
-  "Все фото делаются сидя, кроме последнего фото и видео — они снимаются лёжа."
- ],
- "בלי קונסילר ובלי איפור": [
-  "No concealer and no makeup",
-  "Без консилера и макияжа"
- ],
  "גם בלי לחות, גלוס או וזלין.": [
   "Also no moisturizer, gloss or petroleum jelly.",
   "А также без увлажняющих средств, блеска и вазелина."
  ],
- "קל לזהות איפור, עריכה או פילטר, ובמקרה כזה העבודה תיפסל.": [
-  "Makeup, editing and filters are easy to spot, and the work will be disqualified.",
-  "Макияж, обработку и фильтры легко заметить, и такая работа будет дисквалифицирована."
- ],
- "סרטון עד 30 שניות": [
-  "A video of up to 30 seconds",
-  "Видео до 30 секунд"
- ],
- "בשכיבה ומקרוב, רק של האזור המטופל.": [
-  "Lying down and close up, of the treated area only.",
-  "Лёжа, крупным планом, только обработанная зона."
- ],
- "בלי לוגו, סימן מים או שם הסטודיו. העבודה מזוהה לפי מספר סידורי בלבד.": [
-  "No logo, watermark or studio name. The work is identified by serial number only.",
-  "Без логотипа, водяного знака и названия студии. Работа определяется только по порядковому номеру."
- ],
- "לא מפרסמים לפני התוצאות": [
-  "No publishing before the results",
-  "Не публиковать до результатов"
- ],
  "אסור להעלות את התמונות לרשת עד פרסום תוצאות התחרות.": [
   "The photos may not be posted online until the competition results are published.",
   "Нельзя выкладывать фотографии в интернет до объявления результатов чемпионата."
- ],
- "מה מעלים": [
-  "What to upload",
-  "Что загрузить"
- ],
- "כל הפנים": [
-  "Full face",
-  "Лицо полностью"
- ],
- "לפני ואחרי, בישיבה": [
-  "Before and after, sitting",
-  "До и после, сидя"
- ],
- "תקריב של האזור המטופל": [
-  "Close-up of the treated area",
-  "Обработанная зона крупно"
- ],
- "לפני ואחרי, בישיבה, עם עדשה": [
-  "Before and after, sitting, with a lens",
-  "До и после, сидя, с линзой"
- ],
- "כל צד, ימין ושמאל": [
-  "Each side, right and left",
-  "Каждая сторона, правая и левая"
  ],
  "תמונה בשכיבה": [
   "Photo lying down",
@@ -2826,10 +2678,6 @@
  "סרטון בשכיבה": [
   "Video lying down",
   "Видео лёжа"
- ],
- "עד 30 שניות, מקרוב, רק האזור המטופל": [
-  "Up to 30 seconds, close up, treated area only",
-  "До 30 секунд, крупно, только обработанная зона"
  ],
  "לפני · כל הפנים": [
   "Before · full face",
@@ -3327,9 +3175,9 @@
   "To help us find your registration, please give your full name, the email you registered with and your entry number.",
   "Чтобы мы нашли вашу регистрацию, укажите полное имя, эл. почту, с которой вы регистрировались, и порядковый номер."
  ],
- "התחרות פתוחה למאפרות ולמקצועניות איפור קבוע מכל העולם, גם בתחילת הדרך וגם עם שנים של ניסיון. בהרשמה בוחרים רמה, ג'וניור או מאסטר, לפי הניסיון שלך. ההשתתפות מגיל 18 ומעלה.": [
-  "The competition is open to makeup artists and permanent makeup professionals from all over the world, both beginners and those with years of experience. When registering you choose a level, Junior or Master, according to your experience. Contestants must be 18 or over.",
-  "Конкурс открыт для визажистов и специалистов перманентного макияжа со всего мира, как начинающих, так и с многолетним опытом. При регистрации вы выбираете уровень, Junior или Master, в соответствии с опытом. Участие с 18 лет."
+ "התחרות פתוחה למאפרות ולמקצועניות איפור קבוע מכל העולם, גם בתחילת הדרך וגם עם שנים של ניסיון. בהרשמה בוחרים לכל קטגוריה בנפרד רמה, ג'וניור או מאסטר, לפי הניסיון שלך. ההשתתפות מגיל 18 ומעלה.": [
+  "The competition is open to makeup artists and permanent makeup professionals from all over the world, both beginners and those with years of experience. When registering you choose a level for each category separately, Junior or Master, according to your experience. Contestants must be 18 or over.",
+  "Конкурс открыт для визажистов и специалистов перманентного макияжа со всего мира, как начинающих, так и с многолетним опытом. При регистрации вы выбираете уровень для каждой категории отдельно, «Юниор» или «Мастер», в соответствии с опытом. Участие с 18 лет."
  ],
  "אחרי התשלום נפתח לך אזור אישי. שם מעלים את התמונות לפי הנחיות ההגשה של כל קטגוריה, עד 28.02.27.": [
   "After payment your personal area opens. There you upload the photos following the submission guidelines of each category, until 28.02.27.",
@@ -3526,5 +3374,257 @@
  "פרסום משוער 04.04.27": [
   "Expected publication 04.04.27",
   "Предполагаемая публикация 04.04.27"
+ ],
+ "תעודות": [
+  "Certificates",
+  "Сертификаты"
+ ],
+ "התעודות": [
+  "Certificates",
+  "Сертификаты"
+ ],
+ "של כולן.": [
+  "for everyone.",
+  "всех участниц."
+ ],
+ "כך התעודה תיראה אצל כל מתמודדת. הצפייה פתוחה רק לך, גם לפני פרסום התוצאות.": [
+  "This is how each contestant's certificate will look. Only you can view this page, even before the results are published.",
+  "Так сертификат увидит каждая участница. Просмотр открыт только вам, даже до публикации результатов."
+ ],
+ "ג'וניור: ניסיון של עד 3 שנים. מאסטר: ניסיון של מעל 3 שנים.": [
+  "Junior: up to 3 years of experience. Master: more than 3 years.",
+  "«Юниор»: опыт до 3 лет. «Мастер»: опыт более 3 лет."
+ ],
+ "אחרי שבוחרים קטגוריה, מסמנים כאן את הרמה שלה.": [
+  "Once you choose a category, mark its level here.",
+  "После выбора категории отметьте здесь её уровень."
+ ],
+ "צריך לסמן ג'וניור או מאסטר בכל קטגוריה.": [
+  "Mark Junior or Master for every category.",
+  "Отметьте «Юниор» или «Мастер» для каждой категории."
+ ],
+ "מפת אתר": [
+  "Site map",
+  "Карта сайта"
+ ],
+ "מפת אתר | Elite PMU": [
+  "Site map | Elite PMU",
+  "Карта сайта | Elite PMU"
+ ],
+ "pages.html|האתר": [
+  "map",
+  "сайта"
+ ],
+ "כל העמודים באתר. האזור האישי ואזור השופטות נפתחים כאן עם נתונים לדוגמה, ושום דבר בהם לא נשמר.": [
+  "Every page of the site. The personal area and the judges’ area open here with sample data, and nothing in them is saved.",
+  "Все страницы сайта. Личный кабинет и раздел судей открываются здесь с примерами данных, и ничего в них не сохраняется."
+ ],
+ "פתוחים לכל גולשת": [
+  "Open to every visitor",
+  "Открыты для всех"
+ ],
+ "פרטי העסק וביטול עסקה": [
+  "Business details and cancellation",
+  "Данные компании и отмена"
+ ],
+ "תצוגה עם נתונים לדוגמה": [
+  "Preview with sample data",
+  "Просмотр с примерами данных"
+ ],
+ "חזרה למפת האתר": [
+  "Back to the site map",
+  "Назад к карте сайта"
+ ],
+ "זו תצוגה בלבד, שום דבר לא נשמר": [
+  "This is only a preview, nothing is saved",
+  "Это только просмотр, ничего не сохраняется"
+ ],
+ "שופטת לדוגמה": [
+  "Sample judge",
+  "Судья (пример)"
+ ],
+ "דנה": [
+  "Dana",
+  "Дана"
+ ],
+ "לוי": [
+  "Levi",
+  "Леви"
+ ],
+ "רחוב הדוגמה 1": [
+  "1 Sample St.",
+  "ул. Примерная, 1"
+ ],
+ "הנחיות לצילום": [
+  "Photo guidelines",
+  "Требования к фото"
+ ],
+ "סט צילומים חובה להגשה, לפי הקטגוריה.": [
+  "The required set of photos, by category.",
+  "Обязательный набор фото по категориям."
+ ],
+ "הנחיות לפי קטגוריה": [
+  "Guidelines by category",
+  "Требования по категориям"
+ ],
+ "גבות": [
+  "Brows",
+  "Брови"
+ ],
+ "עיניים": [
+  "Eyes",
+  "Глаза"
+ ],
+ "לפני העבודה": [
+  "Before",
+  "До работы"
+ ],
+ "אחרי העבודה": [
+  "After",
+  "После работы"
+ ],
+ "לפני הטיפול": [
+  "Before treatment",
+  "До процедуры"
+ ],
+ "אחרי הטיפול": [
+  "After treatment",
+  "После процедуры"
+ ],
+ "פנים מלאות": [
+  "Full face",
+  "Лицо полностью"
+ ],
+ "אנפס": [
+  "Front view",
+  "Анфас"
+ ],
+ "תקריב משותף": [
+  "Close-up of both",
+  "Общий крупный план"
+ ],
+ "תקריב מלא": [
+  "Full close-up",
+  "Полный крупный план"
+ ],
+ "תקריב": [
+  "Close-up",
+  "Крупный план"
+ ],
+ "גבה ימנית": [
+  "Right brow",
+  "Правая бровь"
+ ],
+ "גבה שמאלית": [
+  "Left brow",
+  "Левая бровь"
+ ],
+ "צד ימין": [
+  "Right side",
+  "Правая сторона"
+ ],
+ "צד שמאל": [
+  "Left side",
+  "Левая сторона"
+ ],
+ "שתי העיניים": [
+  "Both eyes",
+  "Оба глаза"
+ ],
+ "עין ימין": [
+  "Right eye",
+  "Правый глаз"
+ ],
+ "עין שמאל": [
+  "Left eye",
+  "Левый глаз"
+ ],
+ "דרישות צילום חובה": [
+  "Photo requirements",
+  "Обязательные требования к съёмке"
+ ],
+ "יש להגיש את כל הסט": [
+  "Submit the full set",
+  "Отправьте весь набор"
+ ],
+ "לפני ואחרי": [
+  "Before and after",
+  "До и после"
+ ],
+ "תמונות חדות ובאיכות גבוהה": [
+  "Sharp, high-quality photos",
+  "Чёткие фото высокого качества"
+ ],
+ "תאורה טבעית וברורה": [
+  "Clear natural light",
+  "Ясный естественный свет"
+ ],
+ "תאורה טבעית": [
+  "Natural light",
+  "Естественный свет"
+ ],
+ "רינג לייט": [
+  "Ring light",
+  "Кольцевая лампа"
+ ],
+ "תאורת טבעת": [
+  "Ring-shaped lighting",
+  "Кольцевой свет"
+ ],
+ "אותו מרחק, אותה זווית ואותה תאורה": [
+  "Same distance, angle and light",
+  "То же расстояние, ракурс и свет"
+ ],
+ "אותו מרחק, אותה תאורה ואותן זוויות": [
+  "Same distance, light and angles",
+  "То же расстояние, свет и ракурсы"
+ ],
+ "בצילום לפני ואחרי": [
+  "In the before and after photos",
+  "На фото до и после"
+ ],
+ "ללא פילטרים וללא ריטוש": [
+  "No filters, no retouching",
+  "Без фильтров и ретуши"
+ ],
+ "תמונה משותפת איתך": [
+  "A photo together with you",
+  "Совместное фото с вами"
+ ],
+ "עם המודליסטית": [
+  "With the model",
+  "С моделью"
+ ],
+ "חשוב לדעת לפני ההגשה": [
+  "Good to know before you submit",
+  "Важно знать перед отправкой"
+ ],
+ "תמונה וסרטון בשכיבה.": [
+  "Photo and video lying down.",
+  "Фото и видео лёжа."
+ ],
+ "מוסיפים לסט תמונה אחת בשכיבה וסרטון עד 30 שניות, מקרוב, של האזור המטופל.": [
+  "Add to the set one photo lying down and a close-up video of up to 30 seconds of the treated area.",
+  "Добавьте к набору одно фото лёжа и видео до 30 секунд крупным планом обработанной зоны."
+ ],
+ "בלי קונסילר ובלי איפור.": [
+  "No concealer, no makeup.",
+  "Без консилера и макияжа."
+ ],
+ "בלי סימנים מזהים.": [
+  "No identifying marks.",
+  "Без опознавательных знаков."
+ ],
+ "בלי לוגו, סימן מים או שם הסטודיו.": [
+  "No logo, watermark or studio name.",
+  "Без логотипа, водяного знака или названия студии."
+ ],
+ "לא מפרסמים לפני התוצאות.": [
+  "No publishing before the results.",
+  "Не публикуйте до результатов."
+ ],
+ "הנוסח המלא ב": [
+  "The full text is in the ",
+  "Полный текст в "
  ]
 }

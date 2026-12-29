@@ -363,3 +363,8 @@ body[data-hdr-mini] .hdr .lang{display:flex!important}
 button.who{color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer}
 @media (max-width:360px){.stat{padding:16px 12px}.stat .v{font-size:28px}.ph-sec h1{font-size:32px;overflow-wrap:anywhere}.opt .t,.panel h2,.works h3{overflow-wrap:anywhere}}
 .tbl-wrap{position:relative}
+/* the bar on a page that a manager opened from the site map */
+.viewbar{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:16px;align-items:center;white-space:nowrap;padding:9px 20px;border-radius:999px;background:var(--gold-grad);color:var(--ink);font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+.viewbar a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.viewbar{top:78px;font-size:13px;gap:10px;padding:8px 14px}}
+@media print{.viewbar{display:none}}

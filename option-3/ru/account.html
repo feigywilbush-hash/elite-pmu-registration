@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=8">
+<link rel="stylesheet" href="../assets/app.css?v=9">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -39,7 +39,7 @@
 .count span{font-size:12px;color:var(--mute-dk)}
 .cert-lock{display:flex;gap:14px;align-items:center}
 .cert-th{position:relative;width:132px;flex:none}
-.cert-th b{position:absolute;inset-inline:8%;top:49%;transform:translateY(-50%);text-align:center;white-space:nowrap;line-height:1;font-size:9px;color:#8E6E2E}
+.cert-th b{position:absolute;inset-inline:20%;top:56.5%;transform:translateY(-50%);text-align:center;white-space:nowrap;line-height:1;font-size:9px;color:#0B1F4F}
 .cert-lock img{display:block;width:100%;border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.7),0 0 0 1px rgba(233,196,111,.35)}
 @media (max-width:980px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:minmax(0,1fr);gap:0}.journey li{padding:0 30px 22px 0;padding-inline:30px 0}.journey li::before{top:0;bottom:0;inset-inline-start:7px;inset-inline-end:auto;width:2px;height:auto}.journey li.now::before{background:linear-gradient(to bottom,var(--gold) 40%,var(--line-dk) 40%)}.journey .dot{top:0;inset-inline-start:0}}
 @media (max-width:760px){.me-head{grid-template-columns:minmax(0,1fr)}.me-head .placard{min-width:0}.works{grid-template-columns:minmax(0,1fr)}}
@@ -101,7 +101,7 @@
         </div>
       </div>
       <div class="panel rv" id="certBox" hidden>
-        <div class="cert-lock"><div class="cert-th"><img id="certTh" src="../img/cert-thumb.webp?v=3" alt="Миниатюра сертификата участника"><b id="certThN" aria-hidden="true"></b></div><div><h3>Сертификат участника</h3><p class="small muted">Результаты объявлены, сертификат готов к печати.</p></div></div>
+        <div class="cert-lock"><div class="cert-th"><img id="certTh" src="../img/cert-thumb.webp?v=4" alt="Миниатюра сертификата участника"><b id="certThN" aria-hidden="true"></b></div><div><h3>Сертификат участника</h3><p class="small muted">Результаты объявлены, сертификат готов к печати.</p></div></div>
         <a class="btn btn-gold btn-sm btn-block" style="margin-top:16px" href="certificate.html">Мой сертификат</a>
       </div>
     </div>
@@ -123,8 +123,8 @@
   </form>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=2"></script>
-<script type="ep" src="../assets/app.ru.js?v=19"></script>
+<script src="../assets/db.ru.js?v=5"></script>
+<script type="ep" src="../assets/app.ru.js?v=21"></script>
 <script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG=M;
@@ -134,7 +134,7 @@ document.getElementById('regAt').textContent='Завершено · '+new Date(M
 var PEND=!!(M.pay&&M.pay.s==='pending');
 if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='Этап 1 из 5';
  var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='Ожидает подтверждения оплаты';js[1].className='';js[1].querySelector('span').textContent='Откроется после подтверждения оплаты'}
-M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c;var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Осталось '+DAYS+' дн. до конца приёма работ.':'';
+M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c+' · '+LVL[M.lvs[k]];var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Осталось '+DAYS+' дн. до конца приёма работ.':'';
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Одобрена':'Ожидает проверки';w.querySelector('.msg').textContent=okd?'Работа одобрена и передана судьям.':'Работа получена и проверяется командой чемпионата.';ln.className='btn btn-line btn-sm';ln.textContent='Посмотреть работу';
   if(ws==='fix'){b.className='badge warn';b.textContent='Открыта для исправления';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='Исправить работу'}
   if(typeof W[k]==='string'){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='Работа, отправленная в категории '+c;mt.appendChild(im)}}
@@ -143,9 +143,9 @@ M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttrib
 
 if(!PEND){var ok=M.cats.filter(function(k){return M.wst[k]==='approved'}).length,out=M.cats.some(function(k){return !W[k]||M.wst[k]==='fix'}),st=RESULTS?5:ok===M.cats.length||(!DAYS&&ok)?4:out?2:3;
  document.getElementById('stg').textContent='Этап '+st+' из 5';document.querySelectorAll('.journey li').forEach(function(l,i){l.className=i+1<st||st===5?'done':i+1===st?'now':''})}
-var n=M.cats.length;document.getElementById('plN').textContent=n===1?'Одна категория':n+' категории';if(M.lv)document.getElementById('plLv').textContent=LVL[M.lv];
+var n=M.cats.length;document.getElementById('plN').textContent=n===1?'Одна категория':n+' категории';document.getElementById('plLv').textContent=lvText(M,M.cats);
 if(M.disp){var r=document.querySelector('#disp input[value="'+M.disp+'"]');if(r)r.checked=true}})();</script>
-<script type="ep">(function(){if(!RESULTS||!ME.cats.some(function(k){return ME.works[k]}))return;var t=document.getElementById('certThN'),l=document.documentElement.lang;document.getElementById('certBox').hidden=false;if(l!=='he')document.getElementById('certTh').src='../img/cert-thumb-'+l+'.webp?v=3';
+<script type="ep">(function(){if(!RESULTS||!ME.cats.some(function(k){return ME.works[k]}))return;var t=document.getElementById('certThN');document.getElementById('certBox').hidden=false;
 /* the small certificate shows the name in English, shrunk to fit */
 window.certName=function(){t.textContent=ME.cen;t.style.fontSize='';var r=t.scrollWidth/t.clientWidth;if(r>1)t.style.fontSize=Math.max(4,9/r)+'px'};certName()})();</script>
 <script type="ep">(function(){function $(i){return document.getElementById(i)}

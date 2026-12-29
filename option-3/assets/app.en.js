@@ -14,13 +14,17 @@ var NAV={
  public:[['index.html','Home'],['results.html','Results'],['login.html','Sign in']],
  contestant:[['account.html','My area'],['upload.html','Submit work']].concat(RESULTS?[['certificate.html','Certificate of participation']]:[],[['account.html#details','My details']]),
  judge:[['judge.html','Works to judge'],['judge-score.html','Scoring screen']],
- admin:[['admin.html','Contestants and works'],['admin-results.html','Results and report'],['results.html','Public page']]
+ admin:[['admin.html','Contestants and works'],['admin-results.html','Results and report'],['results.html','Public page']].concat(DATA.certs?[['certificate.html','Certificates']]:[],[['pages.html','Site map']])
 };
 
 var JUDGE=DATA.judge||null,ME=DATA.me||null,PH=DATA.photo||'',NAME=(DATA.name||'').replace(/[&<>"]/g,'');
 var WHO={contestant:['','','Contestant'],judge:['J',NAME||'Judge','Judge'],admin:[NAME.charAt(0),NAME,'Manager']};
 
 var CAT={lips:'Lip Blush',liner:'Smoky Eyeliner',powder:'Powder Brows',micro:'Microblading',hyper:'Machine Hairstrokes'},LVL={junior:'Junior',master:'Master'};
+
+function lvText(m,cs){return ['junior','master'].filter(function(l){return cs.some(function(c){return m.lvs[c]===l})}).map(function(l){return LVL[l]}).join(' + ')}
+function mixed(m,cs){return cs.some(function(c){return m.lvs[c]!==m.lvs[cs[0]]})}
+function catsText(m,cs){var x=mixed(m,cs);return cs.map(function(c){return CAT[c]+(x?' ('+LVL[m.lvs[c]]+')':'')})}
 
 var LATIN=/^[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f .'\u2019-]*$/;
 function fillSer(s){document.querySelectorAll('[data-ser]').forEach(function(el){el.textContent=el.dataset.ser==='short'?s.slice(-4):s})}
@@ -51,6 +55,9 @@ var LANGS=(function(){var c=document.documentElement.lang,pg=(document.body.data
  if(!document.querySelector('.foot')&&!b.hasAttribute('data-nofoot')){var f=document.createElement('footer');f.className='foot';f.innerHTML='<div class="wrap in"><span>© Elite PMU · International Permanent Makeup Competition</span><span class="tels">Contact: <a class="tel" dir="ltr" href="tel:+972504173604">+972-50-417-3604</a> <a class="tel" dir="ltr" href="tel:+972544443109">+972-54-444-3109</a></span><nav aria-label="Legal links"><a href="contact.html">About and contact</a><a href="contact.html#cancel">Cancel a purchase</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility statement</a><a href="privacy.html">Privacy policy</a></nav></div>';b.appendChild(f)}
  var c=document.createElement('canvas');c.id='silk';c.setAttribute('aria-hidden','true');b.insertBefore(c,b.firstChild);
 })();
+
+
+if(DATA.view)(function(){var v=document.createElement('div');v.className='viewbar';v.innerHTML='<span>Preview with sample data</span><a href="pages.html">Back to the site map</a>';document.body.appendChild(v)})();
 
 
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}

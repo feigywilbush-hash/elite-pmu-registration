@@ -7,7 +7,7 @@
 <script src="../assets/a11y.en.js?v=4"></script>
 <link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=8">
+<link rel="stylesheet" href="../assets/app.css?v=9">
 <style>
 .reg{padding-bottom:max(80px,7vw)}
 .reg .stepper{margin:0 auto max(34px,3vw);max-width:760px}
@@ -72,6 +72,12 @@
 .done-wrap .placard{max-width:360px;margin:30px auto 0;text-align:center}
 .done-wrap .placard .big{text-align:center}
 .done-wrap .row{justify-content:center;margin-top:30px}
+#gLv{margin:0}.lv-help{margin:-6px 0 14px!important}.lv-none{padding:16px 18px;border-radius:12px;font-size:15px;color:var(--mute-dk);box-shadow:inset 0 0 0 1px var(--line-dk)}.lv-none[hidden]{display:none}
+.lvs{display:grid;gap:10px}.lv-row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0;padding:12px 18px;border:0;border-radius:12px;background:rgba(6,11,26,.4);box-shadow:inset 0 0 0 1px var(--line-dk)}.lv-row[hidden]{display:none}
+.lv-row.miss{box-shadow:inset 0 0 0 1.5px var(--warn)}.lv-row>b{font-size:16px}
+.lv-row label{position:relative;cursor:pointer}.lv-row input{position:absolute;opacity:0;pointer-events:none}
+.lv-row label span{display:block;min-width:84px;padding:9px 16px;border-radius:999px;font-size:14.5px;text-align:center;color:var(--mute-dk);transition:background .25s,color .25s}.lv-row label:hover span{color:#fff}
+.lv-row input:checked+span,.lv-row label:hover input:checked+span{background:var(--gold-grad);color:var(--ink);font-weight:700}.lv-row input:focus-visible+span{outline:2px solid var(--gold-hi);outline-offset:2px}
 .limit{font-size:13px;color:var(--warn);min-height:20px;margin-top:10px}
 @media (max-width:760px){.sum .tot b{font-size:26px}.nav-btns .btn{flex:none;padding-inline:22px}.nav-btns .btn-gold{flex:1}.opts.pm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pm .opt .in{padding:12px 8px;align-items:center;text-align:center}.pm .opt .d{display:none}.pm .opt .t{font-size:14px}.pm .opt .tick{top:8px;inset-inline-end:8px;width:18px;height:18px}.pm-ic{margin-bottom:2px}}
 .ph-up{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ph-prev{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;color:rgba(233,196,111,.7);background:rgba(255,255,255,.04);border:1px solid rgba(233,196,111,.35)}.ph-prev img{width:100%;height:100%;object-fit:cover}.ph-btn{cursor:pointer;height:44px;padding-inline:22px}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -86,7 +92,7 @@
 <main id="main">
 <section class="ph-sec center wrap">
   <h1 class="rv" style="margin-top:0">Your stage <span class="gd">starts here.</span></h1>
-  <p class="lead rv" style="--d:.08s">Three short steps: choose categories and a level, fill in your details and pay. Right after payment, your personal area opens with a serial number.</p>
+  <p class="lead rv" style="--d:.08s">Three short steps: choose categories and a level for each, fill in your details and pay. Right after payment, your personal area opens with a serial number.</p>
 </section>
 
 <section class="reg wrap">
@@ -112,11 +118,11 @@
           <p class="limit" id="limit" aria-live="polite"></p>
         </div>
         <div class="blk">
-          <div class="blk-hd"><h3 id="gLv">Level</h3><span>One level for all categories</span></div>
-          <div class="opts c2" role="radiogroup" aria-labelledby="gLv">
-            <label class="opt"><input type="radio" name="level" value="junior" data-n="Junior" checked><span class="in"><span class="t">Junior</span><span class="d">Up to 3 years of experience</span><span class="tick"></span></span></label>
-            <label class="opt"><input type="radio" name="level" value="master" data-n="Master"><span class="in"><span class="t">Master</span><span class="d">More than 3 years of experience, advanced work</span><span class="tick"></span></span></label>
-          </div>
+          <div class="blk-hd"><h3 id="gLv">Level</h3><span>For each category separately</span></div>
+          <p class="sub lv-help">Junior: up to 3 years of experience. Master: more than 3 years.</p>
+          <p class="lv-none" id="lvNone">Once you choose a category, mark its level here.</p>
+          <div class="lvs" id="lvs"></div>
+          <p class="limit" id="lvErr" role="alert"></p>
         </div>
         <div class="nav-btns nav-first"><button type="button" class="btn btn-gold" data-next>Continue <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
@@ -207,7 +213,6 @@
       <h3>Summary</h3>
       <div class="hr" style="margin-block:14px 0"></div>
       <div class="ln"><span>Categories</span><span class="cats" id="sCats"><span class="muted">None selected yet</span></span></div>
-      <div class="ln"><span>Level</span><span id="sLvl">Junior</span></div>
       <div class="tot"><span class="muted">Payment</span><b id="sTot">0 <small>₪</small></b></div>
       <div class="was" id="sWas"></div>
       <div class="eb" id="eb">Early registration price until 30.01.27</div>
@@ -216,8 +221,8 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.en.js?v=2"></script>
-<script type="ep" src="../assets/app.en.js?v=19"></script>
+<script src="../assets/db.en.js?v=5"></script>
+<script type="ep" src="../assets/app.en.js?v=21"></script>
 <script type="ep">
 (function(){
  
@@ -245,28 +250,33 @@
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('Saving your registration');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),
-   o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),level:r('level'),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
+   o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),levels:lvs(),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
   DB.enter(g('em'),document.getElementById('pw').value)
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
    .then(function(x){fillSer(x.ser);go(4)},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'A competition team account cannot register as a contestant':e.code==='23514'?'One of the details is not valid. Please go back to the details step and check':e.code==='23505'||e.code==='invalid_credentials'?'This email is already registered. You can sign in to your personal area':e.code==='weak_password'?'The password is too weak, please choose another':e.code==='email_address_invalid'||e.code==='validation_failed'?'The email address is not valid':e.status===429?'Too many attempts. Please wait a few minutes':'Your registration was not saved. Please check your connection and try again')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
+ document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
+ 
+ function lvs(){var o={};sel().forEach(function(c){var i=f.querySelector('input[name=lv_'+c+']:checked');if(i)o[c]=i.value});return o}
  function names(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.dataset.n})}
- function upd(){var s=names(),n=s.length;
+ function upd(){var ks=sel(),lo=lvs(),s=names().map(function(x,i){return x+(lo[ks[i]]?' · '+LVL[lo[ks[i]]]:'')}),n=s.length;
+  document.getElementById('lvNone').hidden=n>0;document.querySelectorAll('.lv-row').forEach(function(w){w.hidden=ks.indexOf(w.dataset.c)<0;if(w.hidden||lo[w.dataset.c])w.classList.remove('miss')});if(!document.querySelector('.lv-row.miss'))document.getElementById('lvErr').textContent='';
   cats.forEach(function(c){c.disabled=!c.checked&&n>=3;c.closest('.opt').classList.toggle('disabled',!c.checked&&n>=3)});
   document.getElementById('catCount').textContent='Selected: '+n;
   document.getElementById('limit').textContent=n>=3?'You have chosen the maximum, three categories.':'';
   document.getElementById('sCats').innerHTML=n?s.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="muted">None selected yet</span>';
-  var lr=f.querySelector('input[name=level]:checked'),lk=lr.value,lv=lr.dataset.n;document.getElementById('sLvl').textContent=lv;
+  
+  var lk=ks.some(function(c){return lo[c]==='master'})?'master':'junior';
   var ys=document.getElementById('yrs'),first=null;[].forEach.call(ys.options,function(o){o.disabled=o.dataset.lv!==lk;if(!o.disabled&&!first)first=o});if(ys.selectedOptions[0]&&ys.selectedOptions[0].disabled&&first)first.selected=true;
-  document.getElementById('yrsHint').textContent=lk==='master'?'At Master level you can choose only more than 3 years of experience.':'At Junior level you can choose only up to 3 years of experience.';
+  document.getElementById('yrsHint').textContent=lk==='master'?'If you compete as a Master, even in one category, choose more than 3 years of experience.':'At Junior level you can choose only up to 3 years of experience.';
   var d=f.querySelector('input[name=disp]:checked').value;document.getElementById('nickF').hidden=d!=='nick';
   document.querySelectorAll('#sDisp button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.v===d?'true':'false')});
   var p=P[n];document.getElementById('sTot').innerHTML=(p?p[0].toLocaleString('he-IL'):0)+' <small>₪</small>';
   document.getElementById('sWas').innerHTML=p&&p[1]?'instead of <s>'+p[1].toLocaleString('he-IL')+' ₪</s>':'';
   document.getElementById('bitAmt').textContent=(p?p[0].toLocaleString('he-IL'):0)+' ₪';
   document.getElementById('bitBtnAmt').textContent=document.getElementById('bitAmt').textContent;
-  document.getElementById('doneCats').textContent=(s.join(' · ')||'—')+' · '+lv}
+  document.getElementById('doneCats').textContent=s.join(', ')||'—'}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
  function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.textContent=m==='bit'?'Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.':'Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.'}
@@ -280,6 +290,7 @@ if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventLi
  f.addEventListener('click',function(e){
   if(e.target.closest('[data-next]')){
    if(step===1&&!sel().length){document.getElementById('limit').textContent='Please choose at least one category.';return}
+   if(step===1){var lo=lvs(),ms=[].filter.call(document.querySelectorAll('.lv-row'),function(w){return !w.hidden&&!lo[w.dataset.c]});if(ms.length){ms.forEach(function(w){w.classList.add('miss')});document.getElementById('lvErr').textContent='Mark Junior or Master for every category.';ms[0].querySelector('input').focus();return}}
    if(step===2){var bad=['fn','ln','em','tel','cen','ad','pw','nick','ph'].filter(function(i){var x=document.getElementById(i),v=x.value.trim(),need='Please fill in this field';
      if(i==='ph'){document.getElementById('phPrev').classList.toggle('err',!window.myPhoto);return fieldErr(x,window.myPhoto?'':'Please upload a photo')}
      if(i==='nick')return fieldErr(x,document.getElementById('nickF').hidden||v?'':need);
