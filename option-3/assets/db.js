@@ -47,9 +47,9 @@ function loadRegs(){return Promise.all([rows('registrations?select=*&order=creat
 function loadPub(){return rpc('public_results').then(function(p){D.locked=!!p.locked;D.pub=p.at&&p.groups?p:null})}
 var LOAD={
  contestant:function(){return Promise.all([loadRegs(),loadPub()]).then(function(){D.me=D.regs[0]||null;D.photo=D.me?D.me.photo:''})},
- admin:function(){return Promise.all([loadRegs(),loadPub(),rows('staff?select=*&role=eq.judge&order=id'),rows('scores?select=*&order=work_id,judge_id')]).then(function(x){D.judges=x[2].map(function(j){return {id:j.id,name:j.name,email:j.email,cats:j.categories,code:j.code}});D.scores={};
+ admin:function(){return Promise.all([loadRegs(),loadPub(),rows('staff?select=*&role=eq.judge&order=id'),rows('scores?select=*&order=work_id,judge_id')]).then(function(x){D.judges=x[2].map(function(j){return {id:j.id,name:j.name,email:j.email,cats:j.categories,code:j.code,photo:j.photo||''}});D.scores={};
   x[3].forEach(function(s){(D.scores[s.work_id]=D.scores[s.work_id]||{})[s.judge_id]={v:s.v,cm:s.comment||'',done:s.done}})})},
- judge:function(){return rpc('judge_works').then(function(j){D.locked=j.locked;D.judge={id:j.id,name:j.name,cats:j.categories};D.judges=[D.judge];D.scores={};
+ judge:function(){return Promise.all([rpc('judge_works'),rpc('my_judge_photo').catch(function(){return ''})]).then(function(x){var j=x[0];D.photo=x[1]||'';D.locked=j.locked;D.judge={id:j.id,name:j.name,cats:j.categories};D.judges=[D.judge];D.scores={};
   return sign('works',[].concat.apply([],j.works.map(function(w){return w.photos.map(small)}))).then(function(T){D.all=j.works.map(function(w){if(w.score){D.scores[w.id]={};D.scores[w.id][j.id]=w.score}
    return {k:w.id,id:'#'+w.ser,c:w.category,l:w.level,n:'',p:T[small(w.photos[3])]||'',ps:w.photos.map(function(p){return T[small(p)]||''}),paths:w.photos,video:w.video,locked:!!w.locked,tech:w.technique,pig:w.pigment}})})})}};
 /* view=1 in the address, opened from the managers' site map: the page is shown with sample data, and nothing is saved or sent.
