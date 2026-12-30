@@ -1,0 +1,5 @@
+project_id = "aostovlhqtgkhonwwtbz"
+
+# PayPlus calls this function too, so it checks who is calling by itself
+[functions.payplus]
+verify_jwt = false

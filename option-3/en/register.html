@@ -159,13 +159,20 @@
       <!-- STEP 3 -->
       <div class="pane" data-step="3" hidden>
         <h2>Payment</h2>
-        <p class="sub">Your registration is saved right away. Submissions open once we approve the payment, within one business day.</p>
-        <div class="opts c2 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Payment method">
-          <label class="opt"><input type="radio" name="pm" value="bit" checked><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Confirmed within one business day</span><span class="tick"></span></span></label>
+        <p class="sub">With a credit card, submissions open right away. With Bit or a bank transfer, they open after we confirm the payment, within one business day.</p>
+        <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Payment method">
+          <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">Credit card</span><span class="d">Instant confirmation</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Confirmed within one business day</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">Bank transfer</span><span class="d">Confirmed within one business day</span><span class="tick"></span></span></label>
         </div>
 
-        <div class="pay-box" data-pm="bit" style="margin-top:16px">
+        <div class="pay-box" data-pm="card" style="margin-top:16px">
+          <div class="pay-head"><span>Pay by credit card</span></div>
+          <dl class="bank"><dt>Amount</dt><dd id="cardAmt">0 ₪</dd></dl>
+          <p class="small muted" style="margin-top:12px">You pay on a secure page of the payment company PayPlus. Your card details do not pass through this site and are not stored on it. After paying you return to your personal area.</p>
+        </div>
+
+        <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
           <div class="pay-head"><span>Pay with Bit</span></div>
           <dl class="bank">
             <dt>Send to</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">Copy</button></dd>
@@ -193,7 +200,7 @@
           <label class="check"><input type="checkbox" id="agree"> <span>I am 18 or over, and I have read and agree to the <a href="terms.html" target="_blank">competition terms</a>, the <a href="contact.html#cancel" target="_blank">cancellation policy</a> and the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
           <label class="check"><input type="checkbox" id="own"> <span>I confirm that the works I submit were done by me, and that the model has approved publishing the photos.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Back</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Register for the competition <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Back</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payTxt">Register for the competition</span> <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -221,7 +228,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.en.js?v=7"></script>
+<script src="../assets/db.en.js?v=8"></script>
 <script type="ep" src="../assets/app.en.js?v=25"></script>
 <script type="ep">
 (function(){
@@ -253,7 +260,9 @@
    o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),levels:lvs(),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
   DB.enter(g('em'),document.getElementById('pw').value)
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
-   .then(function(x){fillSer(x.ser);go(4)},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'A competition team account cannot register as a contestant':e.code==='23514'?'One of the details is not valid. Please go back to the details step and check':e.code==='23505'||e.code==='invalid_credentials'?'This email is already registered. You can sign in to your personal area':e.code==='weak_password'?'The password is too weak, please choose another':e.code==='email_address_invalid'||e.code==='validation_failed'?'The email address is not valid':e.status===429?'Too many attempts. Please wait a few minutes':'Your registration was not saved. Please check your connection and try again')})
+   .then(function(x){fillSer(x.ser);if(m!=='card'){go(4);return}
+     
+     return DB.card('pay').then(function(c){location.href=c.link||'account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'A competition team account cannot register as a contestant':e.code==='23514'?'One of the details is not valid. Please go back to the details step and check':e.code==='23505'||e.code==='invalid_credentials'?'This email is already registered. You can sign in to your personal area':e.code==='weak_password'?'The password is too weak, please choose another':e.code==='email_address_invalid'||e.code==='validation_failed'?'The email address is not valid':e.status===429?'Too many attempts. Please wait a few minutes':'Your registration was not saved. Please check your connection and try again')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
@@ -279,7 +288,7 @@
   document.getElementById('doneCats').textContent=s.join(', ')||'—'}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.textContent=m==='bit'?'Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.':'Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=document.getElementById('cardAmt').textContent=a;document.getElementById('payTxt').textContent=m==='card'?'Register and pay':'Register for the competition';var dn=document.getElementById('doneNote');dn.textContent=m==='card'?'Your registration is saved, but the payment page did not open. You can pay by card from your personal area, and submissions open right after payment.':m==='bit'?'Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.':'Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':'';if(i+1===n)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});

@@ -159,13 +159,20 @@
       <!-- STEP 3 -->
       <div class="pane" data-step="3" hidden>
         <h2>Оплата</h2>
-        <p class="sub">Регистрация сохраняется сразу. Отправка работ откроется после подтверждения оплаты, в течение одного рабочего дня.</p>
-        <div class="opts c2 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Способ оплаты">
-          <label class="opt"><input type="radio" name="pm" value="bit" checked><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Подтверждение за один рабочий день</span><span class="tick"></span></span></label>
+        <p class="sub">При оплате картой подача работ открывается сразу. При оплате через Bit или банковским переводом — после подтверждения платежа, в течение одного рабочего дня.</p>
+        <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="Способ оплаты">
+          <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">Банковская карта</span><span class="d">Мгновенное подтверждение</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">Bit</span><span class="d">Подтверждение за один рабочий день</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">Банковский перевод</span><span class="d">Подтверждение за один рабочий день</span><span class="tick"></span></span></label>
         </div>
 
-        <div class="pay-box" data-pm="bit" style="margin-top:16px">
+        <div class="pay-box" data-pm="card" style="margin-top:16px">
+          <div class="pay-head"><span>Оплата банковской картой</span></div>
+          <dl class="bank"><dt>Сумма</dt><dd id="cardAmt">0 ₪</dd></dl>
+          <p class="small muted" style="margin-top:12px">Оплата проходит на защищённой странице платёжной компании PayPlus. Данные карты не проходят через сайт и не сохраняются на нём. После оплаты вы вернётесь в личный кабинет.</p>
+        </div>
+
+        <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
           <div class="pay-head"><span>Оплатить через Bit</span></div>
           <dl class="bank">
             <dt>Кому</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">Копировать</button></dd>
@@ -193,7 +200,7 @@
           <label class="check"><input type="checkbox" id="agree"> <span>Мне есть 18 лет, я прочитала и принимаю <a href="terms.html" target="_blank">правила чемпионата</a>, <a href="contact.html#cancel" target="_blank">правила отмены</a> и <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
           <label class="check"><input type="checkbox" id="own"> <span>Я подтверждаю, что отправляемые работы выполнены мной и что модель дала согласие на публикацию фотографий.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Назад</button><button type="button" class="btn btn-gold star" data-next id="payBtn">Регистрация на чемпионат <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>Назад</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payTxt">Регистрация на чемпионат</span> <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -221,7 +228,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=7"></script>
+<script src="../assets/db.ru.js?v=8"></script>
 <script type="ep" src="../assets/app.ru.js?v=25"></script>
 <script type="ep">
 (function(){
@@ -253,7 +260,9 @@
    o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),levels:lvs(),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
   DB.enter(g('em'),document.getElementById('pw').value)
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
-   .then(function(x){fillSer(x.ser);go(4)},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'Аккаунт команды конкурса не может быть зарегистрирован как участница':e.code==='23514'?'Одно из полей заполнено неверно. Вернитесь к шагу с данными и проверьте':e.code==='23505'||e.code==='invalid_credentials'?'Этот email уже зарегистрирован. Можно войти в личный кабинет':e.code==='weak_password'?'Пароль слишком простой, выберите другой':e.code==='email_address_invalid'||e.code==='validation_failed'?'Некорректный адрес email':e.status===429?'Слишком много попыток. Подождите несколько минут':'Регистрация не сохранена. Проверьте подключение и попробуйте ещё раз')})
+   .then(function(x){fillSer(x.ser);if(m!=='card'){go(4);return}
+     
+     return DB.card('pay').then(function(c){location.href=c.link||'account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'Аккаунт команды конкурса не может быть зарегистрирован как участница':e.code==='23514'?'Одно из полей заполнено неверно. Вернитесь к шагу с данными и проверьте':e.code==='23505'||e.code==='invalid_credentials'?'Этот email уже зарегистрирован. Можно войти в личный кабинет':e.code==='weak_password'?'Пароль слишком простой, выберите другой':e.code==='email_address_invalid'||e.code==='validation_failed'?'Некорректный адрес email':e.status===429?'Слишком много попыток. Подождите несколько минут':'Регистрация не сохранена. Проверьте подключение и попробуйте ещё раз')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
@@ -279,7 +288,7 @@
   document.getElementById('doneCats').textContent=s.join(', ')||'—'}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.textContent=m==='bit'?'Оплата через Bit ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.':'Банковский перевод ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=document.getElementById('cardAmt').textContent=a;document.getElementById('payTxt').textContent=m==='card'?'Зарегистрироваться и оплатить':'Регистрация на чемпионат';var dn=document.getElementById('doneNote');dn.textContent=m==='card'?'Регистрация сохранена, но страница оплаты не открылась. Вы можете оплатить картой в личном кабинете, и подача работ откроется сразу после оплаты.':m==='bit'?'Оплата через Bit ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.':'Банковский перевод ожидает подтверждения менеджером чемпионата. Отправка работ откроется в личном кабинете сразу после подтверждения.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':'';if(i+1===n)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
