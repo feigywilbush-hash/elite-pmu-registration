@@ -19,6 +19,7 @@
 .phrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.phrow .btn{position:relative;overflow:hidden}.phrow .btn:focus-within{outline:2px solid var(--gold-hi);outline-offset:3px}.phrow input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 #jForm{display:flex;flex-direction:column;gap:18px}
 #jc{border:0;padding:0;margin:0;gap:12px}#jc legend{margin-bottom:10px;padding:0}
+.chip.miss{color:#f3b3a9;box-shadow:inset 0 0 0 1px #e7837a}
 .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
 @media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -37,9 +38,9 @@
     <form class="panel gold" id="jForm" novalidate onsubmit="return false">
       <h2 style="font-size:24px" id="jfT">Add a judge</h2>
       <div class="field"><label for="jn">Full name</label><input class="input" id="jn" autocomplete="off"></div>
-      <div class="field"><label for="je">Email</label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">After adding her, copy her personal sign-in link and send it to her.</span></div>
+      <div class="field"><label for="je">Email <span class="muted" style="font-weight:400">(can be completed later)</span></label><input class="input" id="je" type="email" dir="ltr" autocomplete="off"><span class="hint">After adding her, copy her personal sign-in link and send it to her.</span></div>
       <div class="field"><span class="lab">Photo <span class="muted" style="font-weight:400">(optional)</span></span><div class="phrow"><span class="jp" id="jpv"></span><label class="btn btn-line btn-xs">Choose a photo<input type="file" accept="image/*" id="jp" aria-label="Photo of the judge"></label><button type="button" class="btn btn-line btn-xs" id="jpx" hidden>Remove photo</button></div><span class="hint">The judge sees it at the top of her page.</span></div>
-      <fieldset class="field" id="jc"><legend class="lab">Categories to judge</legend></fieldset>
+      <fieldset class="field" id="jc"><legend class="lab">Categories to judge <span class="muted" style="font-weight:400">(can be completed later)</span></legend></fieldset>
       <div class="row" style="gap:10px"><button class="btn btn-gold btn-sm" style="flex:1" id="jSave">Add</button><button type="button" class="btn btn-line btn-sm" id="jCancel" hidden>Cancel</button></div>
     </form>
   </div>
@@ -56,7 +57,7 @@ function okPh(u){return /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/.test(u||''
 function show(u){$('jpv').innerHTML=face(u,$('jn').value.trim());$('jpx').hidden=!okPh(u)}
 $('jc').insertAdjacentHTML('beforeend',CATS.map(function(c){return '<label class="check"><input type="checkbox" value="'+c+'"> <span>'+CAT[c]+'</span></label>'}).join(''));
 function draw(){var l=judges();$('jCount').textContent=l.length||'';
- $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div class="jwho"><span class="jp">'+face(j.photo,j.name)+'</span><div><b>'+esc(j.name)+'</b><small>J-'+jcode(j)+' · <bdi dir="ltr">'+esc(j.email)+'</bdi></small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+'</div></div></div><div class="row">'+(j.code?'<button class="btn btn-gold btn-xs" data-jl>Copy sign-in link</button>':'')+'<button class="btn btn-line btn-xs" data-je>Edit</button><button class="btn btn-line btn-xs" data-jx>Remove</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">No judges have been added yet.</p>'}
+ $('jList').innerHTML=judges().map(function(j){return '<div class="jrow" data-j="'+j.id+'"><div class="jwho"><span class="jp">'+face(j.photo,j.name)+'</span><div><b>'+esc(j.name)+'</b><small>J-'+jcode(j)+(j.email?' · <bdi dir="ltr">'+esc(j.email)+'</bdi>':'')+'</small><div class="row">'+j.cats.map(function(c){return '<span class="chip">'+CAT[c]+'</span>'}).join('')+(j.email?'':'<span class="chip miss">Email missing</span>')+(j.cats.length?'':'<span class="chip miss">Categories missing</span>')+'</div></div></div><div class="row">'+(j.code?'<button class="btn btn-gold btn-xs" data-jl>Copy sign-in link</button>':'')+'<button class="btn btn-line btn-xs" data-je>Edit</button><button class="btn btn-line btn-xs" data-jx>Remove</button></div></div>'}).join('')||'<p class="muted" style="padding:24px 0">No judges have been added yet.</p>'}
 draw();
 
 function act(b,job,done){if(b)b.disabled=true;return job.then(DB.reload).then(function(){draw();toast(done);if(b&&!b.isConnected)$('jSave').focus({preventScroll:true});return true},function(){noNet();if(b)b.disabled=false})}
@@ -66,12 +67,12 @@ $('jp').addEventListener('change',function(){var f=this.files[0];this.value='';i
  im.onerror=function(){URL.revokeObjectURL(u);toast('We could not read the photo. Please upload a JPG or PNG')};im.src=u});
 $('jpx').addEventListener('click',function(){PHOTO='';show('');$('jp').focus()});
 $('jn').addEventListener('input',function(){if(!$('jpv').querySelector('img'))show('')});
-function jform(j){EDIT=j?j.id:0;PHOTO=null;$('jn').value=j?j.name:'';show(j?j.photo:'');$('je').value=j?j.email:'';document.querySelectorAll('#jc input').forEach(function(i){i.checked=!!j&&j.cats.indexOf(i.value)>-1});$('jfT').textContent=j?'Edit judge':'Add a judge';$('jSave').textContent=j?'Save':'Add';$('jCancel').hidden=!j;['jn','je'].forEach(function(i){fieldErr($(i),'')})}
+function jform(j){EDIT=j?j.id:0;PHOTO=null;$('jn').value=j?j.name:'';show(j?j.photo:'');$('je').value=j&&j.email||'';document.querySelectorAll('#jc input').forEach(function(i){i.checked=!!j&&j.cats.indexOf(i.value)>-1});$('jfT').textContent=j?'Edit judge':'Add a judge';$('jSave').textContent=j?'Save':'Add';$('jCancel').hidden=!j;['jn','je'].forEach(function(i){fieldErr($(i),'')})}
 show('');
-$('jForm').addEventListener('submit',function(){var n=$('jn').value.trim(),em=$('je').value.trim().toLowerCase(),c=[].filter.call(document.querySelectorAll('#jc input'),function(i){return i.checked}).map(function(i){return i.value}),l=judges(),okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+$('jForm').addEventListener('submit',function(){var n=$('jn').value.trim(),em=$('je').value.trim().toLowerCase(),c=[].filter.call(document.querySelectorAll('#jc input'),function(i){return i.checked}).map(function(i){return i.value}),l=judges(),okE=!em||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
  var b1=fieldErr($('jn'),n?'':'Please fill in this field'),b2=fieldErr($('je'),okE?'':'Please enter a valid email');
- if(b1||b2){toast('Please enter a name and a valid email');$(b1?'jn':'je').focus();return}if(!c.length){toast('Please choose at least one category');return}
- if(l.some(function(j){return j.email===em&&j.id!==EDIT})){toast('There is already a judge with this email');return}
+ if(b1||b2){toast(b1?'Please enter a name':'Please enter a valid email');$(b1?'jn':'je').focus();return}
+ if(em&&l.some(function(j){return j.email===em&&j.id!==EDIT})){toast('There is already a judge with this email');return}
  act($('jSave'),DB.rpc('save_judge',{judge_name:n,judge_email:em,cats:c,judge:EDIT||null}).then(function(id){var had=EDIT;EDIT=EDIT||id;if(PHOTO||PHOTO===''&&had)return DB.rpc('set_judge_photo',{judge:EDIT,new_photo:PHOTO})}),EDIT?'Details saved':'Judge added').then(function(ok){$('jSave').disabled=false;if(ok)jform()})});
 $('jCancel').addEventListener('click',function(){jform()});
 $('jList').addEventListener('click',function(e){var r=e.target.closest('[data-j]');if(!r)return;var id=+r.dataset.j,j=judges().filter(function(x){return x.id===id})[0],x=e.target.closest('[data-jx]');
