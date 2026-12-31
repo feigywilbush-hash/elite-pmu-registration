@@ -165,7 +165,7 @@ function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue'
 function tech(m,c){var r=m.w['row_'+c],t=[r.technique,r.pigment].filter(Boolean).join(' · ');return t?'<p class="small" style="overflow-wrap:anywhere"><b>Текст, который видят судьи:</b> '+esc(t)+'</p>':''}
 
 function files(m,c,F,vu){var u=m.w['_'+c]||[],j=okImg(m.w['joint_'+c]),l=[0,1,2,3,4,6,5,7,8].map(function(i){return [SHOTS[i],okImg(F[i]),okImg(u[i])]});
- l.push(['Видео',okImg(vu),'',1]);if(j||c==='lips'||c==='liner')l.push(['Фото с моделью · судьи его не видят',j,j]);return l}
+ l.push(['Видео',okImg(vu),'',1]);if(j)l.push(['Фото с моделью · судьи его не видят',j,j]);return l}
 function shots(l){return '<div class="shots">'+l.map(function(x,i){return '<figure>'+(!x[1]?'<span class="none">Нет файла</span>':x[3]?'<video controls playsinline preload="metadata" src="'+x[1]+'" aria-label="'+x[0]+'"></video>':'<button type="button" data-zoom="'+i+'" aria-label="Увеличить: '+x[0]+'"><img src="'+x[1]+'" alt="" loading="lazy"></button>')+'<figcaption>'+x[0]+'</figcaption></figure>'}).join('')+'</div>'}
 
 function zoom(l,i,t){l=l.filter(function(x){return x[1]});if(!l.length){noNet();return}
