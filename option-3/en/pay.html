@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Complete payment | Elite PMU</title>
+<script src="../assets/a11y.en.js?v=4"></script>
+<link rel="preload" href="../fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=10">
+<style>
+.role-tag{display:none!important}
+.fin{max-width:620px;margin-inline:auto}
+.fin h1{font-size:clamp(34px,4vw,54px);text-align:center}
+.fin .panel{margin-top:28px}
+.fin .ln{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:10px}
+.fin .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fin .tot b{font-family:var(--display);font-size:34px;line-height:1}
+.fin .btn{width:100%;justify-content:center}
+.fin .note{margin-block:16px}
+.fin .small a{color:var(--gold-hi);text-decoration:underline}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=6">
+</head>
+<body data-role="contestant" data-page="pay.html" data-hdr-mini>
+<main id="main">
+<section class="ph-sec wrap"><div class="fin">
+  <h1>All that is left is <span class="gd">to complete the payment.</span></h1>
+  <div class="panel gold">
+    <div class="ln"><span>Categories</span><span class="chips" id="pCats"></span></div>
+    <div class="ln tot"><span>Payment</span><b id="pSum"></b></div>
+    <div class="note" role="status"><div><b id="cardT">Checking whether the payment arrived.</b><br><span id="cardD">This takes a few seconds.</span></div></div>
+    <div id="cardRow" hidden><button type="button" class="btn btn-gold" id="cardPay">Pay by credit card</button></div>
+    <p class="small muted" style="margin-top:16px;text-align:center">Want to change a category or the payment method? <a href="contact.html">Contact</a></p>
+  </div>
+</div></section>
+</main>
+<script src="../assets/db.en.js?v=9"></script>
+<script type="ep" src="../assets/app.en.js?v=26"></script>
+<script type="ep">
+
+catsText(ME,ME.cats).forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;document.getElementById('pCats').appendChild(c)});
+document.getElementById('pSum').textContent=ME.sum.toLocaleString('he-IL')+' ₪';
+(function(){var how=new URLSearchParams(location.search).get('card'),$=function(i){return document.getElementById(i)},left=how==='ok'?5:1;
+ if(how)history.replaceState(null,'',location.pathname);
+ function say(t,d,pay){$('cardT').textContent=t;$('cardD').textContent=d;$('cardRow').hidden=!pay}
+ function ask(){left--;DB.card('check').then(function(x){if(x.paid){location.replace('account.html?card=ok');return}
+   if(left>0){setTimeout(ask,3000);return}
+   if(how==='ok')say('The payment is not confirmed yet.','Confirmation is delayed. Refresh this page in a few minutes, and do not pay again.',false);
+   else say(how==='no'?'The payment did not go through.':'The payment is not complete yet.','Your details are saved. Your personal area and work submission open right after payment.',true)},
+  function(){say('We could not check the payment.','Refresh this page in a few minutes.',how!=='ok')})}
+ ask();
+ $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('Opening the payment page');DB.card('pay').then(function(x){if(x.link){payBox(x.link);b.disabled=false}else location.replace('account.html?card=ok')},
+  function(e){b.disabled=false;toast(e.message==='closed'?'Registration is closed':e.message==='too many'?'Too many attempts. Try again in an hour':'The payment page did not open. Try again in a few minutes')})})})();
+</script>
+</body>
+</html>

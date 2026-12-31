@@ -67,7 +67,7 @@ function viewing(){D.view=true;
  ['rpc','card','upload','saveMe','enter','signIn','signUp','forgot','newPassword'].forEach(function(k){D[k]=stop});
  D.sign=function(b,l){var o={};l.forEach(function(p){if(p)o[p]=p});return Promise.resolve(o)};D.signOut=function(){return Promise.resolve()};
  /* links between these pages keep the view */
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||!/\/(account|upload|certificate|judge|judge-score|register|login)\.html$/.test(a.pathname))return;var u=new URL(a.href);u.searchParams.set('view','1');a.href=u.href},true)}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||!/\/(account|pay|upload|certificate|judge|judge-score|register|login)\.html$/.test(a.pathname))return;var u=new URL(a.href);u.searchParams.set('view','1');a.href=u.href},true)}
 /* card payment: 'pay' opens a PayPlus page, 'check' asks whether it was paid (supabase/functions/payplus) */
 function card(what){return call('/functions/v1/payplus',{body:{do:what,lang:document.documentElement.lang}})}
 function who(){return rpc('whoami')}
@@ -89,7 +89,11 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
    if(w.role==='admin'&&page==='pages.html'){D.name=w.name||'';return}
    /* a manager with this permission opens everyone's certificate: certificate.html?ser=number */
    if(page==='certificate.html'&&D.certs){role=document.body.dataset.role='admin';D.name=w.name||'';return LOAD.admin().then(function(){D.me=D.regs.filter(function(m){return m.ser===q.get('ser')})[0]||D.regs[0]||null})}
-   if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
+   if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';
+   return LOAD[role]().then(function(){if(role!=='contestant')return;
+    /* a card payment that was not completed: only the payment page is open, the personal area opens once it is paid */
+    var owes=!!D.me&&D.me.pay.m==='card'&&D.me.pay.s==='pending',here=page==='pay.html';
+    if(owes!==here){var c=q.get('card');location.replace((owes?'pay.html':'account.html')+(c?'?card='+encodeURIComponent(c):''));return true}})})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
 Object.assign(D,{rpc:rpc,card:card,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
