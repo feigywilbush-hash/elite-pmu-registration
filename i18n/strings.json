@@ -2875,10 +2875,6 @@
   "This link is no longer valid. You can request a new one",
   "Ссылка недействительна. Можно запросить новую"
  ],
- "ההרשמה נשמרת מיד. הגשת העבודות נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.": [
-  "Your registration is saved right away. Submissions open once we approve the payment, within one business day.",
-  "Регистрация сохраняется сразу. Отправка работ откроется после подтверждения оплаты, в течение одного рабочего дня."
- ],
  "תמונה או PDF, עד 5MB. לא חובה": [
   "Photo or PDF, up to 5MB. Optional",
   "Фото или PDF, до 5 МБ. Необязательно"
@@ -3694,5 +3690,101 @@
  "בהודעה כתובה לטלפון:": [
   "By written message to:",
   "Письменным сообщением на номер:"
+ ],
+ "בודקים אם התשלום התקבל.": [
+  "Checking whether the payment arrived.",
+  "Проверяем, поступил ли платёж."
+ ],
+ "זה לוקח כמה שניות.": [
+  "This takes a few seconds.",
+  "Это займёт несколько секунд."
+ ],
+ "תשלום בכרטיס אשראי": [
+  "Pay by credit card",
+  "Оплата банковской картой"
+ ],
+ "ממתין לתשלום": [
+  "Awaiting payment",
+  "Ожидает оплаты"
+ ],
+ "ייפתח אחרי התשלום": [
+  "Opens after payment",
+  "Откроется после оплаты"
+ ],
+ "התשלום התקבל והגשת העבודות פתוחה": [
+  "Payment received. Submissions are open",
+  "Платёж получен. Подача работ открыта"
+ ],
+ "התשלום עוד לא אושר.": [
+  "The payment is not confirmed yet.",
+  "Платёж ещё не подтверждён."
+ ],
+ "האישור מתעכב. כדאי לרענן את הדף בעוד כמה דקות, ולא לשלם שוב.": [
+  "Confirmation is delayed. Refresh this page in a few minutes, and do not pay again.",
+  "Подтверждение задерживается. Обновите страницу через несколько минут и не платите повторно."
+ ],
+ "התשלום לא עבר.": [
+  "The payment did not go through.",
+  "Платёж не прошёл."
+ ],
+ "התשלום עוד לא הושלם.": [
+  "The payment is not complete yet.",
+  "Оплата ещё не завершена."
+ ],
+ "ההרשמה שלך שמורה. הגשת העבודות תיפתח מיד אחרי התשלום.": [
+  "Your registration is saved. Submissions open right after payment.",
+  "Ваша регистрация сохранена. Подача работ откроется сразу после оплаты."
+ ],
+ "לא הצלחנו לבדוק את התשלום.": [
+  "We could not check the payment.",
+  "Не удалось проверить платёж."
+ ],
+ "כדאי לרענן את הדף בעוד כמה דקות.": [
+  "Refresh this page in a few minutes.",
+  "Обновите страницу через несколько минут."
+ ],
+ "פותחים את עמוד התשלום": [
+  "Opening the payment page",
+  "Открываем страницу оплаты"
+ ],
+ "ההרשמה נסגרה": [
+  "Registration is closed",
+  "Регистрация закрыта"
+ ],
+ "יותר מדי ניסיונות. כדאי לנסות שוב בעוד שעה": [
+  "Too many attempts. Try again in an hour",
+  "Слишком много попыток. Попробуйте снова через час"
+ ],
+ "עמוד התשלום לא נפתח. כדאי לנסות שוב בעוד כמה דקות": [
+  "The payment page did not open. Try again in a few minutes",
+  "Страница оплаты не открылась. Попробуйте снова через несколько минут"
+ ],
+ "ההגשה תיפתח אחרי התשלום.": [
+  "Submission opens after payment.",
+  "Подача откроется после оплаты."
+ ],
+ "ממתינה לתשלום": [
+  "Awaiting payment",
+  "Ожидает оплаты"
+ ],
+ "בתשלום בכרטיס אשראי הגשת העבודות נפתחת מיד. בביט ובהעברה בנקאית היא נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.": [
+  "With a credit card, submissions open right away. With Bit or a bank transfer, they open after we confirm the payment, within one business day.",
+  "При оплате картой подача работ открывается сразу. При оплате через Bit или банковским переводом — после подтверждения платежа, в течение одного рабочего дня."
+ ],
+ "אישור מיידי": [
+  "Instant confirmation",
+  "Мгновенное подтверждение"
+ ],
+ "התשלום נעשה בעמוד מאובטח של חברת הסליקה PayPlus. פרטי הכרטיס לא עוברים דרך האתר ולא נשמרים בו. אחרי התשלום חוזרים לאזור האישי.": [
+  "You pay on a secure page of the payment company PayPlus. Your card details do not pass through this site and are not stored on it. After paying you return to your personal area.",
+  "Оплата проходит на защищённой странице платёжной компании PayPlus. Данные карты не проходят через сайт и не сохраняются на нём. После оплаты вы вернётесь в личный кабинет."
+ ],
+ "להרשמה ולתשלום": [
+  "Register and pay",
+  "Зарегистрироваться и оплатить"
+ ],
+ "ההרשמה נשמרה, אבל עמוד התשלום לא נפתח. אפשר לשלם בכרטיס מהאזור האישי, והגשת העבודות תיפתח מיד אחרי התשלום.": [
+  "Your registration is saved, but the payment page did not open. You can pay by card from your personal area, and submissions open right after payment.",
+  "Регистрация сохранена, но страница оплаты не открылась. Вы можете оплатить картой в личном кабинете, и подача работ откроется сразу после оплаты."
  ]
 }

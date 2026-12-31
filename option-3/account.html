@@ -60,6 +60,7 @@
 
 <section class="wrap sec-gap stack" style="gap:24px">
   <div class="note" id="payNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg><div><b>התשלום שלך ממתין לאישור.</b><br>מנהלת התחרות בודקת שהתשלום התקבל. אחרי האישור תיפתח כאן האפשרות להגיש עבודות.</div></div>
+  <div class="note" id="cardNote" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b id="cardT">בודקים אם התשלום התקבל.</b><br><span id="cardD">זה לוקח כמה שניות.</span><div class="row" id="cardRow" style="margin-top:14px" hidden><button type="button" class="btn btn-gold btn-sm" id="cardPay">תשלום בכרטיס אשראי</button></div></div></div>
   <div class="panel rv" aria-label="שלבי התחרות">
     <div class="panel-hd"><div><h2>איפה את בתחרות</h2></div><span class="badge gold" id="stg">שלב 2 מתוך 5</span></div>
     <ol class="journey">
@@ -122,7 +123,7 @@
   </form>
 </section>
 </main>
-<script src="assets/db.js?v=7"></script>
+<script src="assets/db.js?v=8"></script>
 <script type="ep" src="assets/app.js?v=25"></script>
 <script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
@@ -131,13 +132,27 @@ box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG
 var END=new Date('2027-02-28T23:59:59+02:00'),DAYS=0;function tick(){var t=Math.max(0,END-Date.now())/6e4;DAYS=Math.floor(t/1440);[DAYS,Math.floor(t/60)%24,Math.floor(t)%60].forEach(function(n,i){document.querySelectorAll('#count b')[i].textContent=n})}tick();setInterval(tick,3e4);
 document.getElementById('regAt').textContent='הושלם · '+new Date(M.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'});
 var PEND=!!(M.pay&&M.pay.s==='pending');
-if(PEND){document.getElementById('payNote').hidden=false;document.getElementById('stg').textContent='שלב 1 מתוך 5';
- var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent='ממתין לאישור התשלום';js[1].className='';js[1].querySelector('span').textContent='ייפתח אחרי אישור התשלום'}
+var CARD=PEND&&M.pay.m==='card';
+if(PEND){document.getElementById(CARD?'cardNote':'payNote').hidden=false;document.getElementById('stg').textContent='שלב 1 מתוך 5';
+ var js=document.querySelectorAll('.journey li');js[0].className='now';js[0].querySelector('span').textContent=CARD?'ממתין לתשלום':'ממתין לאישור התשלום';js[1].className='';js[1].querySelector('span').textContent=CARD?'ייפתח אחרי התשלום':'ייפתח אחרי אישור התשלום'}
+/* a card payment: PayPlus is asked whether it arrived, and if not she can pay from here */
+(function(){var how=new URLSearchParams(location.search).get('card'),$=function(i){return document.getElementById(i)},left=how==='ok'?5:1;
+ if(how)history.replaceState(null,'',location.pathname);
+ if(!CARD){if(how==='ok')toast('התשלום התקבל והגשת העבודות פתוחה');return}
+ function say(t,d,pay){$('cardT').textContent=t;$('cardD').textContent=d;$('cardRow').hidden=!pay}
+ function ask(){left--;DB.card('check').then(function(x){if(x.paid){location.replace(location.pathname+'?card=ok');return}
+   if(left>0){setTimeout(ask,3000);return}
+   if(how==='ok')say('התשלום עוד לא אושר.','האישור מתעכב. כדאי לרענן את הדף בעוד כמה דקות, ולא לשלם שוב.',false);
+   else say(how==='no'?'התשלום לא עבר.':'התשלום עוד לא הושלם.','ההרשמה שלך שמורה. הגשת העבודות תיפתח מיד אחרי התשלום.',true)},
+  function(){say('לא הצלחנו לבדוק את התשלום.','כדאי לרענן את הדף בעוד כמה דקות.',how!=='ok')})}
+ ask();
+ $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('פותחים את עמוד התשלום');DB.card('pay').then(function(x){if(x.link)location.href=x.link;else location.replace(location.pathname+'?card=ok')},
+  function(e){b.disabled=false;toast(e.message==='closed'?'ההרשמה נסגרה':e.message==='too many'?'יותר מדי ניסיונות. כדאי לנסות שוב בעוד שעה':'עמוד התשלום לא נפתח. כדאי לנסות שוב בעוד כמה דקות')})})})();
 M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c+' · '+LVL[M.lvs[k]];var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'נשארו '+DAYS+' ימים להגשה.':'';
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'אושרה':'ממתינה לבדיקה';w.querySelector('.msg').textContent=okd?'העבודה אושרה ועברה לשיפוט.':'העבודה התקבלה ונמצאת בבדיקה של צוות התחרות.';ln.className='btn btn-line btn-sm';ln.textContent='צפייה בהגשה';
   if(ws==='fix'){b.className='badge warn';b.textContent='נפתחה לתיקון';w.querySelector('.msg').textContent=(REG.wnote||{})[k]||'';ln.className='btn btn-gold btn-sm';ln.textContent='לתיקון ההגשה'}
   if(typeof W[k]==='string'){var mt=w.querySelector('.mat');mt.innerHTML='';var im=document.createElement('img');im.src=W[k];im.alt='העבודה שהוגשה בקטגוריית '+c;mt.appendChild(im)}}
- if(PEND){ln.remove();w.querySelector('.msg').textContent='ההגשה תיפתח אחרי אישור התשלום.';w.querySelector('.badge').textContent='ממתינה לאישור תשלום'}
+ if(PEND){ln.remove();w.querySelector('.msg').textContent=CARD?'ההגשה תיפתח אחרי התשלום.':'ההגשה תיפתח אחרי אישור התשלום.';w.querySelector('.badge').textContent=CARD?'ממתינה לתשלום':'ממתינה לאישור תשלום'}
  box.appendChild(w)});
 /* the stage: payment, sending, approval, judging, results */
 if(!PEND){var ok=M.cats.filter(function(k){return M.wst[k]==='approved'}).length,out=M.cats.some(function(k){return !W[k]||M.wst[k]==='fix'}),st=RESULTS?5:ok===M.cats.length||(!DAYS&&ok)?4:out?2:3;

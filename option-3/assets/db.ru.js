@@ -61,10 +61,12 @@ function sample(role,page){var IM=[1,2,3,4,5,6,7,8,9].map(function(n){return '..
   D.scores={'sample-lips':{1:{v:[9,8,9,8,9,9,8,9,8,9],cm:'',done:true}}}}}
 function viewing(){D.view=true;
  var stop=function(){toast('Это только просмотр, ничего не сохраняется');return new Promise(function(){})};
- ['rpc','upload','saveMe','enter','signIn','signUp','forgot','newPassword'].forEach(function(k){D[k]=stop});
+ ['rpc','card','upload','saveMe','enter','signIn','signUp','forgot','newPassword'].forEach(function(k){D[k]=stop});
  D.sign=function(b,l){var o={};l.forEach(function(p){if(p)o[p]=p});return Promise.resolve(o)};D.signOut=function(){return Promise.resolve()};
  
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||!/\/(account|upload|certificate|judge|judge-score|register|login)\.html$/.test(a.pathname))return;var u=new URL(a.href);u.searchParams.set('view','1');a.href=u.href},true)}
+
+function card(what){return call('/functions/v1/payplus',{body:{do:what,lang:document.documentElement.lang}})}
 function who(){return rpc('whoami')}
 function home(w){return w.role==='contestant'&&!w.registered?'register.html':HOME[w.role]}
 
@@ -86,7 +88,7 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
    if(page==='certificate.html'&&D.certs){role=document.body.dataset.role='admin';D.name=w.name||'';return LOAD.admin().then(function(){D.me=D.regs.filter(function(m){return m.ser===q.get('ser')})[0]||D.regs[0]||null})}
    if(w.role!==role||home(w)==='register.html'){location.replace(home(w));return true}D.name=w.name||'';return LOAD[role]()})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
-Object.assign(D,{rpc:rpc,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
+Object.assign(D,{rpc:rpc,card:card,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
  signUp:function(em,pw){return send('/auth/v1/signup',{body:{email:em,password:pw}}).then(function(s){if(!keep(s))throw new Error('no session')})},
  signIn:function(em,pw){return send('/auth/v1/token?grant_type=password',{body:{email:em,password:pw}}).then(keep)},

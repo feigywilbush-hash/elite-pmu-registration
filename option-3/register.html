@@ -158,13 +158,20 @@
       <!-- STEP 3 -->
       <div class="pane" data-step="3" hidden>
         <h2>תשלום</h2>
-        <p class="sub">ההרשמה נשמרת מיד. הגשת העבודות נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.</p>
-        <div class="opts c2 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="אמצעי תשלום">
-          <label class="opt"><input type="radio" name="pm" value="bit" checked><span class="in"><span class="pm-ic bit">bit</span><span class="t">ביט</span><span class="d">אישור תוך יום עסקים</span><span class="tick"></span></span></label>
+        <p class="sub">בתשלום בכרטיס אשראי הגשת העבודות נפתחת מיד. בביט ובהעברה בנקאית היא נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.</p>
+        <div class="opts c3 pm" id="pm" style="margin-top:26px" role="radiogroup" aria-label="אמצעי תשלום">
+          <label class="opt"><input type="radio" name="pm" value="card" checked><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="t">כרטיס אשראי</span><span class="d">אישור מיידי</span><span class="tick"></span></span></label>
+          <label class="opt"><input type="radio" name="pm" value="bit"><span class="in"><span class="pm-ic bit">bit</span><span class="t">ביט</span><span class="d">אישור תוך יום עסקים</span><span class="tick"></span></span></label>
           <label class="opt"><input type="radio" name="pm" value="bank"><span class="in"><span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg></span><span class="t">העברה בנקאית</span><span class="d">אישור תוך יום עסקים</span><span class="tick"></span></span></label>
         </div>
 
-        <div class="pay-box" data-pm="bit" style="margin-top:16px">
+        <div class="pay-box" data-pm="card" style="margin-top:16px">
+          <div class="pay-head"><span>תשלום בכרטיס אשראי</span></div>
+          <dl class="bank"><dt>סכום</dt><dd id="cardAmt">0 ₪</dd></dl>
+          <p class="small muted" style="margin-top:12px">התשלום נעשה בעמוד מאובטח של חברת הסליקה PayPlus. פרטי הכרטיס לא עוברים דרך האתר ולא נשמרים בו. אחרי התשלום חוזרים לאזור האישי.</p>
+        </div>
+
+        <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
           <div class="pay-head"><span>תשלום בביט</span></div>
           <dl class="bank">
             <dt>להעביר ל</dt><dd><b dir="ltr">054-787-9961</b> <button type="button" class="cp" data-copy="0547879961">העתקה</button></dd>
@@ -192,7 +199,7 @@
           <label class="check"><input type="checkbox" id="agree"> <span>אני בת 18 ומעלה, קראתי ואני מסכימה ל<a href="terms.html" target="_blank">תקנון התחרות</a>, ל<a href="contact.html#cancel" target="_blank">מדיניות הביטולים</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>
           <label class="check"><input type="checkbox" id="own"> <span>אני מאשרת שהעבודות שאגיש בוצעו על ידי, ויש אישור מהמודליסטית לפרסום התמונות.</span></label>
         </div>
-        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn">להרשמה לתחרות <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="nav-btns"><button type="button" class="btn btn-line" data-prev>חזרה</button><button type="button" class="btn btn-gold star" data-next id="payBtn"><span id="payTxt">להרשמה לתחרות</span> <svg class="fw" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
 
       <!-- STEP 4 -->
@@ -220,7 +227,7 @@
   </div>
 </section>
 </main>
-<script src="assets/db.js?v=7"></script>
+<script src="assets/db.js?v=8"></script>
 <script type="ep" src="assets/app.js?v=25"></script>
 <script type="ep">
 (function(){
@@ -245,14 +252,16 @@
   if(!navigator.clipboard){toast(msg.replace('המספר הועתק','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  // The payment is approved by a manager (admin.html); works can be submitted only after that. The number and the sum are set by the database.
- var TERMS='2026-12-29'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
+ var TERMS='2026-12-31'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('שומרים את ההרשמה');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),
    o={first_name:g('fn'),last_name:g('ln'),phone:g('tel'),cert_name:g('cen'),address:g('ad'),nickname:g('nick'),categories:sel(),levels:lvs(),display:r('disp'),country:DB.CN[document.getElementById('cn').selectedIndex],years:DB.YR[document.getElementById('yrs').selectedIndex],instagram:g('ig'),pay_method:m,terms:TERMS,lang:document.documentElement.lang};
   DB.enter(g('em'),document.getElementById('pw').value)
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
-   .then(function(x){fillSer(x.ser);go(4)},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'חשבון של צוות התחרות לא יכול להירשם כמתמודדת':e.code==='23514'?'אחד הפרטים לא תקין. כדאי לחזור לשלב הפרטים ולבדוק':e.code==='23505'||e.code==='invalid_credentials'?'האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי':e.code==='weak_password'?'הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת':e.code==='email_address_invalid'||e.code==='validation_failed'?'כתובת האימייל לא תקינה':e.status===429?'יותר מדי ניסיונות. כדאי לחכות כמה דקות':'ההרשמה לא נשמרה. כדאי לבדוק את החיבור ולנסות שוב')})
+   .then(function(x){fillSer(x.ser);if(m!=='card'){go(4);return}
+     /* the registration is saved; if the payment page does not open, she pays from her personal area */
+     return DB.card('pay').then(function(c){location.href=c.link||'account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'חשבון של צוות התחרות לא יכול להירשם כמתמודדת':e.code==='23514'?'אחד הפרטים לא תקין. כדאי לחזור לשלב הפרטים ולבדוק':e.code==='23505'||e.code==='invalid_credentials'?'האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי':e.code==='weak_password'?'הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת':e.code==='email_address_invalid'||e.code==='validation_failed'?'כתובת האימייל לא תקינה':e.status===429?'יותר מדי ניסיונות. כדאי לחכות כמה דקות':'ההרשמה לא נשמרה. כדאי לבדוק את החיבור ולנסות שוב')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
@@ -278,7 +287,7 @@
   document.getElementById('doneCats').textContent=s.join(', ')||'—'}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=a;var dn=document.getElementById('doneNote');dn.textContent=m==='bit'?'התשלום בביט ממתין לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.':'ההעברה הבנקאית ממתינה לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=document.getElementById('cardAmt').textContent=a;document.getElementById('payTxt').textContent=m==='card'?'להרשמה ולתשלום':'להרשמה לתחרות';var dn=document.getElementById('doneNote');dn.textContent=m==='card'?'ההרשמה נשמרה, אבל עמוד התשלום לא נפתח. אפשר לשלם בכרטיס מהאזור האישי, והגשת העבודות תיפתח מיד אחרי התשלום.':m==='bit'?'התשלום בביט ממתין לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.':'ההעברה הבנקאית ממתינה לאישור של מנהלת התחרות. הגשת העבודות תיפתח באזור האישי מיד אחרי האישור.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':'';if(i+1===n)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
