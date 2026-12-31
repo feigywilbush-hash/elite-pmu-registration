@@ -3,3 +3,7 @@ project_id = "aostovlhqtgkhonwwtbz"
 # PayPlus calls this function too, so it checks who is calling by itself
 [functions.payplus]
 verify_jwt = false
+
+# A new judge calls it before she can sign in; it only opens accounts for judges the managers added
+[functions.judge-account]
+verify_jwt = false

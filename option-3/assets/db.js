@@ -102,7 +102,8 @@ Object.assign(D,{rpc:rpc,card:card,sign:sign,upload:upload,shrink:shrink,scrub:s
  /* a new account, or the existing one when the password fits */
  enter:function(em,pw){return D.signUp(em,pw).catch(function(e){if(e.code!=='user_already_exists'&&e.code!=='email_exists')throw e;return D.signIn(em,pw)})},
  signOut:function(){var t=S&&S.access_token;keep(null);return t?send('/auth/v1/logout',{method:'POST'},t).catch(function(){}):Promise.resolve()},
- forgot:function(em){return send('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{body:{email:em}})},
+ /* a judge the managers added has no account before her first time: the server opens it, and then the link can be sent */
+ forgot:function(em){return send('/functions/v1/judge-account',{body:{email:em}}).catch(function(){}).then(function(){return send('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{body:{email:em}})})},
  newPassword:function(pw){return call('/auth/v1/user',{method:'PUT',body:{password:pw}})},
  saveMe:function(o){return call('/rest/v1/registrations?id=eq.'+D.me.rid,{method:'PATCH',body:o})}});
 function boot(){load().then(function(gone){if(!gone)run()},function(){
