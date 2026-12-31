@@ -164,7 +164,7 @@ function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue'
 function tech(m,c){var r=m.w['row_'+c],t=[r.technique,r.pigment].filter(Boolean).join(' · ');return t?'<p class="small" style="overflow-wrap:anywhere"><b>טקסט שהשופטות רואות:</b> '+esc(t)+'</p>':''}
 /* the files of a work with their names, each photo before next to its photo after: [name, link, small copy, video?] */
 function files(m,c,F,vu){var u=m.w['_'+c]||[],j=okImg(m.w['joint_'+c]),l=[0,1,2,3,4,6,5,7,8].map(function(i){return [SHOTS[i],okImg(F[i]),okImg(u[i])]});
- l.push(['סרטון',okImg(vu),'',1]);if(j||c==='lips'||c==='liner')l.push(['תמונה משותפת · לא מוצגת לשופטות',j,j]);return l}
+ l.push(['סרטון',okImg(vu),'',1]);if(j)l.push(['תמונה משותפת · לא מוצגת לשופטות',j,j]);return l}
 function shots(l){return '<div class="shots">'+l.map(function(x,i){return '<figure>'+(!x[1]?'<span class="none">חסר</span>':x[3]?'<video controls playsinline preload="metadata" src="'+x[1]+'" aria-label="'+x[0]+'"></video>':'<button type="button" data-zoom="'+i+'" aria-label="הגדלה: '+x[0]+'"><img src="'+x[1]+'" alt="" loading="lazy"></button>')+'<figcaption>'+x[0]+'</figcaption></figure>'}).join('')+'</div>'}
 /* full-screen view of a work's files, with arrows between them */
 function zoom(l,i,t){l=l.filter(function(x){return x[1]});if(!l.length){noNet();return}

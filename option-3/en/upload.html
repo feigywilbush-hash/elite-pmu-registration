@@ -24,7 +24,7 @@
 .gph figure{margin:0;min-width:0}.gph img{display:block;width:100%;height:clamp(150px,16.5vw,218px);object-fit:cover;border-radius:12px}
 .gph figcaption{margin-top:10px;text-align:center;line-height:1.35}.gph figcaption b{display:block;font-size:15.5px}.gph figcaption span{font-size:13.5px;color:var(--mute-dk)}
 .gh{margin-top:34px;font-size:19px;text-align:center}
-.grules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.grules{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:20px}
 .grules li{padding:4px 14px;text-align:center;line-height:1.4}.grules li+li{border-inline-start:1px solid var(--line-gd)}
 .grules svg{display:block;width:40px;height:40px;margin:0 auto 12px;color:var(--gold-hi)}.grules b{display:block;font-size:15px;text-wrap:balance}.grules span{font-size:13.5px;color:var(--mute-dk)}
 .gmore{margin-top:34px;padding-top:2px;border-top:1px solid var(--line-dk)}.gmore .gh{margin-top:26px;text-align:start}
@@ -32,7 +32,7 @@
 .gmore li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .smp.w{aspect-ratio:2/1}
 @media (max-width:860px){.gbox{padding:32px 12px 14px}.gph{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.gph .f2{grid-column:1/-1;order:-1}.gph img{height:auto;aspect-ratio:1/1.05}.gph .f2 img{aspect-ratio:2/1}.gph figcaption b{font-size:14px}.gph figcaption span{font-size:12.5px}
-.grules{grid-template-columns:minmax(0,1fr)}.grules li,.grules li+li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;text-align:start;padding:12px 2px;border:0;border-bottom:1px solid var(--line-dk)}.grules li:last-child{border-bottom:0}.grules svg{width:32px;height:32px;margin:0;grid-row:span 2}.grules li>b:last-child{grid-row:span 2}.grules span{grid-column:2}
+.grules{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr)}.grules li,.grules li+li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;text-align:start;padding:12px 2px;border:0;border-bottom:1px solid var(--line-dk)}.grules li:last-child{border-bottom:0}.grules svg{width:32px;height:32px;margin:0;grid-row:span 2}.grules li>b:last-child{grid-row:span 2}.grules span{grid-column:2}
 .gmore ul{grid-template-columns:minmax(0,1fr)}#guide .tabs{width:100%}}
 .ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ex figure{display:flex;flex-direction:column;gap:10px}
@@ -50,7 +50,6 @@
 .sub-bar .prog{flex:1;min-width:200px;max-width:360px}
 .sub-bar .prog span{font-size:13px;color:var(--mute-dk);display:block;margin-bottom:8px}
 .work-top{margin-top:20px}
-.joint{margin-top:18px}.joint .slot .drop{min-height:170px}.joint .drop svg{width:44px;height:44px}.joint .drop img.prev{object-fit:contain;background:var(--navy-900,#0b1530)}
 @media (max-width:980px){.slots,.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){.slot:nth-last-child(-n+2){grid-column:auto}}
 @media (max-width:760px){.slot{display:flex;flex-direction:column}.slot .lab{flex:1;flex-direction:column;justify-content:flex-end;gap:0}.slot .drop,.slot:nth-last-child(-n+2) .drop{aspect-ratio:auto;height:auto;min-height:150px}.smp{width:min(130px,86%)}.sub-bar .btn{width:100%}}
@@ -64,7 +63,7 @@
     <div>
       <span class="kicker">Submit work · <span data-ser></span></span>
       <h1 class="rv">Your work, <span class="gd">perfectly framed.</span></h1>
-      <p class="lead rv" style="--d:.08s">Upload nine photos and a short video for each category. <span id="jointTxt">For lips and eyeliner, also add a photo together with your model.</span> Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
+      <p class="lead rv" style="--d:.08s">Upload nine photos and a short video for each category. Before you start, go over the guidelines and examples below. A submission that does not meet them will be returned for correction.</p>
     </div>
     <a class="btn btn-line" id="toForm" href="#work">Go to the upload form</a>
   </div>
@@ -117,7 +116,6 @@
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>Ring light</b><span>Ring-shaped lighting</span></li>
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>Same distance, light and angles</b><span>In the before and after photos</span></li>
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>No filters, no retouching</b></li>
-          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>A photo together with you</b><span>With the model</span></li>
         </ul>
       </div>
       <div class="gset" id="g-eyes" hidden>
@@ -139,7 +137,6 @@
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="8.500"/><path d="M24 32v9M17 42h14"/></svg><b>Ring light</b><span>Ring-shaped lighting</span></li>
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h36M12 17l-7 7 7 7M36 17l7 7-7 7"/></svg><b>Same distance, light and angles</b><span>In the before and after photos</span></li>
           <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h8l3-5h12l3 5h8v22H7Z"/><circle cx="24" cy="26" r="6.500"/><path d="M8 43 41 7"/></svg><b>No filters, no retouching</b></li>
-          <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>A photo together with you</b><span>With the model</span></li>
         </ul>
       </div>
     <div class="gmore"><h3 class="gh">Good to know before you submit</h3>
@@ -185,7 +182,6 @@
       <div class="slot"><div class="lab"><b>Photo lying down</b><span>High quality</span></div><label class="drop"><input type="file" accept="image/*,.heic,.heif" aria-label="Photo lying down"><span class="smp"><img src="../img/shot-9.webp?v=1" alt="" loading="lazy"><small>Example</small></span><b>Drag here</b>or click to choose</label></div>
       <div class="slot"><div class="lab"><b>Video lying down</b><span>Up to 30 seconds</span></div><label class="drop vid"><input type="file" accept="video/*" aria-label="Video lying down"><span class="smp"><img src="../img/shot-10.webp?v=1" alt="" loading="lazy"><i class="pl" aria-hidden="true"></i><small>Example</small></span><b>Drag here</b>or click to choose<span class="vn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="3"/><path d="m31 21 11-6v18l-11-6"/></svg><bdi></bdi></span></label></div>
     </div>
-    <div class="joint" id="joint"><div class="slot"><div class="lab"><b>You and your model together</b><span>Seen only by the competition managers, not by the judges</span></div><label class="drop"><input type="file" accept="image/*,.heic,.heif" aria-label="You and your model together"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="6"/><path d="M6 38c1-8 5-12 11-12s10 4 11 12"/><circle cx="33" cy="19" r="5"/><path d="M32 28c6 0 9 4 10 10"/></svg><b>Drag here</b>or click to choose</label></div></div>
     <div class="form-grid" style="margin-top:22px">
       <div class="field"><label for="tech">Technique and equipment <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="tech" placeholder="For example: rotary machine, 1RL needle"></div>
       <div class="field"><label for="pig">Pigment <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="pig" placeholder="Brand and shade"></div>
@@ -202,14 +198,12 @@
 </main>
 <script src="../assets/db.en.js?v=11"></script>
 <script type="ep">
-
+/* only the guidelines of the areas she registered for: brows (every brow technique), lips, eyes. Runs before app.js sets up the tabs */
 function area(c){return c==='lips'?'lips':c==='liner'?'eyes':'brows'}
-(function(){var A=DB.me.cats.map(area),t=document.getElementById('gTabs'),j=document.getElementById('jointTxt');
+(function(){var A=DB.me.cats.map(area),t=document.getElementById('gTabs');
 ['brows','lips','eyes'].forEach(function(g){if(A.indexOf(g)<0){t.querySelector('[aria-controls=g-'+g+']').remove();document.getElementById('g-'+g).remove()}});
 if(t.children.length<2)t.style.display='none';
-if(A.indexOf('lips')<0&&A.indexOf('eyes')<0)j.remove();else if(A.indexOf('brows')<0)j.textContent='Also add a photo together with your model.';
-else if(t.children.length<3)j.textContent=A.indexOf('lips')<0?'For eyeliner, also add a photo together with your model.':'For lips, also add a photo together with your model.';
-
+/* the examples of valid and returned photos follow the chosen guideline tab */
 var EX={brows:['real-hyper','real-micro','real-powder','guide-brows-8'],lips:['real-lips','guide-lips-6','guide-lips-7','guide-lips-8'],eyes:['guide-eyes-7','guide-eyes-6','guide-eyes-8','real-liner']};
 t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)document.querySelectorAll('#exs img').forEach(function(im,i){im.src='../img/'+EX[b.getAttribute('aria-controls').slice(2)][i]+'.webp?v=21'})})})();
 </script>
@@ -219,19 +213,17 @@ t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)doc
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Files: '+n+' of '+TOT;document.getElementById('progB').style.width=n/TOT*100+'%'}
 f.addEventListener('change',function(){setTimeout(prog)});
 document.getElementById('submitBtn').addEventListener('click',function(){var n=f.querySelectorAll('.drop.has').length;if(n<TOT){toast('Missing files: '+(TOT-n));return}if(!document.getElementById('decl').checked||!document.getElementById('decl2').checked){toast('Please confirm both declarations');return}sendWork()});
-var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.slots .drop:not(.vid)')),jz=f.querySelector('#joint .drop'),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
+var M=ME,W=M.works,CUR,zones=[].slice.call(f.querySelectorAll('.slots .drop:not(.vid)')),vid=f.querySelector('.vid'),btn=document.getElementById('submitBtn'),label=btn.innerHTML,busy=false;
 function status(k){return W[k]?M.wst[k]:'none'}
 var CLOSED=RESULTS||Date.now()>=new Date('2027-03-01T00:00+02:00');
 function sent(k){var s=status(k);return s==='review'||s==='approved'||RESULTS||CLOSED&&s!=='fix'}
 
-function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],jp=null,n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){if(x!==btn)x.disabled=true});btn.setAttribute('aria-disabled','true');
+function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=[],n=0,vf=vid.querySelector('input').files[0],vp;busy=true;f.querySelectorAll('input,button').forEach(function(x){if(x!==btn)x.disabled=true});btn.setAttribute('aria-disabled','true');
  function step(){btn.textContent='Uploading files: '+(++n)+' of '+TOT}
  zones.reduce(function(p,z,i){return p.then(function(){step();var im=z.querySelector('img.prev'),file=z.querySelector('input').files[0];if(!file){paths[i]=old.photos[i];return}
   var name=c+'-'+t+'-'+(i+1)+'.jpg';return DB.shrink(im,2600).then(function(b){return DB.upload('works',name,b)}).then(function(q){paths[i]=q;return DB.shrink(im,480)}).then(function(b){return DB.upload('works',name+'.s.jpg',b)})})},Promise.resolve())
- 
- .then(function(){if(TOT<11)return;step();if(!jz.querySelector('input').files[0])return;return DB.shrink(jz.querySelector('img.prev'),2000).then(function(b){return DB.upload('photos','joint-'+c+'-'+t+'.jpg',b)}).then(function(q){jp=q})})
  .then(function(){step();return vf?DB.scrub(vf).then(function(b){return DB.upload('works',c+'-'+t+'.'+{'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'}[vf.type],b)}):old.video})
- .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim(),joint_path:jp})})
+ .then(function(q){vp=q;return DB.rpc('submit_work',{cat:c,photo_paths:paths,video_path:vp,tech:document.getElementById('tech').value.trim(),pig:document.getElementById('pig').value.trim()})})
  .then(function(){toast('Your work was sent for review');setTimeout(function(){location.href='account.html'},1200)},function(e){busy=false;btn.removeAttribute('aria-disabled');f.querySelectorAll('input,button').forEach(function(x){x.disabled=false});btn.innerHTML=label;btn.focus();toast(e.message==='closed'?'Submissions are closed':e.message==='unreadable photo'?'We could not read photo '+n+'. Please upload a JPG or PNG':'The submission failed. Please check your connection and try again')})}
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','Not submitted yet'],review:['gold','Awaiting review'],fix:['warn','Reopened for correction'],approved:['ok','Approved']};
@@ -245,7 +237,7 @@ function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;docume
  
  var ps=W['_'+c]||[],vn=W['v_'+c]||'';
  function put(z,u){z.querySelector('input').value='';var p=z.querySelector('img.prev');if(p)p.remove();z.classList.toggle('has',!!u);if(!u)return;p=document.createElement('img');p.className='prev';p.alt='';p.src=u;z.appendChild(p)}
- zones.forEach(function(z,i){put(z,ps[i])});TOT=g==='brows'?10:11;document.getElementById('joint').hidden=TOT<11;put(jz,TOT>10&&W['joint_'+c]);
+ zones.forEach(function(z,i){put(z,ps[i])});
  vid.querySelector('input').value='';vid.classList.toggle('has',!!vn);vid.querySelector('bdi').textContent=vn;
  document.getElementById('tech').value=row.technique||'';document.getElementById('pig').value=row.pigment||'';
  f.querySelectorAll('input,button').forEach(function(x){x.disabled=sent(c)});prog()}
