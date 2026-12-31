@@ -7,7 +7,7 @@
 <script src="../assets/a11y.ru.js?v=4"></script>
 <link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=9">
+<link rel="stylesheet" href="../assets/app.css?v=10">
 <style>
 .me-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
 .me-head .placard{min-width:300px}
@@ -125,7 +125,7 @@
 </section>
 </main>
 <script src="../assets/db.ru.js?v=8"></script>
-<script type="ep" src="../assets/app.ru.js?v=25"></script>
+<script type="ep" src="../assets/app.ru.js?v=26"></script>
 <script type="ep">(function(){var M=ME;
 var box=document.querySelector('.works'),tpl=box.querySelector('[data-tpl]').cloneNode(true),have={};
 box.querySelectorAll('.work').forEach(function(w){w.remove()});var W=M.works,REG=M;
@@ -147,7 +147,7 @@ if(PEND){document.getElementById(CARD?'cardNote':'payNote').hidden=false;documen
    else say(how==='no'?'Платёж не прошёл.':'Оплата ещё не завершена.','Ваша регистрация сохранена. Подача работ откроется сразу после оплаты.',true)},
   function(){say('Не удалось проверить платёж.','Обновите страницу через несколько минут.',how!=='ok')})}
  ask();
- $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('Открываем страницу оплаты');DB.card('pay').then(function(x){if(x.link)location.href=x.link;else location.replace(location.pathname+'?card=ok')},
+ $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('Открываем страницу оплаты');DB.card('pay').then(function(x){if(x.link){payBox(x.link);b.disabled=false}else location.replace(location.pathname+'?card=ok')},
   function(e){b.disabled=false;toast(e.message==='closed'?'Регистрация закрыта':e.message==='too many'?'Слишком много попыток. Попробуйте снова через час':'Страница оплаты не открылась. Попробуйте снова через несколько минут')})})})();
 M.cats.forEach(function(c){var w=tpl.cloneNode(true),k=c;c=CAT[k];w.removeAttribute('data-tpl');w.dataset.cat=c;w.querySelector('h3').textContent=c+' · '+LVL[M.lvs[k]];var ln=w.querySelector('a');ln.href='upload.html?cat='+k+(W[k]?'#work':'');w.querySelector('.msg').textContent=DAYS>1?'Осталось '+DAYS+' дн. до конца приёма работ.':'';
  if(W[k]){var b=w.querySelector('.badge');b.className='badge gold';var ws=(REG.wst||{})[k],okd=ws==='approved';b.className='badge '+(okd?'ok':'gold');b.textContent=okd?'Одобрена':'Ожидает проверки';w.querySelector('.msg').textContent=okd?'Работа одобрена и передана судьям.':'Работа получена и проверяется командой чемпионата.';ln.className='btn btn-line btn-sm';ln.textContent='Посмотреть работу';

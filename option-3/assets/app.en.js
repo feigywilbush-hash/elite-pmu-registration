@@ -75,6 +75,14 @@ document.addEventListener('input',function(e){if(e.target.classList.contains('er
 
 document.addEventListener('click',function(e){var b=e.target.closest('.pw-eye');if(!b)return;var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
 
+function payBox(link){var d=document.createElement('dialog'),over=false,t;d.className='paybox';d.setAttribute('aria-label','Secure payment');
+ d.innerHTML='<div class="pb-hd"><b>Secure payment</b><button type="button" class="pb-x" aria-label="Close">×</button></div><div class="pb-fr"><i aria-hidden="true"></i><iframe title="Pay by credit card" allow="payment"></iframe></div><p class="pb-ft">Page not loading? <a target="_self">Open it in full</a></p>';
+ function end(how){if(over)return;over=true;clearTimeout(t);location.href='account.html'+(how?'?card='+how:'')}
+ function ask(){t=setTimeout(function(){DB.card('check').then(function(x){if(x.paid)end('ok');else if(!over)ask()},function(){if(!over)ask()})},7000)}
+ addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&typeof e.data.epCard==='string')end(e.data.epCard)});
+ d.addEventListener('close',function(){end('')});d.querySelector('.pb-x').addEventListener('click',function(){d.close()});
+ d.querySelector('a').href=link;d.querySelector('iframe').addEventListener('load',function(){d.querySelector('i').hidden=true});d.querySelector('iframe').src=link;document.body.appendChild(d);d.showModal();ask()}
+
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
 
 var from=null;function behind(on,t){[].forEach.call(document.body.children,function(x){if(x!==t&&x!==scrim&&!x.classList.contains('toast')&&x.tagName!=='SCRIPT')x.inert=on})}

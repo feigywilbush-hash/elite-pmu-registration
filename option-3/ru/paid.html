@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elite PMU</title>
+<style>body{margin:0;background:#fff}i{display:block;width:34px;height:34px;margin:30vh auto 0;border-radius:50%;border:3px solid #E6E1D3;border-top-color:#B8893B;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){i{animation:none}}</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=6"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+</head>
+<body><i></i>
+<script>
+/* PayPlus returns here inside the payment window (../assets/app.ru.js, payBox), which is told how it ended. Opened by itself, it goes on to the personal area. */
+(function(){var c=new URLSearchParams(location.search).get('card'),how=/^(ok|no)$/.test(c||'')?c:'';
+if(window.parent!==window)window.parent.postMessage({epCard:how},location.origin);else location.replace('account.html'+(how?'?card='+how:''))})();
+</script>
+</body>
+</html>

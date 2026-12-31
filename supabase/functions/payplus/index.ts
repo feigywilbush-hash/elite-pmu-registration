@@ -1,6 +1,7 @@
 // Elite PMU: card payment through PayPlus (Supabase Edge Function "payplus", "Verify JWT" turned off: PayPlus calls it too).
 //   POST {do:'pay', lang}  a signed-in contestant: opens a payment page for her own registration and returns its address
 //   POST {do:'check'}      a signed-in contestant: asks PayPlus whether her open pages were paid
+//   ?go=ok|no|back         the browser returning from the payment page: sent on to paid.html
 //   anything else          PayPlus's own notice that a page was paid
 // The notice is never trusted by itself: every payment is confirmed by asking PayPlus with the secret key.
 // Secrets: PAYPLUS_API_KEY, PAYPLUS_SECRET_KEY, PAYPLUS_PAGE_UID,
@@ -69,7 +70,8 @@ async function pay(s: any, lang: string, origin: string) {
   if (await settleAny(s.pages)) return { paid: true }; // an earlier page was paid: no second charge
   if (s.closed) throw new Refused('closed');
   if (s.recent >= 10) throw new Refused('too many');
-  const back = `${origin}/${lang === 'he' ? '' : lang + '/'}account.html`;
+  // PayPlus may return with POST, which a plain page cannot answer, so it returns here and is sent on to paid.html
+  const back = (how: string) => `${SB}/functions/v1/payplus?go=${how}&l=${lang}&o=${encodeURIComponent(origin)}`;
   const { ok, j, status } = await payplus('PaymentPages/generateLink', {
     payment_page_uid: env('PAYPLUS_PAGE_UID'),
     charge_method: 1,
@@ -80,9 +82,9 @@ async function pay(s: any, lang: string, origin: string) {
     charge_default: 'credit-card',
     allowed_charge_methods: ['credit-card'],
     expiry_datetime: '30',
-    refURL_success: back + '?card=ok',
-    refURL_failure: back + '?card=no',
-    refURL_cancel: back,
+    refURL_success: back('ok'),
+    refURL_failure: back('no'),
+    refURL_cancel: back('back'),
     refURL_callback: `${SB}/functions/v1/payplus`,
     sendEmailApproval: true,
     sendEmailFailure: false,
@@ -104,7 +106,12 @@ export async function handle(req: Request): Promise<Response> {
   const out = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   try {
-    const q = new URL(req.url).searchParams, b = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+    const q = new URL(req.url).searchParams, go = q.get('go');
+    if (go) { // the browser coming back from the payment page; it proves nothing, the personal area checks the payment
+      const site = ORIGIN.test(q.get('o') ?? '') ? q.get('o') : SITE, l = ['en', 'ru'].includes(q.get('l') ?? '') ? q.get('l') + '/' : '';
+      return new Response(null, { status: 303, headers: { Location: `${site}/${l}paid.html${go === 'ok' || go === 'no' ? '?card=' + go : ''}` } });
+    }
+    const b = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
     if (b?.do === 'pay') return out(await pay(await person(req), ['he', 'en', 'ru'].includes(b.lang) ? b.lang : 'he', origin));
     if (b?.do === 'check') { const s = await person(req); return out({ paid: s.paid || await settleAny(s.pages) }); }
     // PayPlus: only the page number is taken from the notice
