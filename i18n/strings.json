@@ -2943,9 +2943,9 @@
   "The password was not saved. Please request a new link",
   "Пароль не сохранён. Запросите новую ссылку"
  ],
- "האימייל כבר רשום אצלנו עם סיסמה אחרת": [
-  "This email is already registered with a different password",
-  "Этот email уже зарегистрирован с другим паролем"
+ "האימייל כבר רשום אצלנו. בוחרים סיסמה דרך שכחתי סיסמה בעמוד הכניסה": [
+  "This email is already registered with us. Choose a password with Forgot password on the sign-in page",
+  "Этот email уже зарегистрирован. Выберите пароль через «Забыли пароль» на странице входа"
  ],
  "הסיסמה חלשה מדי": [
   "The password is too weak",
@@ -3963,9 +3963,9 @@
   "New judge?",
   "Новый судья?"
  ],
- "בפעם הראשונה נכנסים דרך הקישור האישי שקיבלת ממנהלת התחרות, ובו בוחרים סיסמה. לפני זה לא נשלח מייל.": [
-  "The first time, sign in through the personal link you received from the competition manager and choose a password there. Until then no email is sent.",
-  "В первый раз войдите по личной ссылке, полученной от менеджера конкурса, и выберите там пароль. До этого письмо не отправляется."
+ "גם בפעם הראשונה בוחרים סיסמה דרך הקישור במייל. צריך לכתוב את האימייל שמסרת למנהלת התחרות.": [
+  "The first time, too, you choose a password through the emailed link. Use the email address you gave the competition manager.",
+  "И в первый раз пароль выбирают по ссылке из письма. Укажите email, который вы дали организатору конкурса."
  ],
  "תמונות JPG, PNG או HEIC מהאייפון, עד 60MB לתמונה. כדאי להעלות את התמונה המקורית מהטלפון, כי תמונה שעברה בוואטסאפ פחות חדה. סרטון MP4 או MOV, עד 30 שניות ועד 50MB.": [
   "JPG, PNG or iPhone HEIC photos, up to 60MB each. It is best to upload the original photo from the phone, because a photo sent through WhatsApp is less sharp. MP4 or MOV video, up to 30 seconds and 50MB.",

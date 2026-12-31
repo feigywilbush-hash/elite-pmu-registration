@@ -51,7 +51,7 @@
       </form>
 
       <form id="f3" onsubmit="return false" hidden>
-        <div role="status"><h1 tabindex="-1">Check your email.</h1><p class="sub">If <bdi id="sentTo"></bdi> is registered with us, we will send it a link to choose a new password. Check the spam folder too.</p><p class="sub" style="margin-top:12px"><b>New judge?</b> The first time, sign in through the personal link you received from the competition manager and choose a password there. Until then no email is sent.</p></div>
+        <div role="status"><h1 tabindex="-1">Check your email.</h1><p class="sub">If <bdi id="sentTo"></bdi> is registered with us, we will send it a link to choose a new password. Check the spam folder too.</p><p class="sub" style="margin-top:12px"><b>New judge?</b> The first time, too, you choose a password through the emailed link. Use the email address you gave the competition manager.</p></div>
         <button type="button" class="btn btn-line btn-block" data-go="f1">Back to sign in</button>
       </form>
 
@@ -73,7 +73,7 @@
     <div class="auth-art" aria-hidden="true"><img src="../img/cup-client.webp?v=2" alt=""><span class="cap">ELITE PMU · 2027</span></div>
   </div>
 </main>
-<script src="../assets/db.en.js?v=10"></script>
+<script src="../assets/db.en.js?v=11"></script>
 <script type="ep" src="../assets/app.en.js?v=27"></script>
 <script type="ep">
 
@@ -91,7 +91,7 @@ $('f1').addEventListener('submit',function(){var a=ok($('em')),b=ok($('pw'));if(
 $('f2').addEventListener('submit',function(){if(!ok($('em2'))){toast('Please enter a valid email');return}go($('f2'),function(){return DB.forgot($('em2').value.trim()).then(function(){$('sentTo').textContent=$('em2').value.trim();show('f3')})},function(e){return e.status===429?'Too many attempts. Please wait a few minutes':'We could not send the email. Please contact us by phone'})});
 $('f4').addEventListener('submit',function(){if(!ok($('np'))){toast('The password must be at least 8 characters');return}go($('f4'),function(){return DB.newPassword($('np').value).then(DB.home).then(function(u){toast('Password saved');setTimeout(function(){location.href=u},900)})},function(e){return e.code==='same_password'?'Please choose a password different from the previous one':'The password was not saved. Please request a new link'})});
 $('f5').addEventListener('submit',function(){var a=ok($('em5')),b=ok($('np5'));if(!a||!b){toast(a?'The password must be at least 8 characters':'Please enter a valid email');return}
- go($('f5'),function(){return DB.enter($('em5').value.trim(),$('np5').value).then(function(){return DB.rpc('join_staff',{join_code:JOIN})}).then(DB.home).then(function(u){location.href=u})},function(e){return e.message==='contestant cannot join'?'This email is registered as a contestant. Please use another email for the team':e.code==='invalid_credentials'?'This email is already registered with a different password':e.code==='weak_password'?'The password is too weak':'This link is no longer valid. Please ask the competition manager for a new one'})});
+ go($('f5'),function(){return DB.enter($('em5').value.trim(),$('np5').value).then(function(){return DB.rpc('join_staff',{join_code:JOIN})}).then(DB.home).then(function(u){location.href=u})},function(e){return e.message==='contestant cannot join'?'This email is registered as a contestant. Please use another email for the team':e.code==='invalid_credentials'?'This email is already registered with us. Choose a password with Forgot password on the sign-in page':e.code==='weak_password'?'The password is too weak':'This link is no longer valid. Please ask the competition manager for a new one'})});
 if(DB.badLink)toast('This link is no longer valid. You can request a new one');
 if(DB.recovery)show('f4');else if(JOIN){$('alt').hidden=true;show('f5')}})();
 </script>
