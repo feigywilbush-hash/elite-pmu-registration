@@ -66,7 +66,8 @@
       <div id="more" style="grid-column:1/-1"><video id="vid" controls playsinline preload="metadata" aria-label="Видео" style="width:100%;max-height:60vh;border-radius:14px;background:#000" hidden></video><p class="small muted" id="info" style="margin-top:10px"></p></div>
     </div>
 
-    <form class="panel gold sticky" onsubmit="return false" aria-label="Форма оценки">
+    <div class="panel gold sticky" id="viewOnly" hidden><h2 style="font-size:26px">Только просмотр</h2><p class="muted" style="margin-top:8px">Эта работа в категории, которая не назначена вам для судейства, поэтому поставить ей оценку нельзя.</p><a class="btn btn-gold btn-block" style="margin-top:18px" href="judge.html">Назад к списку работ</a></div>
+    <form class="panel gold sticky" id="form" onsubmit="return false" aria-label="Форма оценки">
       <div class="panel-hd" style="margin-bottom:18px"><div><h2 style="font-size:26px">Оценка</h2><p>От 1 до 10 по каждому критерию <span class="ph">[критерии на согласовании]</span></p></div></div>
       <div class="crit" id="crit"></div>
       <div class="field" style="margin-top:20px"><label for="cm">Комментарий для менеджеров <span class="muted" style="font-weight:400">(участница его не увидит)</span></label><textarea class="input" id="cm" style="min-height:90px"></textarea></div>
@@ -75,14 +76,16 @@
     </form>
   </div>
 </main>
-<script src="../assets/db.ru.js?v=9"></script>
-<script type="ep" src="../assets/app.ru.js?v=26"></script>
+<script src="../assets/db.ru.js?v=10"></script>
+<script type="ep" src="../assets/app.ru.js?v=27"></script>
 <script type="ep" src="../assets/scores.ru.js?v=5"></script>
 <script type="ep">
 (function(){var CR=[['Симметрия','Соответствие обоих глаз'],['Чистота линии','Чёткая линия без растекания пигмента'],['Толщина и кончик','Ровная толщина и кончик, подходящий к глазу'],['Насыщенность цвета','Равномерный пигмент по всей длине'],['Соответствие глазу','Форма, подходящая к строению глаза'],['Бережность к коже','Без травм и лишнего отёка'],['Общее впечатление','Качество работы в целом'],['Фото и оформление','Соответствие требованиям к работам'],['Сложность','Уровень технической сложности'],['Завершённость','Мелкие детали и финальные штрихи']];
-var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=MY.filter(function(x){return x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
+var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=ALL.filter(function(x){return JUDGE&&x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
 if(!w){location.replace('judge.html');return}
-var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=DB.locked||w.locked;
+
+var own=MY.indexOf(w)>-1;if(!own){MY=ALL.filter(function(x){return x.c===w.c});document.getElementById('form').hidden=true;document.getElementById('viewOnly').hidden=false}
+var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=!own||DB.locked||w.locked;
 
 if(w.c!=='liner'){CR=CR.map(function(c,i){return i<6?[c[0],'']:c});CR[2][0]='Форма и контур';CR[4][0]='Гармония с лицом'}
 document.getElementById('wid').textContent=w.id;document.getElementById('wcat').textContent=CAT[w.c]+' · '+LVL[w.l];document.getElementById('pos').textContent='Работа '+(at+1)+' из '+MY.length;

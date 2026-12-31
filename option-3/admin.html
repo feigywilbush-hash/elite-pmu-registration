@@ -20,17 +20,40 @@
 .tbl .chip{height:24px;font-size:12px;padding-inline:9px}
 .mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute-dk)}
 .mini .bar{width:70px}
-.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.qcard{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r);background:rgba(15,29,66,.8);box-shadow:inset 0 0 0 1px var(--line-dk)}
-.qcard .pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
-.qcard .pics img{width:100%;height:100%;object-fit:cover}
-.qcard .pics img:first-child{grid-row:1/3}
-.qcard .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.qcard .hd b{font-family:var(--display);font-size:22px;direction:ltr;color:var(--gold-hi)}
-.qcard .hd span{font-size:13px;color:var(--mute-dk)}
-.qcard .chk{display:flex;flex-wrap:wrap;gap:6px}
-.qcard .acts{display:flex;gap:8px}
-.qcard .acts .btn{flex:1}
+.queue{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.qcard{display:flex;flex-direction:column;gap:20px;padding:max(16px,1.6vw);border-radius:var(--r);background:rgba(15,29,66,.8);box-shadow:inset 0 0 0 1px var(--line-dk)}
+.qcard .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.qcard .hd h3{font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.qcard .hd .person{gap:14px}
+.qcard .hd .av{width:60px;height:60px;flex:none;overflow:hidden}
+.qcard .hd .cat{color:var(--gold-hi);font-weight:700;margin-top:3px}
+.qcard .facts{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;margin:0}
+.qcard .facts div{display:flex;gap:7px;min-width:0}
+.qcard .facts dt{color:var(--mute-dk)}
+.qcard .facts dd{margin:0;overflow-wrap:anywhere}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shots figure{display:flex;flex-direction:column;gap:6px}
+.shots button,.shots .none,.shots video{display:block;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:rgba(6,11,26,.6)}
+.shots button{cursor:zoom-in}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots video{object-fit:contain;background:#000}
+.shots .none{display:grid;place-items:center;color:var(--bad);font-size:14px}
+.shots figcaption{font-size:14px;color:var(--mute-dk);text-align:center}
+.qcard .acts{display:flex;gap:10px;flex-wrap:wrap}
+.qcard .acts .btn{flex:1 1 150px}
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 22px;padding:20px 22px;margin-bottom:28px}
+.inc h2{grid-column:1/-1;font-size:20px;margin-bottom:8px}
+.inc div{padding-inline-start:14px;border-inline-start:2px solid var(--line-gd)}
+.inc span{font-size:14px;color:var(--mute-dk);display:block}
+.inc b{font-family:var(--display);font-size:28px;line-height:1.25;display:block}
+.inc small{font-size:13px;color:var(--mute-dk);display:block}
+.inc .w{color:var(--warn)}
+.zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(3,6,15,.96);color:#fff}
+.zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.zoom .bar1{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.zoom .ph{min-height:0;display:grid;place-items:center;padding-inline:12px}
+.zoom .ph img,.zoom .ph video{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.zoom .nav{display:flex;justify-content:center;gap:12px;padding:14px}
 .drawer h2{font-size:30px;margin-top:6px}
 .dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;font-size:15px;margin-top:18px}
 .dl dt{color:var(--mute-dk)}
@@ -41,7 +64,7 @@
 .dw-work b{display:block}
 .dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
 @media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
+@media (max-width:760px){.shots,.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{gap:18px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
 .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
 .dw-work .btn{grid-column:2/-1;justify-self:start}
 </style>
@@ -67,6 +90,8 @@
     <div class="stat"><span class="l">ממתינות לאישור</span><div class="v" style="color:var(--warn)" id="sRev"></div></div>
     <div class="stat"><span class="l">פתוחות לתיקון</span><div class="v" id="sFix"></div></div>
   </div>
+
+  <div class="panel inc" id="inc" aria-label="הכנסות לפי אמצעי תשלום"></div>
 
   <div class="toolbar">
     <div class="tabs" role="tablist" data-tabs>
@@ -123,8 +148,8 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">פתיחה לתיקון</button></div>
   </div>
 </div>
-<script src="assets/db.js?v=9"></script>
-<script type="ep" src="assets/app.js?v=26"></script>
+<script src="assets/db.js?v=10"></script>
+<script type="ep" src="assets/app.js?v=27"></script>
 <script type="ep" src="assets/scores.js?v=5"></script>
 <script type="ep">
 /* All numbers and rows come from the registrations themselves (assets/scores.js) */
@@ -136,11 +161,23 @@ function load(){R=regs();R.forEach(function(m){m.w=worksOf(m)})}
 /* after a change the page shows what the database holds */
 function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue');return job.then(DB.reload).then(function(){draw();toast(done);if(pl){var n=pl.querySelector('.btn-gold')||document.querySelector('.tabs [aria-selected=true]');n.focus()}return true},function(){noNet();if(b)b.disabled=false})}
 /* what the contestant wrote: the judges see it, so it must not identify her */
-function tech(m,c){var r=m.w['row_'+c],t=[r.technique,r.pigment].filter(Boolean).join(' · ');return t?'<p class="small" style="padding:0 16px 12px;overflow-wrap:anywhere"><b>טקסט שהשופטות רואות:</b> '+esc(t)+'</p>':''}
-/* opens the full-size photo or the video */
-function look(u,t){return u?'<a class="badge ok" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>':'<span class="badge bad">'+t+'</span>'}
-/* the photo with the model: managers only, it never reaches the judges */
-function joint(m,c){var u=okImg(m.w['joint_'+c]);return c==='lips'||c==='liner'||u?'<p class="small" style="padding:0 16px 12px">'+look(u,'תמונה משותפת')+' <span class="muted">לא מוצגת לשופטות</span></p>':''}
+function tech(m,c){var r=m.w['row_'+c],t=[r.technique,r.pigment].filter(Boolean).join(' · ');return t?'<p class="small" style="overflow-wrap:anywhere"><b>טקסט שהשופטות רואות:</b> '+esc(t)+'</p>':''}
+/* the files of a work with their names, each photo before next to its photo after: [name, link, small copy, video?] */
+function files(m,c,F,vu){var u=m.w['_'+c]||[],j=okImg(m.w['joint_'+c]),l=[0,1,2,3,4,6,5,7,8].map(function(i){return [SHOTS[i],okImg(F[i]),okImg(u[i])]});
+ l.push(['סרטון',okImg(vu),'',1]);if(j||c==='lips'||c==='liner')l.push(['תמונה משותפת · לא מוצגת לשופטות',j,j]);return l}
+function shots(l){return '<div class="shots">'+l.map(function(x,i){return '<figure>'+(!x[1]?'<span class="none">חסר</span>':x[3]?'<video controls playsinline preload="metadata" src="'+x[1]+'" aria-label="'+x[0]+'"></video>':'<button type="button" data-zoom="'+i+'" aria-label="הגדלה: '+x[0]+'"><img src="'+x[1]+'" alt="" loading="lazy"></button>')+'<figcaption>'+x[0]+'</figcaption></figure>'}).join('')+'</div>'}
+/* full-screen view of a work's files, with arrows between them */
+function zoom(l,i,t){l=l.filter(function(x){return x[1]});if(!l.length){noNet();return}
+ var d=document.createElement('dialog'),back=document.activeElement;d.className='zoom';d.setAttribute('aria-label',t);
+ d.innerHTML='<div class="bar1"><b></b><button type="button" class="btn btn-line btn-xs" data-x>סגירה</button></div><div class="ph"></div><div class="nav"><button type="button" class="btn btn-line btn-sm" data-n="-1">הקודמת</button><button type="button" class="btn btn-line btn-sm" data-n="1">הבאה</button></div>';
+ function put(){var x=l[i],e=document.createElement(x[3]?'video':'img');if(x[3]){e.controls=true;e.playsInline=true}else e.alt=x[0];e.src=x[1];d.querySelector('.ph').replaceChildren(e);d.querySelector('b').textContent=t+' · '+x[0]+' ('+(i+1)+'/'+l.length+')'}
+ function go(n){i=(i+n+l.length)%l.length;put()}
+ d.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)go(+b.dataset.n);else if(e.target.closest('[data-x]')||e.target.className==='ph')d.close()});
+ d.addEventListener('keydown',function(e){e.stopPropagation();var n={ArrowLeft:1,ArrowRight:-1}[e.key];if(n&&e.target.tagName!=='VIDEO')go(document.documentElement.dir==='ltr'?-n:n)});
+ d.addEventListener('close',function(){d.remove();if(back&&back.isConnected)back.focus()});
+ document.body.appendChild(d);put();d.showModal()}
+/* a work that is no longer in the queue: its full-size files are asked for when it is opened */
+function openWork(m,c){var r=m.w['row_'+c];DB.sign('works',r.photos.concat(r.video)).then(function(u){zoom(files(m,c,r.photos.map(function(p){return u[p]}),u[r.video]),0,m.ser+' · '+CAT[c])},noNet)}
 function by(id){return R.filter(function(m){return m.ser===id})[0]}
 function st(m,c){return !m.w[c]?'none':m.wst[c]||'review'}
 function full(m){return (m.fn+' '+(m.ln||'')).trim()}
@@ -152,6 +189,8 @@ function draw(){load();
  var paid=R.filter(function(m){return m.pay.s==='paid'}),wait=R.filter(function(m){return m.pay.s!=='paid'}),week=R.filter(function(m){return m.at&&Date.now()-new Date(m.at)<6048e5}).length;
  function total(l){return l.reduce(function(a,m){return a+amount(m)},0)}
  $('sReg').textContent=R.length;$('sWeek').textContent=week?'+'+week+' השבוע':'';$('sInc').textContent=money(total(paid));$('sWait').textContent=wait.length?'ממתין לאישור: '+money(total(wait)):'';
+ /* approved transfers and Bit payments count exactly like card payments */
+ $('inc').innerHTML='<h2>הכנסות לפי אמצעי תשלום</h2>'+[['card','כרטיס אשראי'],['bit','ביט'],['bank','העברה בנקאית'],['','הכול יחד']].map(function(x){function of(l){return x[0]?l.filter(function(m){return m.pay.m===x[0]}):l}var p=of(paid),w=of(wait);return '<div><span>'+x[1]+'</span><b>'+money(total(p))+'</b><small>תשלומים: '+p.length+'</small>'+(w.length?'<small class="w">ממתין: '+money(total(w))+'</small>':'')+'</div>'}).join('');
  $('sSub').innerHTML=count('sent')+'<span class="muted" style="font-size:.45em">/'+R.reduce(function(a,m){return a+m.cats.length},0)+'</span>';$('sRev').textContent=count('review');$('sFix').textContent=count('fix');
  $('n1').textContent=R.length;$('n2').textContent=count('review');
  var q=$('q').value.trim().toLowerCase(),fc=$('fc').value,fl=$('fl').value;
@@ -159,8 +198,8 @@ function draw(){load();
  $('rows').innerHTML=X.map(function(m){var n=m.cats.length,sub=m.cats.filter(function(c){return m.w[c]}).length,rv=m.cats.filter(function(c){return st(m,c)==='review'}).length,fx=m.cats.some(function(c){return st(m,c)==='fix'});
   return '<tr data-id="'+esc(m.ser)+'"><td class="serial">'+esc(m.ser)+'</td><td><div class="person"><span class="av">'+(okImg(m.photo)?'<img src="'+m.photo+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(full(m)[0]))+'</span><div>'+esc(full(m))+'<small>'+esc(m.em)+'</small></div></div></td><td>'+(CN[m.cn]||'–')+'</td><td>'+lvText(m,m.cats)+'</td><td><div class="cats">'+catsText(m,m.cats).map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div></td><td><div class="mini"><div class="bar"><i style="width:'+(sub/n*100)+'%"></i></div>'+sub+'/'+n+' '+(fx?'<span class="badge warn">בתיקון</span>':rv?'<span class="badge gold">'+rv+' לאישור</span>':'')+'</div></td><td>'+(m.pay.s==='paid'?'<span class="badge ok">שולם</span>':'<div class="payc"><span class="badge bad">ממתין</span><small>'+(PM[m.pay.m]||'')+'</small><button class="btn btn-gold btn-xs" data-pay>אישור תשלום</button></div>')+'</td><td class="small muted" style="white-space:nowrap">'+(DS[m.disp]||DS.full)+'</td><td><div class="acts"><button class="btn btn-line btn-xs" data-open="#dw">פרטים</button></div></td></tr>'}).join('')||'<tr><td colspan="9" class="muted" style="padding:34px;text-align:center">'+(R.length?'לא נמצאו מתמודדות בסינון הזה.':'עוד אין הרשמות. כל הרשמה חדשה תופיע כאן.')+'</td></tr>';
  var Q=[];R.forEach(function(m){m.cats.forEach(function(c){if(st(m,c)==='review')Q.push([m,c])})});
- $('queue').innerHTML=Q.map(function(x){var m=x[0],c=x[1],u=m.w['_'+c]||[],F=m.w['full_'+c]||[],vu=okImg(m.w['vu_'+c]),p=SHOTS.map(function(_,i){return okImg(u[i])}),k=' data-id="'+esc(m.ser)+'" data-c="'+c+'"';
-  return '<article class="qcard"><div class="pics">'+[p[3],p[2],p[1]].map(function(i){return i?'<img src="'+i+'" alt="">':'<span></span>'}).join('')+'</div><div class="hd"><b>#'+esc(m.ser.slice(-4))+'</b><span>'+CAT[c]+' · '+LVL[m.lvs[c]]+'</span></div><div class="chk">'+p.map(function(v,i){return look(okImg(F[i]),SHOTS[i])}).join('')+look(vu,'סרטון')+'</div>'+joint(m,c)+tech(m,c)+'<div class="acts"><button class="btn btn-line btn-sm" data-open="#fix"'+k+'>לתיקון</button><button class="btn btn-gold btn-sm" data-ok'+k+'>אישור</button></div></article>'}).join('')||'<p class="muted" style="grid-column:1/-1">אין עבודות שממתינות לאישור.</p>';}
+ $('queue').innerHTML=Q.map(function(x){var m=x[0],c=x[1],r=m.w['row_'+c],k=' data-id="'+esc(m.ser)+'" data-c="'+c+'"';
+  return '<article class="qcard"'+k+'><div class="hd"><div class="person"><span class="av">'+(okImg(m.photo)?'<img src="'+m.photo+'" alt="" style="width:100%;height:100%;object-fit:cover">':esc(full(m)[0]))+'</span><div><h3>'+esc(full(m))+'</h3><div class="cat">'+CAT[c]+' · '+LVL[m.lvs[c]]+'</div></div></div><button class="btn btn-line btn-xs" data-open="#dw">כל הפרטים</button></div><dl class="facts">'+[['מספר מתמודדת','<bdi dir="ltr">'+esc(m.ser)+'</bdi>'],['טלפון','<bdi dir="ltr">'+esc(m.tel)+'</bdi>'],['אימייל','<bdi dir="ltr">'+esc(m.em)+'</bdi>'],['מדינה',CN[m.cn]||'–'],['שנות ניסיון',YR[m.yrs]||'–'],['הוגשה',new Date(r.submitted_at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'})]].map(function(d){return '<div><dt>'+d[0]+':</dt><dd>'+d[1]+'</dd></div>'}).join('')+'</dl>'+shots(files(m,c,m.w['full_'+c]||[],m.w['vu_'+c]))+tech(m,c)+'<div class="acts"><button class="btn btn-line btn-sm" data-open="#fix"'+k+'>לתיקון</button><button class="btn btn-gold btn-sm" data-ok'+k+'>אישור</button></div></article>'}).join('')||'<p class="muted" style="grid-column:1/-1">אין עבודות שממתינות לאישור.</p>';}
 draw();
 ['q','fc','fl'].forEach(function(i){$(i).addEventListener('input',draw)});
 document.querySelector('[data-tabs]').addEventListener('tab',function(e){$('flt').hidden=e.detail.getAttribute('aria-controls')!=='t1'});
@@ -170,18 +209,19 @@ if(location.hash==='#judges')location.replace('admin-judges.html');
 $('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);act(b,DB.rpc('set_payment',{reg:m.rid,paid:true}),'התשלום אושר והגשת העבודות נפתחה')});
 function mark(b,m,c,s,note,done){return act(b,DB.rpc('review_work',{work:m.w['id_'+c],new_status:s,note:note}),done)}
 $('queue').addEventListener('click',function(e){var b=e.target.closest('[data-ok]');if(!b)return;mark(b,by(b.dataset.id),b.dataset.c,'approved',null,'העבודה אושרה ועברה לשיפוט')});
+$('queue').addEventListener('click',function(e){var b=e.target.closest('[data-zoom]');if(!b)return;var a=b.closest('.qcard'),m=by(a.dataset.id),c=a.dataset.c,l=files(m,c,m.w['full_'+c]||[],m.w['vu_'+c]),x=l[+b.dataset.zoom];zoom(l,l.filter(function(y){return y[1]}).indexOf(x),m.ser+' · '+CAT[c])});
 $('fix').addEventListener('opened',function(e){FIX=e.detail.dataset;$('fx').value='';document.querySelectorAll('#fix input').forEach(function(i){i.checked=false})});
 $('doFix').addEventListener('click',function(){var t=[].filter.call(document.querySelectorAll('#fix input'),function(i){return i.checked}).map(function(i){return i.parentNode.textContent.trim()});if($('fx').value.trim())t.push($('fx').value.trim());
  if(!t.length){toast('צריך לסמן סיבה או לכתוב הערה');return}
  mark(null,by(FIX.id),FIX.c,'fix',t.join('. '),'העבודה נפתחה לתיקון').then(function(ok){if(ok)document.querySelector('#fix [data-close]').click()})});
 /* details drawer: everything entered at registration */
-$('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('tr').dataset.id),ph=okImg(m.photo);
+$('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('[data-id]').dataset.id),ph=okImg(m.photo);
  $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
  var rows=[['אימייל',esc(m.em),1],['טלפון',esc(m.tel),1],['שם באנגלית לתעודה',esc(m.cen),1],['כתובת למשלוח דואר',esc(m.ad)],['מדינה',CN[m.cn]],['רמה',lvText(m,m.cats)],['שנות ניסיון',YR[m.yrs]],['קטגוריות',catsText(m,m.cats).join(', ')],['אינסטגרם / אתר',esc(m.ig),1],['תצוגה',DS[m.disp]],['כינוי לתוצאות',esc(m.nick)],['תאריך הרשמה',m.at?new Date(m.at).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'}):''],['סכום',money(amount(m))],['תשלום',(PM[m.pay.m]||'')+' · '+(m.pay.s==='paid'?'שולם':'ממתין')]];if(okImg(m.receipt))rows.push(['אסמכתא','<a target="_blank" rel="noopener" style="color:var(--gold-hi)" href="'+m.receipt+'">פתיחת הקובץ</a>']);
  $('dwDl').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[1]?(r[2]?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1]):'<span class="muted">לא מולא</span>')+'</dd>'}).join('');
- $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+(okImg(m.w['joint_'+c])?'<a class="small" target="_blank" rel="noopener" style="display:block;color:var(--gold-hi)" href="'+m.w['joint_'+c]+'">תמונה משותפת</a>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span>'+(st(m,c)==='approved'?'<button class="btn btn-line btn-xs" style="grid-column:2/-1;justify-self:start" data-open="#fix" data-id="'+esc(m.ser)+'" data-c="'+c+'">החזרה לתיקון</button>':'')+'</div>'}).join('')+(m.pay.s==='paid'&&!Object.keys(m.wst).length?'<button class="btn btn-line btn-xs" style="margin-top:14px" data-unpay="'+esc(m.ser)+'">ביטול אישור התשלום</button>':'');mailTo(m)});
+ $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+(okImg(m.w['joint_'+c])?'<a class="small" target="_blank" rel="noopener" style="display:block;color:var(--gold-hi)" href="'+m.w['joint_'+c]+'">תמונה משותפת</a>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span>'+(m.w['row_'+c]?'<button class="btn btn-line btn-xs" data-see="'+c+'">צפייה בתמונות ובסרטון</button>':'')+(st(m,c)==='approved'?'<button class="btn btn-line btn-xs" style="grid-column:2/-1;justify-self:start" data-open="#fix" data-id="'+esc(m.ser)+'" data-c="'+c+'">החזרה לתיקון</button>':'')+'</div>'}).join('')+(m.pay.s==='paid'&&!Object.keys(m.wst).length?'<button class="btn btn-line btn-xs" style="margin-top:14px" data-unpay="'+esc(m.ser)+'">ביטול אישור התשלום</button>':'');mailTo(m)});
 function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
-$('dwWorks').addEventListener('click',function(e){var b=e.target.closest('[data-unpay]');if(!b)return;act(b,DB.rpc('set_payment',{reg:by(b.dataset.unpay).rid,paid:false}),'אישור התשלום בוטל').then(function(ok){if(ok)closeAll()})});
+$('dwWorks').addEventListener('click',function(e){var v=e.target.closest('[data-see]');if(v){openWork(by($('dwSer').textContent),v.dataset.see);return}var b=e.target.closest('[data-unpay]');if(!b)return;act(b,DB.rpc('set_payment',{reg:by(b.dataset.unpay).rid,paid:false}),'אישור התשלום בוטל').then(function(ok){if(ok)closeAll()})});
 $('msg').addEventListener('input',function(){var m=by($('dwSer').textContent);if(m)mailTo(m)});
 /* Excel opens this file directly; a leading apostrophe keeps typed text from running as a formula */
 $('csv').addEventListener('click',function(){if(!R.length){toast('עוד אין הרשמות לייצוא');return}

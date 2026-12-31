@@ -96,6 +96,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})
 
 var SHOTS=['Face before','Face after','Close-up before','Close-up after','Right before','Left before','Right after','Left after','Lying down'];
 
+var HERE=document.currentScript.src;
+function fromHeic(f){return f.arrayBuffer().then(function(b){return new Promise(function(ok,no){var w=new Worker(new URL('heic-worker.js?v=1',HERE));w.onmessage=function(e){w.terminate();e.data?ok(e.data):no(new Error('unreadable photo'))};w.onerror=function(){w.terminate();no(new Error('no converter'))};w.postMessage(b,[b])})})}
+
 document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('input[type=file]');if(!inp)return;
  var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Remove file');x.textContent='×';z.appendChild(x);
  x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drop();inp.focus()});
@@ -108,8 +111,12 @@ document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('
   var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';
   
   if(inp.id==='rcpt'){z.classList.add('has');if(f.type==='application/pdf'){p.remove();z.querySelector('b').textContent=f.name;return}}
-  else if(f.size>15e6){drop('The photo is too large. The limit is 15MB');return}
-  else{p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<2000)drop('The photo is too small. It needs at least 2000 pixels on the long side')};p.onerror=function(){drop('We could not read the photo. Please upload a JPG or PNG')}}
+  else if(f.size>6e7){drop('The photo is too large. The limit is 60MB');return}
+  else{var bad=function(){if(inp.files[0]===f)drop('We could not read the photo. Please upload a JPG or PNG')};
+   p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<800)drop('The photo is too small. It needs at least 800 pixels on the long side')};
+   
+   p.onerror=function(){p.onerror=bad;p.remove();z.classList.remove('has');z.dispatchEvent(new Event('change',{bubbles:true}));toast('Converting the photo, this takes a few seconds');
+    fromHeic(f).then(function(b){if(inp.files[0]!==f)return;p.src=URL.createObjectURL(b);z.appendChild(p);z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))}).catch(bad)}}
   p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
 
 

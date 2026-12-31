@@ -66,7 +66,8 @@
       <div id="more" style="grid-column:1/-1"><video id="vid" controls playsinline preload="metadata" aria-label="Video" style="width:100%;max-height:60vh;border-radius:14px;background:#000" hidden></video><p class="small muted" id="info" style="margin-top:10px"></p></div>
     </div>
 
-    <form class="panel gold sticky" onsubmit="return false" aria-label="Scoring form">
+    <div class="panel gold sticky" id="viewOnly" hidden><h2 style="font-size:26px">View only</h2><p class="muted" style="margin-top:8px">This work is in a category you were not assigned to judge, so it cannot be scored.</p><a class="btn btn-gold btn-block" style="margin-top:18px" href="judge.html">Back to the list of works</a></div>
+    <form class="panel gold sticky" id="form" onsubmit="return false" aria-label="Scoring form">
       <div class="panel-hd" style="margin-bottom:18px"><div><h2 style="font-size:26px">Scoring</h2><p>1 to 10 for each criterion <span class="ph">[criteria to be approved]</span></p></div></div>
       <div class="crit" id="crit"></div>
       <div class="field" style="margin-top:20px"><label for="cm">Note to the managers <span class="muted" style="font-weight:400">(not sent to the contestant)</span></label><textarea class="input" id="cm" style="min-height:90px"></textarea></div>
@@ -75,14 +76,16 @@
     </form>
   </div>
 </main>
-<script src="../assets/db.en.js?v=9"></script>
-<script type="ep" src="../assets/app.en.js?v=26"></script>
+<script src="../assets/db.en.js?v=10"></script>
+<script type="ep" src="../assets/app.en.js?v=27"></script>
 <script type="ep" src="../assets/scores.en.js?v=5"></script>
 <script type="ep">
 (function(){var CR=[['Symmetry','Both eyes match'],['Clean line','A sharp line with no pigment spread'],['Thickness and wing','Even thickness and a flattering wing'],['Color saturation','Even pigment along the whole line'],['Fit to the eye','A shape that suits the eye structure'],['Gentle on the skin','No trauma or unnecessary swelling'],['Overall impression','Quality of the work as a whole'],['Photography and submission','Meets the submission guidelines'],['Complexity','Level of technical difficulty'],['Finish','Small details and finishing touches']];
-var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=MY.filter(function(x){return x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
+var jid=JUDGE?JUDGE.id:0,MY=ALL.filter(function(x){return JUDGE&&JUDGE.cats.indexOf(x.c)>-1}),q=new URLSearchParams(location.search).get('w'),w=ALL.filter(function(x){return JUDGE&&x.k===q})[0]||MY.filter(function(x){return scoreOf(x,jid)===null})[0]||MY[0];
 if(!w){location.replace('judge.html');return}
-var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=DB.locked||w.locked;
+
+var own=MY.indexOf(w)>-1;if(!own){MY=ALL.filter(function(x){return x.c===w.c});document.getElementById('form').hidden=true;document.getElementById('viewOnly').hidden=false}
+var at=MY.indexOf(w),S=entry(w,jid)||{v:[0,0,0,0,0,0,0,0,0,0]},locked=!own||DB.locked||w.locked;
 
 if(w.c!=='liner'){CR=CR.map(function(c,i){return i<6?[c[0],'']:c});CR[2][0]='Shape and outline';CR[4][0]='Suits the face'}
 document.getElementById('wid').textContent=w.id;document.getElementById('wcat').textContent=CAT[w.c]+' · '+LVL[w.l];document.getElementById('pos').textContent='Work '+(at+1)+' of '+MY.length;

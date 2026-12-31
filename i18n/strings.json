@@ -1255,10 +1255,6 @@
   "Works to judge | Elite PMU",
   "Работы для оценки | Elite PMU"
  ],
- "כל עבודה מוצגת לפי מספר סידורי בלבד. אין שמות, אין פרטים מזהים. שופטים לפי הקריטריונים שנקבעו לכל קטגוריה.": [
-  "Each work is shown by serial number only. No names, no identifying details. Judge by the criteria set for each category.",
-  "Каждая работа показана только под порядковым номером. Без имён и опознавательных данных. Оценивайте по критериям, установленным для каждой категории."
- ],
  "שיפוט עיוור": [
   "Blind judging",
   "Слепое судейство"
@@ -1282,10 +1278,6 @@
  "השיפוט נסגר": [
   "Judging closes",
   "Судейство закроется"
- ],
- "הכל": [
-  "All",
-  "Все"
  ],
  "סינון לפי מצב": [
   "Filter by status",
@@ -2911,10 +2903,6 @@
   "Once the competition manager approves the payment, the submission form will open here. Meanwhile you can go over the guidelines and examples.",
   "Когда менеджер конкурса подтвердит оплату, здесь откроется форма отправки. А пока можно изучить правила и примеры."
  ],
- "JPG או PNG, לפחות 2000 פיקסלים בצד הארוך, עד 15MB לתמונה. סרטון MP4 או MOV, עד 30 שניות ועד 50MB.": [
-  "JPG or PNG, at least 2000 pixels on the long side, up to 15MB per photo. MP4 or MOV video, up to 30 seconds and 50MB.",
-  "JPG или PNG, не менее 2000 пикселей по длинной стороне, до 15 МБ на фото. Видео MP4 или MOV, до 30 секунд и 50 МБ."
- ],
  "מעלים קבצים:": [
   "Uploading files:",
   "Загрузка файлов:"
@@ -2934,14 +2922,6 @@
  "· יציאה": [
   "· Sign out",
   "· Выйти"
- ],
- "התמונה גדולה מדי. אפשר להעלות עד 15MB": [
-  "The photo is too large. The limit is 15MB",
-  "Фото слишком большое. Можно загрузить до 15 МБ"
- ],
- "התמונה קטנה מדי. צריך לפחות 2000 פיקסלים בצד הארוך": [
-  "The photo is too small. It needs at least 2000 pixels on the long side",
-  "Фото слишком маленькое. Нужно не менее 2000 пикселей по длинной стороне"
  ],
  "עבודה אחת לכל קטגוריה. אחרי השליחה אפשר לשנות רק אם צוות התחרות פותח את העבודה לתיקון.": [
   "One work per category. After sending, changes are possible only if the competition team reopens the work.",
@@ -3571,10 +3551,6 @@
   "Joint photo",
   "Совместное фото"
  ],
- "לא מוצגת לשופטות": [
-  "Not shown to the judges",
-  "Судьям не показывается"
- ],
  "admin-results.html|ממשק": [
   "Results",
   "Панель"
@@ -3794,5 +3770,93 @@
  "האימייל הזה כבר רשום, והסיסמה לא מתאימה. אפשר להיכנס או לאפס סיסמה בעמוד הכניסה": [
   "This email is already registered and the password does not match. You can sign in or reset the password on the sign-in page",
   "Этот email уже зарегистрирован, а пароль не подходит. Войти или сбросить пароль можно на странице входа"
+ ],
+ "התמונה גדולה מדי. אפשר להעלות עד 60MB": [
+  "The photo is too large. The limit is 60MB",
+  "Фото слишком большое. Максимум 60 МБ"
+ ],
+ "התמונה קטנה מדי. צריך לפחות 800 פיקסלים בצד הארוך": [
+  "The photo is too small. It needs at least 800 pixels on the long side",
+  "Фото слишком маленькое. Нужно не менее 800 пикселей по длинной стороне"
+ ],
+ "ממירים את התמונה, זה לוקח כמה שניות": [
+  "Converting the photo, this takes a few seconds",
+  "Преобразуем фото, это займёт несколько секунд"
+ ],
+ "הכנסות לפי אמצעי תשלום": [
+  "Income by payment method",
+  "Поступления по способам оплаты"
+ ],
+ "הכול יחד": [
+  "Total",
+  "Всего"
+ ],
+ "תמונה משותפת · לא מוצגת לשופטות": [
+  "Photo with the model · not shown to judges",
+  "Фото с моделью · судьи его не видят"
+ ],
+ "חסר": [
+  "Missing",
+  "Нет файла"
+ ],
+ "הגדלה:": [
+  "Enlarge:",
+  "Увеличить:"
+ ],
+ "הקודמת": [
+  "Previous",
+  "Назад"
+ ],
+ "הבאה": [
+  "Next",
+  "Далее"
+ ],
+ "תשלומים:": [
+  "Payments:",
+  "Платежей:"
+ ],
+ "ממתין:": [
+  "Pending:",
+  "Ожидает:"
+ ],
+ "כל הפרטים": [
+  "All details",
+  "Все данные"
+ ],
+ "הוגשה": [
+  "Submitted",
+  "Отправлена"
+ ],
+ "צפייה בתמונות ובסרטון": [
+  "View photos and video",
+  "Посмотреть фото и видео"
+ ],
+ "צפייה בלבד": [
+  "View only",
+  "Только просмотр"
+ ],
+ "העבודה הזו בקטגוריה שלא הוגדרה לך לשיפוט, ולכן אי אפשר לתת לה ציון.": [
+  "This work is in a category you were not assigned to judge, so it cannot be scored.",
+  "Эта работа в категории, которая не назначена вам для судейства, поэтому поставить ей оценку нельзя."
+ ],
+ "כל עבודה מוצגת לפי מספר סידורי בלבד. אין שמות, אין פרטים מזהים. שופטים לפי הקריטריונים שנקבעו לכל קטגוריה. בעבודות של שאר הקטגוריות אפשר לצפות, בלי לתת ציון.": [
+  "Each work is shown by serial number only. No names, no identifying details. Judging follows the criteria set for each category. Works in the other categories can be viewed, without scoring.",
+  "Каждая работа показана только под порядковым номером. Без имён и личных данных. Оценка ставится по критериям каждой категории. Работы в других категориях можно смотреть, но не оценивать."
+ ],
+ "לשיפוט שלי": [
+  "Mine to judge",
+  "Мне на оценку"
+ ],
+ "שופטת חדשה?": [
+  "New judge?",
+  "Новый судья?"
+ ],
+ "בפעם הראשונה נכנסים דרך הקישור האישי שקיבלת ממנהלת התחרות, ובו בוחרים סיסמה. לפני זה לא נשלח מייל.": [
+  "The first time, sign in through the personal link you received from the competition manager and choose a password there. Until then no email is sent.",
+  "В первый раз войдите по личной ссылке, полученной от менеджера конкурса, и выберите там пароль. До этого письмо не отправляется."
+ ],
+ "תמונות JPG, PNG או HEIC מהאייפון, עד 60MB לתמונה. כדאי להעלות את התמונה המקורית מהטלפון, כי תמונה שעברה בוואטסאפ פחות חדה. סרטון MP4 או MOV, עד 30 שניות ועד 50MB.": [
+  "JPG, PNG or iPhone HEIC photos, up to 60MB each. It is best to upload the original photo from the phone, because a photo sent through WhatsApp is less sharp. MP4 or MOV video, up to 30 seconds and 50MB.",
+  "Фото JPG, PNG или HEIC с iPhone, до 60 МБ каждое. Лучше загружать оригинал с телефона: фото, пересланное через WhatsApp, менее чёткое. Видео MP4 или MOV, до 30 секунд и 50 МБ."
  ]
 }

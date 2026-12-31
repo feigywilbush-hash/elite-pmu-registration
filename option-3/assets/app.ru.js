@@ -96,6 +96,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})
 
 var SHOTS=['Лицо до','Лицо после','Крупно до','Крупно после','Справа до','Слева до','Справа после','Слева после','Лёжа'];
 
+var HERE=document.currentScript.src;
+function fromHeic(f){return f.arrayBuffer().then(function(b){return new Promise(function(ok,no){var w=new Worker(new URL('heic-worker.js?v=1',HERE));w.onmessage=function(e){w.terminate();e.data?ok(e.data):no(new Error('unreadable photo'))};w.onerror=function(){w.terminate();no(new Error('no converter'))};w.postMessage(b,[b])})})}
+
 document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('input[type=file]');if(!inp)return;
  var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Удалить файл');x.textContent='×';z.appendChild(x);
  x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drop();inp.focus()});
@@ -108,8 +111,12 @@ document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('
   var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';
   
   if(inp.id==='rcpt'){z.classList.add('has');if(f.type==='application/pdf'){p.remove();z.querySelector('b').textContent=f.name;return}}
-  else if(f.size>15e6){drop('Фото слишком большое. Можно загрузить до 15 МБ');return}
-  else{p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<2000)drop('Фото слишком маленькое. Нужно не менее 2000 пикселей по длинной стороне')};p.onerror=function(){drop('Не удалось прочитать фото. Загрузите JPG или PNG')}}
+  else if(f.size>6e7){drop('Фото слишком большое. Максимум 60 МБ');return}
+  else{var bad=function(){if(inp.files[0]===f)drop('Не удалось прочитать фото. Загрузите JPG или PNG')};
+   p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<800)drop('Фото слишком маленькое. Нужно не менее 800 пикселей по длинной стороне')};
+   
+   p.onerror=function(){p.onerror=bad;p.remove();z.classList.remove('has');z.dispatchEvent(new Event('change',{bubbles:true}));toast('Преобразуем фото, это займёт несколько секунд');
+    fromHeic(f).then(function(b){if(inp.files[0]!==f)return;p.src=URL.createObjectURL(b);z.appendChild(p);z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))}).catch(bad)}}
   p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
 
 
