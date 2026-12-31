@@ -57,7 +57,7 @@ function sample(role,page){var IM=[1,2,3,4,5,6,7,8,9].map(function(n){return '..
   IM.forEach(function(p){T[small(p)]=p});D.me=toReg(r,[{id:'sample-w',registration_id:'sample',category:'powder',status:'approved',photos:IM,video:'',submitted_at:day}],{},T,{});D.regs=[D.me];
   if(page==='certificate.html')D.pub={at:day,groups:{}}}
  else{D.judge={id:1,name:'Судья (пример)',cats:['powder','lips','liner']};D.judges=[D.judge];D.name=D.judge.name;
-  D.all=[['powder','master',IM[3],'#0001'],['lips','junior','../img/real-lips.webp','#0002'],['liner','master','../img/real-liner.webp','#0003']].map(function(x){var w=wk(x[0],x[2]);w.l=x[1];w.id=x[3];if(x[0]!=='powder'){w.ps=[];w.paths=[]}return w});
+  D.all=[['powder','master',IM[3],'#0001'],['lips','junior','../img/real-lips.webp','#0002'],['liner','master','../img/real-liner.webp','#0003'],['micro','junior','../img/real-micro.webp','#0004']].map(function(x){var w=wk(x[0],x[2]);w.l=x[1];w.id=x[3];if(x[0]!=='powder'){w.ps=[];w.paths=[]}return w});
   D.scores={'sample-lips':{1:{v:[9,8,9,8,9,9,8,9,8,9],cm:'',done:true}}}}}
 function viewing(){D.view=true;
  var stop=function(){toast('Это только просмотр, ничего не сохраняется');return new Promise(function(){})};

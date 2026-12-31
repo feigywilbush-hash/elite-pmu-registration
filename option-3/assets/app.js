@@ -95,6 +95,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})
 
 /* the nine photos of a work, in upload order; the close-up after (3) represents the work */
 var SHOTS=['פנים לפני','פנים אחרי','תקריב לפני','תקריב אחרי','ימין לפני','שמאל לפני','ימין אחרי','שמאל אחרי','בשכיבה'];
+/* photos an iPhone saves as HEIC, which most browsers cannot open, become JPEG. The converter is loaded only when needed */
+var HERE=document.currentScript.src;
+function fromHeic(f){return f.arrayBuffer().then(function(b){return new Promise(function(ok,no){var w=new Worker(new URL('heic-worker.js?v=1',HERE));w.onmessage=function(e){w.terminate();e.data?ok(e.data):no(new Error('unreadable photo'))};w.onerror=function(){w.terminate();no(new Error('no converter'))};w.postMessage(b,[b])})})}
 /* dropzones */
 document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('input[type=file]');if(!inp)return;
  var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','הסרת הקובץ');x.textContent='×';z.appendChild(x);
@@ -108,8 +111,12 @@ document.querySelectorAll('.drop').forEach(function(z){var inp=z.querySelector('
   var p=z.querySelector('img.prev')||document.createElement('img');p.className='prev';p.alt='';
   /* the receipt may be a PDF, which has no preview: its name is shown instead */
   if(inp.id==='rcpt'){z.classList.add('has');if(f.type==='application/pdf'){p.remove();z.querySelector('b').textContent=f.name;return}}
-  else if(f.size>15e6){drop('התמונה גדולה מדי. אפשר להעלות עד 15MB');return}
-  else{p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<2000)drop('התמונה קטנה מדי. צריך לפחות 2000 פיקסלים בצד הארוך')};p.onerror=function(){drop('לא הצלחנו לקרוא את התמונה. אפשר להעלות JPG או PNG')}}
+  else if(f.size>6e7){drop('התמונה גדולה מדי. אפשר להעלות עד 60MB');return}
+  else{var bad=function(){if(inp.files[0]===f)drop('לא הצלחנו לקרוא את התמונה. אפשר להעלות JPG או PNG')};
+   p.onload=function(){if(Math.max(p.naturalWidth,p.naturalHeight)<800)drop('התמונה קטנה מדי. צריך לפחות 800 פיקסלים בצד הארוך')};
+   /* the box counts as filled only after the conversion */
+   p.onerror=function(){p.onerror=bad;p.remove();z.classList.remove('has');z.dispatchEvent(new Event('change',{bubbles:true}));toast('ממירים את התמונה, זה לוקח כמה שניות');
+    fromHeic(f).then(function(b){if(inp.files[0]!==f)return;p.src=URL.createObjectURL(b);z.appendChild(p);z.classList.add('has');z.dispatchEvent(new Event('change',{bubbles:true}))}).catch(bad)}}
   p.src=URL.createObjectURL(f);z.appendChild(p);z.classList.add('has')})});
 
 /* tabs: .tabs[data-tabs] buttons[aria-controls] */
