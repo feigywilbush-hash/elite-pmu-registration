@@ -74,6 +74,14 @@ document.addEventListener('input',function(e){if(e.target.classList.contains('er
 
 /* show or hide a password */
 document.addEventListener('click',function(e){var b=e.target.closest('.pw-eye');if(!b)return;var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
+/* the PayPlus payment page in a window above ours. However it ends, the personal area checks the payment itself and shows the result */
+function payBox(link){var d=document.createElement('dialog'),over=false,t;d.className='paybox';d.setAttribute('aria-label','תשלום מאובטח');
+ d.innerHTML='<div class="pb-hd"><b>תשלום מאובטח</b><button type="button" class="pb-x" aria-label="סגירה">×</button></div><div class="pb-fr"><i aria-hidden="true"></i><iframe title="תשלום בכרטיס אשראי" allow="payment"></iframe></div><p class="pb-ft">העמוד לא נטען? <a target="_self">פתיחה בחלון מלא</a></p>';
+ function end(how){if(over)return;over=true;clearTimeout(t);location.href='account.html'+(how?'?card='+how:'')}
+ function ask(){t=setTimeout(function(){DB.card('check').then(function(x){if(x.paid)end('ok');else if(!over)ask()},function(){if(!over)ask()})},7000)}
+ addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&typeof e.data.epCard==='string')end(e.data.epCard)});
+ d.addEventListener('close',function(){end('')});d.querySelector('.pb-x').addEventListener('click',function(){d.close()});
+ d.querySelector('a').href=link;d.querySelector('iframe').addEventListener('load',function(){d.querySelector('i').hidden=true});d.querySelector('iframe').src=link;document.body.appendChild(d);d.showModal();ask()}
 /* drawers & modals: [data-open="#id"], [data-close] */
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
 /* while a panel is open the page behind it is inert, and focus returns to the button that opened it */

@@ -3775,10 +3775,6 @@
   "Instant confirmation",
   "Мгновенное подтверждение"
  ],
- "התשלום נעשה בעמוד מאובטח של חברת הסליקה PayPlus. פרטי הכרטיס לא עוברים דרך האתר ולא נשמרים בו. אחרי התשלום חוזרים לאזור האישי.": [
-  "You pay on a secure page of the payment company PayPlus. Your card details do not pass through this site and are not stored on it. After paying you return to your personal area.",
-  "Оплата проходит на защищённой странице платёжной компании PayPlus. Данные карты не проходят через сайт и не сохраняются на нём. После оплаты вы вернётесь в личный кабинет."
- ],
  "להרשמה ולתשלום": [
   "Register and pay",
   "Зарегистрироваться и оплатить"
@@ -3786,5 +3782,21 @@
  "ההרשמה נשמרה, אבל עמוד התשלום לא נפתח. אפשר לשלם בכרטיס מהאזור האישי, והגשת העבודות תיפתח מיד אחרי התשלום.": [
   "Your registration is saved, but the payment page did not open. You can pay by card from your personal area, and submissions open right after payment.",
   "Регистрация сохранена, но страница оплаты не открылась. Вы можете оплатить картой в личном кабинете, и подача работ откроется сразу после оплаты."
+ ],
+ "התשלום נפתח בחלון מאובטח של חברת הסליקה PayPlus, בלי לצאת מהאתר. את פרטי הכרטיס רואה רק חברת הסליקה, והם לא נשמרים באתר.": [
+  "Payment opens in a secure window of the payment company PayPlus, without leaving this site. Only the payment company sees your card details, and they are not stored on this site.",
+  "Оплата откроется в защищённом окне платёжной компании PayPlus, не покидая сайт. Данные карты видит только платёжная компания, на сайте они не сохраняются."
+ ],
+ "תשלום מאובטח": [
+  "Secure payment",
+  "Безопасная оплата"
+ ],
+ "העמוד לא נטען?": [
+  "Page not loading?",
+  "Страница не загружается?"
+ ],
+ "פתיחה בחלון מלא": [
+  "Open it in full",
+  "Открыть полностью"
  ]
 }

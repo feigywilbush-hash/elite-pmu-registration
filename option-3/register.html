@@ -7,7 +7,7 @@
 <script src="assets/a11y.js?v=4"></script>
 <link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=10">
 <style>
 .reg{padding-bottom:max(80px,7vw)}
 .reg .stepper{margin:0 auto max(34px,3vw);max-width:760px}
@@ -168,7 +168,7 @@
         <div class="pay-box" data-pm="card" style="margin-top:16px">
           <div class="pay-head"><span>תשלום בכרטיס אשראי</span></div>
           <dl class="bank"><dt>סכום</dt><dd id="cardAmt">0 ₪</dd></dl>
-          <p class="small muted" style="margin-top:12px">התשלום נעשה בעמוד מאובטח של חברת הסליקה PayPlus. פרטי הכרטיס לא עוברים דרך האתר ולא נשמרים בו. אחרי התשלום חוזרים לאזור האישי.</p>
+          <p class="small muted" style="margin-top:12px">התשלום נפתח בחלון מאובטח של חברת הסליקה PayPlus, בלי לצאת מהאתר. את פרטי הכרטיס רואה רק חברת הסליקה, והם לא נשמרים באתר.</p>
         </div>
 
         <div class="pay-box" data-pm="bit" style="margin-top:16px" hidden>
@@ -228,7 +228,7 @@
 </section>
 </main>
 <script src="assets/db.js?v=8"></script>
-<script type="ep" src="assets/app.js?v=25"></script>
+<script type="ep" src="assets/app.js?v=26"></script>
 <script type="ep">
 (function(){
  /* the early price ends on 30.01.27 and registration on 28.02.27; the database keeps the same dates (db/3-hardening.sql) */
@@ -261,7 +261,7 @@
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
    .then(function(x){fillSer(x.ser);if(m!=='card'){go(4);return}
      /* the registration is saved; if the payment page does not open, she pays from her personal area */
-     return DB.card('pay').then(function(c){location.href=c.link||'account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'חשבון של צוות התחרות לא יכול להירשם כמתמודדת':e.code==='23514'?'אחד הפרטים לא תקין. כדאי לחזור לשלב הפרטים ולבדוק':e.code==='23505'||e.code==='invalid_credentials'?'האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי':e.code==='weak_password'?'הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת':e.code==='email_address_invalid'||e.code==='validation_failed'?'כתובת האימייל לא תקינה':e.status===429?'יותר מדי ניסיונות. כדאי לחכות כמה דקות':'ההרשמה לא נשמרה. כדאי לבדוק את החיבור ולנסות שוב')})
+     return DB.card('pay').then(function(c){if(c.link)payBox(c.link);else location.href='account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'חשבון של צוות התחרות לא יכול להירשם כמתמודדת':e.code==='23514'?'אחד הפרטים לא תקין. כדאי לחזור לשלב הפרטים ולבדוק':e.code==='23505'||e.code==='invalid_credentials'?'האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי':e.code==='weak_password'?'הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת':e.code==='email_address_invalid'||e.code==='validation_failed'?'כתובת האימייל לא תקינה':e.status===429?'יותר מדי ניסיונות. כדאי לחכות כמה דקות':'ההרשמה לא נשמרה. כדאי לבדוק את החיבור ולנסות שוב')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
