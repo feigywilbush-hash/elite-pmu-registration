@@ -64,7 +64,7 @@
     <div>
       <span class="kicker">Отправка работы · <span data-ser></span></span>
       <h1 class="rv">Ваша работа <span class="gd">в идеальной рамке.</span></h1>
-      <p class="lead rv" style="--d:.08s">Загрузите девять фото и короткое видео для каждой категории. Для губ и подводки добавьте также совместное фото с моделью. Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление.</p>
+      <p class="lead rv" style="--d:.08s">Загрузите девять фото и короткое видео для каждой категории. <span id="jointTxt">Для губ и подводки добавьте также совместное фото с моделью.</span> Перед началом посмотрите требования и примеры ниже. Работа, которая им не соответствует, будет возвращена на исправление.</p>
     </div>
     <a class="btn btn-line" id="toForm" href="#work">К форме загрузки</a>
   </div>
@@ -156,7 +156,7 @@
 
   <div class="panel rv">
     <div class="panel-hd"><div><h2>Примеры: что принимается, а что возвращается</h2><p>Изображения только для примера.</p></div></div>
-    <div class="ex">
+    <div class="ex" id="exs">
       <figure class="good"><div class="img"><img src="../img/real-lips.webp?v=21" alt="Пример подходящего фото" loading="lazy"><span class="mk">✓</span></div><figcaption><b>Подходит</b>Дневной свет, чёткость, зона занимает весь кадр.</figcaption></figure>
       <figure class="bad blur"><div class="img"><img src="../img/real-micro.webp?v=21" alt="Пример размытого фото" loading="lazy"><span class="mk">✕</span></div><figcaption><b>Размыто</b>Судьи не видят линий и переходов.</figcaption></figure>
       <figure class="bad filter"><div class="img"><img src="../img/real-powder.webp?v=21" alt="Пример фото с фильтром" loading="lazy"><span class="mk">✕</span></div><figcaption><b>Фильтр или обработка</b>Цвет не соответствует реальности. Дисквалификация.</figcaption></figure>
@@ -201,6 +201,18 @@
 </section>
 </main>
 <script src="../assets/db.ru.js?v=10"></script>
+<script type="ep">
+
+function area(c){return c==='lips'?'lips':c==='liner'?'eyes':'brows'}
+(function(){var A=DB.me.cats.map(area),t=document.getElementById('gTabs'),j=document.getElementById('jointTxt');
+['brows','lips','eyes'].forEach(function(g){if(A.indexOf(g)<0){t.querySelector('[aria-controls=g-'+g+']').remove();document.getElementById('g-'+g).remove()}});
+if(t.children.length<2)t.style.display='none';
+if(A.indexOf('lips')<0&&A.indexOf('eyes')<0)j.remove();else if(A.indexOf('brows')<0)j.textContent='Добавьте также совместное фото с моделью.';
+else if(t.children.length<3)j.textContent=A.indexOf('lips')<0?'Для подводки добавьте также совместное фото с моделью.':'Для губ добавьте также совместное фото с моделью.';
+
+var EX={brows:['real-hyper','real-micro','real-powder','guide-brows-8'],lips:['real-lips','guide-lips-6','guide-lips-7','guide-lips-8'],eyes:['guide-eyes-7','guide-eyes-6','guide-eyes-8','real-liner']};
+t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)document.querySelectorAll('#exs img').forEach(function(im,i){im.src='../img/'+EX[b.getAttribute('aria-controls').slice(2)][i]+'.webp?v=21'})})})();
+</script>
 <script type="ep" src="../assets/app.ru.js?v=27"></script>
 <script type="ep">
 (function(){var f=document.getElementById('upForm'),TOT=10;
@@ -224,7 +236,7 @@ function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','Ещё не отправлена'],review:['gold','Ожидает проверки'],fix:['warn','Открыта для исправления'],approved:['ok','Одобрена']};
 document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">Отправлена</span>':'')+'</button>'}).join('');
-function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=c==='lips'?'lips':c==='liner'?'eyes':'brows';document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=area(c);document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
  
  [1,5,2,6,3,4,7,8].forEach(function(n,i){var b=zones[i].querySelector('.smp');b.classList.toggle('w',i===2||i===3);b.querySelector('img').src='../img/guide-'+g+'-'+n+'.webp?v=1'});
  var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · приём работ закрыт':'');

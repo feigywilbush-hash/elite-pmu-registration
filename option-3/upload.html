@@ -63,7 +63,7 @@
     <div>
       <span class="kicker">הגשת עבודה · <span data-ser></span></span>
       <h1 class="rv">העבודה שלך, <span class="gd">במסגרת מושלמת.</span></h1>
-      <p class="lead rv" style="--d:.08s">מעלים תשע תמונות וסרטון קצר לכל קטגוריה. בשפתיים ובאייליינר מוסיפים גם תמונה משותפת עם המודליסטית. לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.</p>
+      <p class="lead rv" style="--d:.08s">מעלים תשע תמונות וסרטון קצר לכל קטגוריה. <span id="jointTxt">בשפתיים ובאייליינר מוסיפים גם תמונה משותפת עם המודליסטית.</span> לפני שמתחילים, כדאי לעבור על ההנחיות והדוגמאות למטה. הגשה לא תקינה תוחזר לתיקון.</p>
     </div>
     <a class="btn btn-line" id="toForm" href="#work">מעבר לטופס ההעלאה</a>
   </div>
@@ -155,7 +155,7 @@
 
   <div class="panel rv">
     <div class="panel-hd"><div><h2>דוגמאות: מה עובר ומה חוזר</h2><p>תמונות להמחשה בלבד.</p></div></div>
-    <div class="ex">
+    <div class="ex" id="exs">
       <figure class="good"><div class="img"><img src="img/real-lips.webp?v=21" alt="דוגמה לתמונה תקינה" loading="lazy"><span class="mk">✓</span></div><figcaption><b>תקינה</b>אור יום, חדה, האזור ממלא את הפריים.</figcaption></figure>
       <figure class="bad blur"><div class="img"><img src="img/real-micro.webp?v=21" alt="דוגמה לתמונה מטושטשת" loading="lazy"><span class="mk">✕</span></div><figcaption><b>מטושטשת</b>השופטות לא יכולות לראות קווים ומעברים.</figcaption></figure>
       <figure class="bad filter"><div class="img"><img src="img/real-powder.webp?v=21" alt="דוגמה לתמונה עם פילטר" loading="lazy"><span class="mk">✕</span></div><figcaption><b>פילטר או עריכה</b>צבע שלא נאמן למציאות. נפסלת.</figcaption></figure>
@@ -200,6 +200,18 @@
 </section>
 </main>
 <script src="assets/db.js?v=10"></script>
+<script type="ep">
+/* only the guidelines of the areas she registered for: brows (every brow technique), lips, eyes. Runs before app.js sets up the tabs */
+function area(c){return c==='lips'?'lips':c==='liner'?'eyes':'brows'}
+(function(){var A=DB.me.cats.map(area),t=document.getElementById('gTabs'),j=document.getElementById('jointTxt');
+['brows','lips','eyes'].forEach(function(g){if(A.indexOf(g)<0){t.querySelector('[aria-controls=g-'+g+']').remove();document.getElementById('g-'+g).remove()}});
+if(t.children.length<2)t.style.display='none';
+if(A.indexOf('lips')<0&&A.indexOf('eyes')<0)j.remove();else if(A.indexOf('brows')<0)j.textContent='מוסיפים גם תמונה משותפת עם המודליסטית.';
+else if(t.children.length<3)j.textContent=A.indexOf('lips')<0?'באייליינר מוסיפים גם תמונה משותפת עם המודליסטית.':'בשפתיים מוסיפים גם תמונה משותפת עם המודליסטית.';
+/* the examples of valid and returned photos follow the chosen guideline tab */
+var EX={brows:['real-hyper','real-micro','real-powder','guide-brows-8'],lips:['real-lips','guide-lips-6','guide-lips-7','guide-lips-8'],eyes:['guide-eyes-7','guide-eyes-6','guide-eyes-8','real-liner']};
+t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)document.querySelectorAll('#exs img').forEach(function(im,i){im.src='img/'+EX[b.getAttribute('aria-controls').slice(2)][i]+'.webp?v=21'})})})();
+</script>
 <script type="ep" src="assets/app.js?v=27"></script>
 <script type="ep">
 (function(){var f=document.getElementById('upForm'),TOT=10;
@@ -223,7 +235,7 @@ function sendWork(){if(busy)return;var c=CUR,old=W['row_'+c],t=Date.now(),paths=
 addEventListener('beforeunload',function(e){if(busy&&!document.querySelector('.toast.on'))e.preventDefault()});
 var ST={none:['idle','טרם הוגשה'],review:['gold','ממתינה לבדיקה'],fix:['warn','נפתחה לתיקון'],approved:['ok','אושרה']};
 document.getElementById('catTabs').innerHTML=M.cats.map(function(k){return '<button type="button" aria-pressed="false" data-c="'+k+'">'+CAT[k]+(W[k]&&sent(k)?' <span class="n">נשלחה</span>':'')+'</button>'}).join('');
-function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=c==='lips'?'lips':c==='liner'?'eyes':'brows';document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
+function setCat(c){var s=status(c),fx=s==='fix',row=W['row_'+c]||{};CUR=c;document.getElementById('catTitle').textContent=CAT[c]+' · '+LVL[M.lvs[c]];var g=area(c);document.querySelector('#gTabs [aria-controls=g-'+g+']').click();
  /* the example in each box is of the chosen category: the place of the box's photo in the guide */
  [1,5,2,6,3,4,7,8].forEach(function(n,i){var b=zones[i].querySelector('.smp');b.classList.toggle('w',i===2||i===3);b.querySelector('img').src='img/guide-'+g+'-'+n+'.webp?v=1'});
  var b=document.getElementById('catBadge');b.className='badge '+ST[s][0];b.textContent=ST[s][1]+(CLOSED&&sent(c)&&s==='none'?' · ההגשה נסגרה':'');
