@@ -2423,10 +2423,6 @@
   "Email the contestant",
   "Написать участнице"
  ],
- "המתמודדת תראה את ההערות באזור האישי, תחליף תמונות ותשלח שוב.": [
-  "The contestant will see the notes in her personal area, replace photos and send again.",
-  "Участница увидит замечания в личном кабинете, заменит фото и отправит снова."
- ],
  "השבוע": [
   "this week",
   "за неделю"
@@ -2458,10 +2454,6 @@
  "צריך לסמן סיבה או לכתוב הערה": [
   "Please tick a reason or write a note",
   "Отметьте причину или напишите замечание"
- ],
- "העבודה נפתחה לתיקון": [
-  "The work was reopened for correction",
-  "Работа открыта для исправления"
  ],
  "עריכת שופטת": [
   "Edit judge",
@@ -3934,5 +3926,17 @@
  "תמונות JPG, PNG או HEIC מהאייפון, עד 60MB לתמונה. כדאי להעלות את התמונה המקורית מהטלפון, כי תמונה שעברה בוואטסאפ פחות חדה. סרטון MP4 או MOV, עד 30 שניות ועד 50MB.": [
   "JPG, PNG or iPhone HEIC photos, up to 60MB each. It is best to upload the original photo from the phone, because a photo sent through WhatsApp is less sharp. MP4 or MOV video, up to 30 seconds and 50MB.",
   "Фото JPG, PNG или HEIC с iPhone, до 60 МБ каждое. Лучше загружать оригинал с телефона: фото, пересланное через WhatsApp, менее чёткое. Видео MP4 или MOV, до 30 секунд и 50 МБ."
+ ],
+ "המתמודדת תקבל מייל עם ההערות, תראה אותן גם באזור האישי, תחליף תמונות ותשלח שוב. כדאי לכתוב את ההערה בעברית, כי כך היא תופיע במייל.": [
+  "The contestant gets the notes by email and sees them in her personal area, replaces photos and submits again. Write the note in Hebrew, because the email is in Hebrew.",
+  "Участница получит замечания по почте и увидит их в личном кабинете, заменит фото и отправит снова. Пишите замечание на иврите: письмо приходит на иврите."
+ ],
+ "העבודה נפתחה לתיקון, ונשלח מייל למתמודדת": [
+  "The work was reopened for correction, and the contestant was emailed",
+  "Работа открыта для исправления, участнице отправлено письмо"
+ ],
+ "העבודה נפתחה לתיקון, אבל המייל לא נשלח. כדאי לעדכן את המתמודדת בטלפון": [
+  "The work was reopened for correction, but the email was not sent. Please let the contestant know by phone",
+  "Работа открыта для исправления, но письмо не отправлено. Сообщите участнице по телефону"
  ]
 }

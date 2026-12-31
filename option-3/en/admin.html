@@ -138,7 +138,7 @@
 <div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
   <div class="box panel gold">
     <h2 id="fixT" style="font-size:26px">Reopen for correction</h2>
-    <p class="muted small" style="margin-top:6px">The contestant will see the notes in her personal area, replace photos and send again.</p>
+    <p class="muted small" style="margin-top:6px">The contestant gets the notes by email and sees them in her personal area, replaces photos and submits again. Write the note in Hebrew, because the email is in Hebrew.</p>
     <div class="opts" style="margin-top:18px;gap:8px">
       <label class="check"><input type="checkbox"> <span>A photo or angle is missing</span></label>
       <label class="check"><input type="checkbox"> <span>Photo is blurry or dark</span></label>
@@ -149,7 +149,7 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">Cancel</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">Reopen for correction</button></div>
   </div>
 </div>
-<script src="../assets/db.en.js?v=11"></script>
+<script src="../assets/db.en.js?v=12"></script>
 <script type="ep" src="../assets/app.en.js?v=27"></script>
 <script type="ep" src="../assets/scores.en.js?v=5"></script>
 <script type="ep">
@@ -160,7 +160,7 @@ var ST={none:['idle','Not submitted yet'],review:['gold','Awaiting review'],fix:
 var R=[],FIX=null;
 function load(){R=regs();R.forEach(function(m){m.w=worksOf(m)})}
 
-function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue');return job.then(DB.reload).then(function(){draw();toast(done);if(pl){var n=pl.querySelector('.btn-gold')||document.querySelector('.tabs [aria-selected=true]');n.focus()}return true},function(){noNet();if(b)b.disabled=false})}
+function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue');return job.then(DB.reload).then(function(){draw();toast(typeof done==='function'?done():done);if(pl){var n=pl.querySelector('.btn-gold')||document.querySelector('.tabs [aria-selected=true]');n.focus()}return true},function(){noNet();if(b)b.disabled=false})}
 
 function tech(m,c){var r=m.w['row_'+c],t=[r.technique,r.pigment].filter(Boolean).join(' · ');return t?'<p class="small" style="overflow-wrap:anywhere"><b>Text the judges see:</b> '+esc(t)+'</p>':''}
 
@@ -208,13 +208,16 @@ document.querySelector('[data-tabs]').addEventListener('tab',function(e){$('flt'
 if(location.hash==='#judges')location.replace('admin-judges.html');
 
 $('rows').addEventListener('click',function(e){var b=e.target.closest('[data-pay]');if(!b)return;var m=by(b.closest('tr').dataset.id);act(b,DB.rpc('set_payment',{reg:m.rid,paid:true}),'Payment approved, submissions are open')});
+
 function mark(b,m,c,s,note,done){return act(b,DB.rpc('review_work',{work:m.w['id_'+c],new_status:s,note:note}),done)}
 $('queue').addEventListener('click',function(e){var b=e.target.closest('[data-ok]');if(!b)return;mark(b,by(b.dataset.id),b.dataset.c,'approved',null,'The work was approved and passed on to judging')});
 $('queue').addEventListener('click',function(e){var b=e.target.closest('[data-zoom]');if(!b)return;var a=b.closest('.qcard'),m=by(a.dataset.id),c=a.dataset.c,l=files(m,c,m.w['full_'+c]||[],m.w['vu_'+c]),x=l[+b.dataset.zoom];zoom(l,l.filter(function(y){return y[1]}).indexOf(x),m.ser+' · '+CAT[c])});
 $('fix').addEventListener('opened',function(e){FIX=e.detail.dataset;$('fx').value='';document.querySelectorAll('#fix input').forEach(function(i){i.checked=false})});
 $('doFix').addEventListener('click',function(){var t=[].filter.call(document.querySelectorAll('#fix input'),function(i){return i.checked}).map(function(i){return i.parentNode.textContent.trim()});if($('fx').value.trim())t.push($('fx').value.trim());
  if(!t.length){toast('Please tick a reason or write a note');return}
- mark(null,by(FIX.id),FIX.c,'fix',t.join('. '),'The work was reopened for correction').then(function(ok){if(ok)document.querySelector('#fix [data-close]').click()})});
+ var b=this,m=by(FIX.id),c=FIX.c,sent=false;b.disabled=true;
+ act(null,DB.rpc('review_work',{work:m.w['id_'+c],new_status:'fix',note:t.join('. ')}).then(function(){return DB.fixMail(m.w['id_'+c]).then(function(r){sent=!!(r&&r.sent)},function(){})}),
+  function(){return sent?'The work was reopened for correction, and the contestant was emailed':'The work was reopened for correction, but the email was not sent. Please let the contestant know by phone'}).then(function(ok){b.disabled=false;if(ok)document.querySelector('#fix [data-close]').click()})});
 
 $('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('[data-id]').dataset.id),ph=okImg(m.photo);
  $('dwSer').textContent=m.ser;$('dwName').textContent=full(m);$('dwPh').hidden=!ph;if(ph)$('dwPh').src=ph;$('msg').value='';
