@@ -252,7 +252,7 @@
   if(!navigator.clipboard){toast(msg.replace('המספר הועתק','054-787-9961'));leave();return}
   navigator.clipboard.writeText('0547879961').then(function(){toast(msg);setTimeout(leave,500)},function(){toast('054-787-9961');setTimeout(leave,500)})});
  // The payment is approved by a manager (admin.html); works can be submitted only after that. The number and the sum are set by the database.
- var TERMS='2026-12-29'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
+ var TERMS='2026-12-31'; // the date of the terms she agreed to, saved with the registration; change it when terms.html changes
  var busy=false;
  function saveMe(){if(busy)return;busy=true;var bs=[document.getElementById('payBtn'),document.getElementById('mNextBtn')];bs.forEach(function(b){b.disabled=true});toast('שומרים את ההרשמה');
   var g=function(i){return document.getElementById(i).value.trim()},r=function(n){return f.querySelector('input[name='+n+']:checked').value},rc=document.getElementById('rcpt').files[0],m=r('pm'),t=Date.now(),
