@@ -2315,9 +2315,9 @@
   "The judges",
   "Судьи"
  ],
- "כל שופטת רואה ומנקדת רק עבודות מהקטגוריות שלה.": [
-  "Each judge sees and scores only works in her categories.",
-  "Каждая судья видит и оценивает только работы своих категорий."
+ "כל שופטת רואה את כל העבודות ומנקדת רק בקטגוריות שלה.": [
+  "Each judge sees every work and scores only in her own categories.",
+  "Каждая судья видит все работы и оценивает только в своих категориях."
  ],
  "הוספת שופטת": [
   "Add a judge",
@@ -2383,13 +2383,21 @@
   "Edit judge",
   "Изменить данные судьи"
  ],
- "צריך למלא שם ואימייל תקין": [
-  "Please enter a name and a valid email",
-  "Введите имя и корректную эл. почту"
+ "(אפשר להשלים אחר כך)": [
+  "(can be completed later)",
+  "(можно заполнить позже)"
  ],
- "צריך לבחור לפחות קטגוריה אחת": [
-  "Please choose at least one category",
-  "Выберите хотя бы одну категорию"
+ "חסר אימייל": [
+  "Email missing",
+  "Нет email"
+ ],
+ "חסרות קטגוריות": [
+  "Categories missing",
+  "Нет категорий"
+ ],
+ "צריך למלא שם": [
+  "Please enter a name",
+  "Введите имя"
  ],
  "כבר יש שופטת עם האימייל הזה": [
   "There is already a judge with this email",
