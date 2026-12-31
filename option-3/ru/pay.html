@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Завершение оплаты | Elite PMU</title>
+<script src="../assets/a11y.ru.js?v=4"></script>
+<link rel="preload" href="../fonts/Polin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Polin-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css?v=10">
+<style>
+.role-tag{display:none!important}
+.fin{max-width:620px;margin-inline:auto}
+.fin h1{font-size:clamp(34px,4vw,54px);text-align:center}
+.fin .panel{margin-top:28px}
+.fin .ln{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:10px}
+.fin .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fin .tot b{font-family:var(--display);font-size:34px;line-height:1}
+.fin .btn{width:100%;justify-content:center}
+.fin .note{margin-block:16px}
+.fin .small a{color:var(--gold-hi);text-decoration:underline}
+</style>
+<link rel="stylesheet" href="../assets/ltr.css?v=6"><style>@font-face{font-family:"Leon";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Leon";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Simona Pro";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Regular.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Discordia";src:url("../fonts/Polin-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style>
+</head>
+<body data-role="contestant" data-page="pay.html" data-hdr-mini>
+<main id="main">
+<section class="ph-sec wrap"><div class="fin">
+  <h1>Осталось только <span class="gd">завершить оплату.</span></h1>
+  <div class="panel gold">
+    <div class="ln"><span>Категории</span><span class="chips" id="pCats"></span></div>
+    <div class="ln tot"><span>К оплате</span><b id="pSum"></b></div>
+    <div class="note" role="status"><div><b id="cardT">Проверяем, поступил ли платёж.</b><br><span id="cardD">Это займёт несколько секунд.</span></div></div>
+    <div id="cardRow" hidden><button type="button" class="btn btn-gold" id="cardPay">Оплата банковской картой</button></div>
+    <p class="small muted" style="margin-top:16px;text-align:center">Хотите изменить категорию или способ оплаты? <a href="contact.html">Контакты</a></p>
+  </div>
+</div></section>
+</main>
+<script src="../assets/db.ru.js?v=9"></script>
+<script type="ep" src="../assets/app.ru.js?v=26"></script>
+<script type="ep">
+
+catsText(ME,ME.cats).forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;document.getElementById('pCats').appendChild(c)});
+document.getElementById('pSum').textContent=ME.sum.toLocaleString('he-IL')+' ₪';
+(function(){var how=new URLSearchParams(location.search).get('card'),$=function(i){return document.getElementById(i)},left=how==='ok'?5:1;
+ if(how)history.replaceState(null,'',location.pathname);
+ function say(t,d,pay){$('cardT').textContent=t;$('cardD').textContent=d;$('cardRow').hidden=!pay}
+ function ask(){left--;DB.card('check').then(function(x){if(x.paid){location.replace('account.html?card=ok');return}
+   if(left>0){setTimeout(ask,3000);return}
+   if(how==='ok')say('Платёж ещё не подтверждён.','Подтверждение задерживается. Обновите страницу через несколько минут и не платите повторно.',false);
+   else say(how==='no'?'Платёж не прошёл.':'Оплата ещё не завершена.','Ваши данные сохранены. Личный кабинет и отправка работ откроются сразу после оплаты.',true)},
+  function(){say('Не удалось проверить платёж.','Обновите страницу через несколько минут.',how!=='ok')})}
+ ask();
+ $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('Открываем страницу оплаты');DB.card('pay').then(function(x){if(x.link){payBox(x.link);b.disabled=false}else location.replace('account.html?card=ok')},
+  function(e){b.disabled=false;toast(e.message==='closed'?'Регистрация закрыта':e.message==='too many'?'Слишком много попыток. Попробуйте снова через час':'Страница оплаты не открылась. Попробуйте снова через несколько минут')})})})();
+</script>
+</body>
+</html>

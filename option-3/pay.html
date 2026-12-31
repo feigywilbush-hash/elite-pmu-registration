@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>השלמת תשלום | Elite PMU</title>
+<script src="assets/a11y.js?v=4"></script>
+<link rel="preload" href="fonts/SimonaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SimonaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=10">
+<style>
+.role-tag{display:none!important}
+.fin{max-width:620px;margin-inline:auto}
+.fin h1{font-size:clamp(34px,4vw,54px);text-align:center}
+.fin .panel{margin-top:28px}
+.fin .ln{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:10px}
+.fin .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fin .tot b{font-family:var(--display);font-size:34px;line-height:1}
+.fin .btn{width:100%;justify-content:center}
+.fin .note{margin-block:16px}
+.fin .small a{color:var(--gold-hi);text-decoration:underline}
+</style>
+</head>
+<body data-role="contestant" data-page="pay.html" data-hdr-mini>
+<main id="main">
+<section class="ph-sec wrap"><div class="fin">
+  <h1>נשאר רק <span class="gd">להשלים את התשלום.</span></h1>
+  <div class="panel gold">
+    <div class="ln"><span>קטגוריות</span><span class="chips" id="pCats"></span></div>
+    <div class="ln tot"><span>לתשלום</span><b id="pSum"></b></div>
+    <div class="note" role="status"><div><b id="cardT">בודקים אם התשלום התקבל.</b><br><span id="cardD">זה לוקח כמה שניות.</span></div></div>
+    <div id="cardRow" hidden><button type="button" class="btn btn-gold" id="cardPay">תשלום בכרטיס אשראי</button></div>
+    <p class="small muted" style="margin-top:16px;text-align:center">רוצה לשנות קטגוריה או אמצעי תשלום? <a href="contact.html">יצירת קשר</a></p>
+  </div>
+</div></section>
+</main>
+<script src="assets/db.js?v=9"></script>
+<script type="ep" src="assets/app.js?v=26"></script>
+<script type="ep">
+/* only a registration whose card payment was not completed gets here (assets/db.js, load). PayPlus is asked whether the payment arrived, and if not she pays from here */
+catsText(ME,ME.cats).forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;document.getElementById('pCats').appendChild(c)});
+document.getElementById('pSum').textContent=ME.sum.toLocaleString('he-IL')+' ₪';
+(function(){var how=new URLSearchParams(location.search).get('card'),$=function(i){return document.getElementById(i)},left=how==='ok'?5:1;
+ if(how)history.replaceState(null,'',location.pathname);
+ function say(t,d,pay){$('cardT').textContent=t;$('cardD').textContent=d;$('cardRow').hidden=!pay}
+ function ask(){left--;DB.card('check').then(function(x){if(x.paid){location.replace('account.html?card=ok');return}
+   if(left>0){setTimeout(ask,3000);return}
+   if(how==='ok')say('התשלום עוד לא אושר.','האישור מתעכב. כדאי לרענן את הדף בעוד כמה דקות, ולא לשלם שוב.',false);
+   else say(how==='no'?'התשלום לא עבר.':'התשלום עוד לא הושלם.','הפרטים שלך שמורים. האזור האישי והגשת העבודות ייפתחו מיד אחרי התשלום.',true)},
+  function(){say('לא הצלחנו לבדוק את התשלום.','כדאי לרענן את הדף בעוד כמה דקות.',how!=='ok')})}
+ ask();
+ $('cardPay').addEventListener('click',function(){var b=this;b.disabled=true;toast('פותחים את עמוד התשלום');DB.card('pay').then(function(x){if(x.link){payBox(x.link);b.disabled=false}else location.replace('account.html?card=ok')},
+  function(e){b.disabled=false;toast(e.message==='closed'?'ההרשמה נסגרה':e.message==='too many'?'יותר מדי ניסיונות. כדאי לנסות שוב בעוד שעה':'עמוד התשלום לא נפתח. כדאי לנסות שוב בעוד כמה דקות')})})})();
+</script>
+</body>
+</html>

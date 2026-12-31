@@ -195,7 +195,7 @@
           <p class="small muted" style="margin-top:12px">Your registration is saved immediately. Submitting works opens after we confirm the transfer, within one business day.</p>
         </div>
 
-        <p class="small muted" style="margin-top:20px">The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved.</p>
+        <p class="small muted" style="margin-top:20px">The price is final and in shekels. With a credit card, your personal area opens right after payment. With Bit or a bank transfer, work submission opens after the competition manager approves the payment.</p>
         <div class="stack" style="margin-top:16px;gap:14px">
           <label class="check"><input type="checkbox" id="agree"> <span>I am 18 or over, and I have read and agree to the <a href="terms.html" target="_blank">competition terms</a>, the <a href="contact.html#cancel" target="_blank">cancellation policy</a> and the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
           <label class="check"><input type="checkbox" id="own"> <span>I confirm that the works I submit were done by me, and that the model has approved publishing the photos.</span></label>
@@ -228,7 +228,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.en.js?v=8"></script>
+<script src="../assets/db.en.js?v=9"></script>
 <script type="ep" src="../assets/app.en.js?v=26"></script>
 <script type="ep">
 (function(){
@@ -262,7 +262,10 @@
    .then(function(){return DB.upload('photos','me-'+t+'.jpg',window.myPhoto)}).then(function(p){o.photo_path=p;if(m==='bank'&&rc)return DB.upload('photos','receipt-'+t,rc)}).then(function(p){if(p)o.receipt_path=p;return DB.rpc('register_with_terms',{d:o})})
    .then(function(x){fillSer(x.ser);if(m!=='card'){go(4);return}
      
-     return DB.card('pay').then(function(c){if(c.link)payBox(c.link);else location.href='account.html';return new Promise(function(){})},function(){go(4)})},function(e){if(e.message==='closed'){shut();return}toast(e.message==='staff cannot register'?'A competition team account cannot register as a contestant':e.code==='23514'?'One of the details is not valid. Please go back to the details step and check':e.code==='23505'||e.code==='invalid_credentials'?'This email is already registered. You can sign in to your personal area':e.code==='weak_password'?'The password is too weak, please choose another':e.code==='email_address_invalid'||e.code==='validation_failed'?'The email address is not valid':e.status===429?'Too many attempts. Please wait a few minutes':'Your registration was not saved. Please check your connection and try again')})
+     return DB.card('pay').then(function(c){if(c.link)payBox(c.link);else location.href='account.html';return new Promise(function(){})},function(){location.href='account.html';return new Promise(function(){})})},function(e){if(e.message==='closed'){shut();return}
+     
+     if(e.code==='23505'){location.href='account.html';return new Promise(function(){})}
+     toast(e.message==='staff cannot register'?'A competition team account cannot register as a contestant':e.code==='23514'?'One of the details is not valid. Please go back to the details step and check':e.code==='invalid_credentials'?'This email is already registered and the password does not match. You can sign in or reset the password on the sign-in page':e.code==='weak_password'?'The password is too weak, please choose another':e.code==='email_address_invalid'||e.code==='validation_failed'?'The email address is not valid':e.status===429?'Too many attempts. Please wait a few minutes':'Your registration was not saved. Please check your connection and try again')})
    .then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
  document.getElementById('lvs').innerHTML=[].map.call(cats,function(c){var k=c.value;return '<div class="lv-row" role="radiogroup" aria-labelledby="lvn_'+k+'" data-c="'+k+'" hidden><b id="lvn_'+k+'">'+CAT[k]+'</b><div class="seg">'+['junior','master'].map(function(l){return '<label><input type="radio" name="lv_'+k+'" value="'+l+'"><span>'+LVL[l]+'</span></label>'}).join('')+'</div></div>'}).join('');
  function sel(){return [].slice.call(cats).filter(function(c){return c.checked}).map(function(c){return c.value})}
@@ -288,7 +291,7 @@
   document.getElementById('doneCats').textContent=s.join(', ')||'—'}
  f.addEventListener('change',upd);
 if(document.getElementById('sDisp')) document.getElementById('sDisp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=f.querySelector('input[name=disp][value='+b.dataset.v+']');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
- function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=document.getElementById('cardAmt').textContent=a;document.getElementById('payTxt').textContent=m==='card'?'Register and pay':'Register for the competition';var dn=document.getElementById('doneNote');dn.textContent=m==='card'?'Your registration is saved, but the payment page did not open. You can pay by card from your personal area, and submissions open right after payment.':m==='bit'?'Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.':'Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.'}
+ function pm(){var m=f.querySelector('input[name=pm]:checked').value;f.querySelectorAll('.pay-box[data-pm]').forEach(function(b){b.hidden=b.dataset.pm!==m});var a=document.getElementById('bitAmt').textContent;document.getElementById('bankAmt').textContent=document.getElementById('cardAmt').textContent=a;document.getElementById('payTxt').textContent=m==='card'?'Register and pay':'Register for the competition';var dn=document.getElementById('doneNote');dn.textContent=m==='bit'?'Your Bit payment is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.':'Your bank transfer is awaiting approval by the competition manager. Submitting works will open in your personal area right after approval.'}
  f.addEventListener('change',pm);
  function go(n){step=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});
   lis.forEach(function(l,i){l.className=i+1<n?'done':i+1===n?'now':'';if(i+1===n)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});

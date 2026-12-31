@@ -2887,10 +2887,6 @@
   "Saving your registration",
   "Сохраняем регистрацию"
  ],
- "האימייל הזה כבר רשום. אפשר להיכנס לאזור האישי": [
-  "This email is already registered. You can sign in to your personal area",
-  "Этот email уже зарегистрирован. Можно войти в личный кабинет"
- ],
  "הסיסמה חלשה מדי, כדאי לבחור סיסמה אחרת": [
   "The password is too weak, please choose another",
   "Пароль слишком простой, выберите другой"
@@ -3282,10 +3278,6 @@
  "האתר מופעל על ידי יוכי אשל (\"אנחנו\"), מארגנת תחרות Elite PMU ובעלת השליטה במאגר המידע.": [
   "The site is operated by Yochi Eshel (\"we\"), organizer of the Elite PMU competition and controller of the database.",
   "Сайтом управляет Йохи Эшель («мы»), организатор конкурса Elite PMU и владелец базы данных."
- ],
- "המחיר סופי ובשקלים. האזור האישי נפתח מיד, והגשת העבודות אחרי אישור התשלום.": [
-  "The price is final and in Israeli shekels. Your personal area opens immediately, and submissions open once payment is approved.",
-  "Цена окончательная, в шекелях. Личный кабинет открывается сразу, а подача работ после подтверждения оплаты."
  ],
  "התחרות Elite PMU 2027 (\"התחרות\") מאורגנת על ידי יוכי אשל, אלן סוקולוב וצופיה ידעי (\"המארגנות\"). התחרות מתקיימת אונליין בלבד.": [
   "The Elite PMU 2027 competition (\"the Competition\") is organized by Yochi Eshel, Elen Sokolov and Tzofia Yadai (\"the Organizers\"). The Competition is held online only.",
@@ -3703,14 +3695,6 @@
   "Pay by credit card",
   "Оплата банковской картой"
  ],
- "ממתין לתשלום": [
-  "Awaiting payment",
-  "Ожидает оплаты"
- ],
- "ייפתח אחרי התשלום": [
-  "Opens after payment",
-  "Откроется после оплаты"
- ],
  "התשלום התקבל והגשת העבודות פתוחה": [
   "Payment received. Submissions are open",
   "Платёж получен. Подача работ открыта"
@@ -3730,10 +3714,6 @@
  "התשלום עוד לא הושלם.": [
   "The payment is not complete yet.",
   "Оплата ещё не завершена."
- ],
- "ההרשמה שלך שמורה. הגשת העבודות תיפתח מיד אחרי התשלום.": [
-  "Your registration is saved. Submissions open right after payment.",
-  "Ваша регистрация сохранена. Подача работ откроется сразу после оплаты."
  ],
  "לא הצלחנו לבדוק את התשלום.": [
   "We could not check the payment.",
@@ -3759,14 +3739,6 @@
   "The payment page did not open. Try again in a few minutes",
   "Страница оплаты не открылась. Попробуйте снова через несколько минут"
  ],
- "ההגשה תיפתח אחרי התשלום.": [
-  "Submission opens after payment.",
-  "Подача откроется после оплаты."
- ],
- "ממתינה לתשלום": [
-  "Awaiting payment",
-  "Ожидает оплаты"
- ],
  "בתשלום בכרטיס אשראי הגשת העבודות נפתחת מיד. בביט ובהעברה בנקאית היא נפתחת אחרי שנאשר את התשלום, תוך יום עסקים.": [
   "With a credit card, submissions open right away. With Bit or a bank transfer, they open after we confirm the payment, within one business day.",
   "При оплате картой подача работ открывается сразу. При оплате через Bit или банковским переводом — после подтверждения платежа, в течение одного рабочего дня."
@@ -3778,10 +3750,6 @@
  "להרשמה ולתשלום": [
   "Register and pay",
   "Зарегистрироваться и оплатить"
- ],
- "ההרשמה נשמרה, אבל עמוד התשלום לא נפתח. אפשר לשלם בכרטיס מהאזור האישי, והגשת העבודות תיפתח מיד אחרי התשלום.": [
-  "Your registration is saved, but the payment page did not open. You can pay by card from your personal area, and submissions open right after payment.",
-  "Регистрация сохранена, но страница оплаты не открылась. Вы можете оплатить картой в личном кабинете, и подача работ откроется сразу после оплаты."
  ],
  "התשלום נפתח בחלון מאובטח של חברת הסליקה PayPlus, בלי לצאת מהאתר. את פרטי הכרטיס רואה רק חברת הסליקה, והם לא נשמרים באתר.": [
   "Payment opens in a secure window of the payment company PayPlus, without leaving this site. Only the payment company sees your card details, and they are not stored on this site.",
@@ -3798,5 +3766,33 @@
  "פתיחה בחלון מלא": [
   "Open it in full",
   "Открыть полностью"
+ ],
+ "השלמת תשלום | Elite PMU": [
+  "Complete payment | Elite PMU",
+  "Завершение оплаты | Elite PMU"
+ ],
+ "נשאר רק": [
+  "All that is left is",
+  "Осталось только"
+ ],
+ "להשלים את התשלום.": [
+  "to complete the payment.",
+  "завершить оплату."
+ ],
+ "הפרטים שלך שמורים. האזור האישי והגשת העבודות ייפתחו מיד אחרי התשלום.": [
+  "Your details are saved. Your personal area and work submission open right after payment.",
+  "Ваши данные сохранены. Личный кабинет и отправка работ откроются сразу после оплаты."
+ ],
+ "רוצה לשנות קטגוריה או אמצעי תשלום?": [
+  "Want to change a category or the payment method?",
+  "Хотите изменить категорию или способ оплаты?"
+ ],
+ "המחיר סופי ובשקלים. בכרטיס אשראי האזור האישי נפתח מיד אחרי התשלום. בביט ובהעברה, הגשת העבודות נפתחת אחרי שמנהלת התחרות מאשרת את התשלום.": [
+  "The price is final and in shekels. With a credit card, your personal area opens right after payment. With Bit or a bank transfer, work submission opens after the competition manager approves the payment.",
+  "Цена окончательная, в шекелях. При оплате картой личный кабинет открывается сразу после оплаты. При оплате через Bit или банковским переводом отправка работ открывается после подтверждения оплаты менеджером конкурса."
+ ],
+ "האימייל הזה כבר רשום, והסיסמה לא מתאימה. אפשר להיכנס או לאפס סיסמה בעמוד הכניסה": [
+  "This email is already registered and the password does not match. You can sign in or reset the password on the sign-in page",
+  "Этот email уже зарегистрирован, а пароль не подходит. Войти или сбросить пароль можно на странице входа"
  ]
 }
