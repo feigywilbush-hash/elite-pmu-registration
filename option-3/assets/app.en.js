@@ -85,7 +85,7 @@ function payBox(link){var d=document.createElement('dialog'),over=false,t;d.clas
 
 (function(){var scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
 
-var from=null;function behind(on,t){[].forEach.call(document.body.children,function(x){if(x!==t&&x!==scrim&&!x.classList.contains('toast')&&x.tagName!=='SCRIPT')x.inert=on})}
+var from=null;function behind(on,t){[].forEach.call(document.body.children,function(x){if(x!==scrim&&!x.classList.contains('toast')&&x.tagName!=='SCRIPT')x.inert=on&&x!==t})}
 document.querySelectorAll('.drawer').forEach(function(x){x.setAttribute('role','dialog');x.setAttribute('aria-modal','true')});
 function closeAll(){var o=document.querySelectorAll('.drawer.on,.modal.on');if(!o.length)return;o.forEach(function(x){x.classList.remove('on')});scrim.classList.remove('on');behind(false);if(from&&from.isConnected)from.focus();else{var h=document.querySelector('#main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}from=null}
 document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();var t=document.querySelector(o.dataset.open);if(t){from=o;behind(true,t);t.classList.add('on');scrim.classList.add('on');t.dispatchEvent(new CustomEvent('opened',{detail:o}));var f=t.querySelector('button,a,input');if(f)setTimeout(function(){f.focus()},60)}return}

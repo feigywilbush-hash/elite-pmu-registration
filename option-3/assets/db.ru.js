@@ -36,7 +36,7 @@ function scrub(f){if(f.type==='video/webm')return Promise.resolve(f);return f.ar
   if(t==='udta'||t==='meta'){b.set([102,114,101,101],a+4);b.fill(0,a+h,a+n)}else if(t==='moov'||t==='trak')walk(a+h,a+n);a+=n}})(0,b.length);return new Blob([b],{type:f.type})})}
 
 function small(p){return p+'.s.jpg'}
-function toReg(r,W,P,T,F){var m={rid:r.id,ser:r.ser,fn:r.first_name,ln:r.last_name,em:r.email,tel:r.phone,cen:r.cert_name,ad:r.address,nick:r.nickname||'',cats:r.categories,lvs:{},disp:r.display,cn:CN.indexOf(r.country),yrs:YR.indexOf(r.years),ig:r.instagram||'',at:r.created_at,sum:r.amount,pay:{m:r.pay_method,s:r.pay_status},photo:P[r.photo_path]||'',receipt:P[r.receipt_path]||'',works:{},wst:{},wnote:{}};
+function toReg(r,W,P,T,F){var m={rid:r.id,uid:r.user_id,ser:r.ser,fn:r.first_name,ln:r.last_name,em:r.email,tel:r.phone,cen:r.cert_name,ad:r.address,nick:r.nickname||'',cats:r.categories,lvs:{},disp:r.display,cn:CN.indexOf(r.country),yrs:YR.indexOf(r.years),ig:r.instagram||'',at:r.created_at,sum:r.amount,pay:{m:r.pay_method,s:r.pay_status},photo:P[r.photo_path]||'',receipt:P[r.receipt_path]||'',works:{},wst:{},wnote:{}};
  r.categories.forEach(function(c){m.lvs[c]=(r.levels||{})[c]||r.level});
  W.forEach(function(w){if(w.registration_id!==r.id)return;var c=w.category,t=w.photos.map(function(p){return T[small(p)]||''});m.works[c]=t[3]||1;m.works['_'+c]=t;m.works['v_'+c]=w.video.split('/').pop();m.works['id_'+c]=w.id;m.works['row_'+c]=w;
   m.works['full_'+c]=w.photos.map(function(p){return F[p]||''});m.works['vu_'+c]=F[w.video]||'';m.works['joint_'+c]=P[w.joint]||'';m.wst[c]=w.status;m.wnote[c]=w.fix_note||''});return m}
@@ -69,6 +69,10 @@ function viewing(){D.view=true;
 function card(what){return call('/functions/v1/payplus',{body:{do:what,lang:document.documentElement.lang}})}
 
 function fixMail(id){return call('/functions/v1/fix-mail',{body:{work:id}})}
+
+function wipe(bucket,uid,n){return call('/storage/v1/object/list/'+bucket,{body:{prefix:uid,limit:1000}}).then(function(l){if(!l.length||n>5)return;
+ return call('/storage/v1/object/'+bucket,{method:'DELETE',body:{prefixes:l.map(function(f){return uid+'/'+f.name})}}).then(function(){return wipe(bucket,uid,(n||0)+1)})})}
+function removeReg(m){return Promise.all([wipe('photos',m.uid),wipe('works',m.uid)]).then(function(){return rpc('delete_contestant',{reg:m.rid})})}
 function who(){return rpc('whoami')}
 function home(w){return w.role==='contestant'&&!w.registered?'register.html':HOME[w.role]}
 
@@ -94,7 +98,7 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
     var owes=!!D.me&&D.me.pay.m==='card'&&D.me.pay.s==='pending',here=page==='pay.html';
     if(owes!==here){var c=q.get('card');location.replace((owes?'pay.html':'account.html')+(c?'?card='+encodeURIComponent(c):''));return true}})})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
-Object.assign(D,{rpc:rpc,card:card,fixMail:fixMail,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
+Object.assign(D,{rpc:rpc,card:card,fixMail:fixMail,removeReg:removeReg,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
  signUp:function(em,pw){return send('/auth/v1/signup',{body:{email:em,password:pw}}).then(function(s){if(!keep(s))throw new Error('no session')})},
  signIn:function(em,pw){return send('/auth/v1/token?grant_type=password',{body:{email:em,password:pw}}).then(keep)},

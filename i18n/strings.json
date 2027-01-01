@@ -3946,5 +3946,33 @@
  "לפתיחה דרך App Store": [
   "Open it from the App Store",
   "Открыть через App Store"
+ ],
+ "מחיקת המתמודדת": [
+  "Delete contestant",
+  "Удалить участницу"
+ ],
+ "למחוק את המתמודדת?": [
+  "Delete this contestant?",
+  "Удалить участницу?"
+ ],
+ "ההרשמה, חשבון הכניסה, העבודות, התמונות והציונים שלה יימחקו לצמיתות. אי אפשר לשחזר אותם.": [
+  "Her registration, sign-in account, works, photos and scores will be deleted for good. They cannot be restored.",
+  "Её регистрация, аккаунт, работы, фото и оценки будут удалены навсегда. Восстановить их нельзя."
+ ],
+ "המתמודדת הזו שילמה. המחיקה לא מחזירה לה את הכסף.": [
+  "This contestant has paid. Deleting her does not refund the payment.",
+  "Эта участница оплатила участие. Удаление не возвращает ей деньги."
+ ],
+ "מחיקה לצמיתות": [
+  "Delete for good",
+  "Удалить навсегда"
+ ],
+ "אי אפשר למחוק מתמודדת אחרי שהתוצאות פורסמו": [
+  "A contestant cannot be deleted after the results are published",
+  "Нельзя удалить участницу после публикации результатов"
+ ],
+ "המתמודדת נמחקה": [
+  "The contestant was deleted",
+  "Участница удалена"
  ]
 }

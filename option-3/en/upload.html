@@ -196,7 +196,7 @@
   </form>
 </section>
 </main>
-<script src="../assets/db.en.js?v=12"></script>
+<script src="../assets/db.en.js?v=13"></script>
 <script type="ep">
 /* only the guidelines of the areas she registered for: brows (every brow technique), lips, eyes. Runs before app.js sets up the tabs */
 function area(c){return c==='lips'?'lips':c==='liner'?'eyes':'brows'}
@@ -207,7 +207,7 @@ if(t.children.length<2)t.style.display='none';
 var EX={brows:['real-hyper','real-micro','real-powder','guide-brows-8'],lips:['real-lips','guide-lips-6','guide-lips-7','guide-lips-8'],eyes:['guide-eyes-7','guide-eyes-6','guide-eyes-8','real-liner']};
 t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)document.querySelectorAll('#exs img').forEach(function(im,i){im.src='../img/'+EX[b.getAttribute('aria-controls').slice(2)][i]+'.webp?v=21'})})})();
 </script>
-<script type="ep" src="../assets/app.en.js?v=27"></script>
+<script type="ep" src="../assets/app.en.js?v=28"></script>
 <script type="ep">
 (function(){var f=document.getElementById('upForm'),TOT=10;
 function prog(){var n=f.querySelectorAll('.drop.has').length;document.getElementById('progT').textContent='Files: '+n+' of '+TOT;document.getElementById('progB').style.width=n/TOT*100+'%'}
