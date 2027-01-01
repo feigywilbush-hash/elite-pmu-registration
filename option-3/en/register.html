@@ -179,6 +179,7 @@
             <dt>Amount</dt><dd><b id="bitAmt">0 ₪</b> <button type="button" class="cp" data-copy-from="bitAmt">Copy</button></dd>
           </dl>
           <a class="btn btn-bit bit-open" id="bitOpen" href="https://www.bitpay.co.il/" style="margin-top:18px">Pay with Bit <span id="bitBtnAmt">0 ₪</span></a>
+          <p class="small" style="margin-top:12px" id="bitStore" hidden>Bit did not open? <a href="https://apps.apple.com/il/app/id1182007739" style="color:var(--gold-hi);text-decoration:underline">Open it from the App Store</a></p>
           <p class="small muted" style="margin-top:12px" aria-live="polite" id="bitHint">The button copies the number and opens Bit. Paste the number there, type the amount, and write your full name in the note. After the transfer, come back here and click "Register for the competition".</p>
         </div>
 
@@ -244,11 +245,12 @@
  document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copied')},function(){toast(t)})});
  // Bit has no public link that pre-fills a private phone number and a sum, so the button copies the number and opens the app (or its store page).
  // On Android, Chrome opens an app only through an address the app itself registered (bitpay.co.il for Bit); asking for its launcher screen always ends in the store.
+ // On an iPhone it opens by Bit's own address; when that fails the page stays as it is, and a link to the App Store appears under the button.
  document.getElementById('bitOpen').addEventListener('click',function(e){e.preventDefault();
   var n=sel().length,ua=navigator.userAgent,store='https://play.google.com/store/apps/details?id=com.bnhp.payments.paymentsapp',url='';
   if(BIT_LINK)url=BIT_LINK.replace('{amount}',P[n]?P[n][0]:0);
   else if(/Android/i.test(ua))url='intent://www.bitpay.co.il/app/transfer?phone=0547879961#Intent;scheme=https;package=com.bnhp.payments.paymentsapp;S.browser_fallback_url='+encodeURIComponent(store)+';end';
-  else if(/iPhone|iPad|iPod/i.test(ua))url='https://apps.apple.com/il/app/id1182007739';
+  else if(/iPhone|iPad|iPod/i.test(ua)){url='paymentsBIT://';setTimeout(function(){document.getElementById('bitStore').hidden=false},1500)}
   function leave(){if(url)location.href=url}
   var msg=url?'Number copied, opening Bit':'Number copied. Open Bit on your phone';
   if(!navigator.clipboard){toast(msg.replace('Number copied','054-787-9961'));leave();return}
