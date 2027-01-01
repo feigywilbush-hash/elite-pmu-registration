@@ -228,7 +228,7 @@
   </div>
 </section>
 </main>
-<script src="../assets/db.ru.js?v=11"></script>
+<script src="../assets/db.ru.js?v=12"></script>
 <script type="ep" src="../assets/app.ru.js?v=27"></script>
 <script type="ep">
 (function(){
@@ -243,10 +243,11 @@
  var BIT_LINK='';
  document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent.replace(/[^\d]/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Скопировано')},function(){toast(t)})});
  // Bit has no public link that pre-fills a private phone number and a sum, so the button copies the number and opens the app (or its store page).
+ // On Android, Chrome opens an app only through an address the app itself registered (bitpay.co.il for Bit); asking for its launcher screen always ends in the store.
  document.getElementById('bitOpen').addEventListener('click',function(e){e.preventDefault();
   var n=sel().length,ua=navigator.userAgent,store='https://play.google.com/store/apps/details?id=com.bnhp.payments.paymentsapp',url='';
   if(BIT_LINK)url=BIT_LINK.replace('{amount}',P[n]?P[n][0]:0);
-  else if(/Android/i.test(ua))url='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bnhp.payments.paymentsapp;S.browser_fallback_url='+encodeURIComponent(store)+';end';
+  else if(/Android/i.test(ua))url='intent://www.bitpay.co.il/app/transfer?phone=0547879961#Intent;scheme=https;package=com.bnhp.payments.paymentsapp;S.browser_fallback_url='+encodeURIComponent(store)+';end';
   else if(/iPhone|iPad|iPod/i.test(ua))url='https://apps.apple.com/il/app/id1182007739';
   function leave(){if(url)location.href=url}
   var msg=url?'Номер скопирован, открываем Bit':'Номер скопирован. Откройте Bit на телефоне';

@@ -67,6 +67,8 @@ function viewing(){D.view=true;
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||!/\/(account|pay|upload|certificate|judge|judge-score|register|login)\.html$/.test(a.pathname))return;var u=new URL(a.href);u.searchParams.set('view','1');a.href=u.href},true)}
 
 function card(what){return call('/functions/v1/payplus',{body:{do:what,lang:document.documentElement.lang}})}
+
+function fixMail(id){return call('/functions/v1/fix-mail',{body:{work:id}})}
 function who(){return rpc('whoami')}
 function home(w){return w.role==='contestant'&&!w.registered?'register.html':HOME[w.role]}
 
@@ -92,7 +94,7 @@ function load(){var role=document.body.dataset.role,page=document.body.dataset.p
     var owes=!!D.me&&D.me.pay.m==='card'&&D.me.pay.s==='pending',here=page==='pay.html';
     if(owes!==here){var c=q.get('card');location.replace((owes?'pay.html':'account.html')+(c?'?card='+encodeURIComponent(c):''));return true}})})})}
 function run(){var l=[].slice.call(document.querySelectorAll('script[type="ep"]'));(function next(){var o=l.shift();if(!o)return;var s=document.createElement('script');if(o.getAttribute('src')){s.src=o.getAttribute('src');s.onload=s.onerror=next;o.replaceWith(s)}else{s.textContent=o.textContent;o.replaceWith(s);next()}})()}
-Object.assign(D,{rpc:rpc,card:card,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
+Object.assign(D,{rpc:rpc,card:card,fixMail:fixMail,sign:sign,upload:upload,shrink:shrink,scrub:scrub,signedIn:function(){return !!S},home:function(){return who().then(home)},
  reload:function(){return LOAD[document.body.dataset.role]()},
  signUp:function(em,pw){return send('/auth/v1/signup',{body:{email:em,password:pw}}).then(function(s){if(!keep(s))throw new Error('no session')})},
  signIn:function(em,pw){return send('/auth/v1/token?grant_type=password',{body:{email:em,password:pw}}).then(keep)},

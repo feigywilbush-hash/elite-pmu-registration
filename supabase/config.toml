@@ -7,3 +7,7 @@ verify_jwt = false
 # A new judge calls it before she can sign in; it only opens accounts for judges the managers added
 [functions.judge-account]
 verify_jwt = false
+
+# A manager calls it; it checks who is calling by itself, because the gateway check does not know the newer signing keys
+[functions.fix-mail]
+verify_jwt = false
