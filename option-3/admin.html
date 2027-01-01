@@ -68,7 +68,10 @@
 .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
 .dw-work .btn{grid-column:2/-1;justify-self:start}
 </style>
-<style>.payc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.payc small{color:var(--mute-d,#AEB6CC);font-size:13px}</style>
+<style>.payc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.payc small{color:var(--mute-d,#AEB6CC);font-size:13px}
+/* the details behind a dialog that was opened from them */
+.drawer.on[inert]{filter:brightness(.4)}
+.btn.del{color:#f0a49c;box-shadow:inset 0 0 0 1.5px #e7837a}.btn.del:hover{background:#e7837a;color:#0b1530}</style>
 </head>
 <body data-role="admin" data-page="admin.html">
 <main id="main">
@@ -132,6 +135,8 @@
   <div id="dwWorks"></div>
   <div class="field" style="margin-top:22px"><label for="msg">הודעה למתמודדת</label><textarea class="input" id="msg" placeholder="ההודעה תיפתח בתוכנת המייל שלך"></textarea></div>
   <a class="btn btn-gold btn-sm btn-block" id="dwMail" style="margin-top:14px" href="#">כתיבת מייל למתמודדת</a>
+  <div class="hr"></div>
+  <button class="btn btn-line btn-sm btn-block del" id="dwDel" data-open="#del">מחיקת המתמודדת</button>
 </aside>
 
 <div class="modal" id="fix" role="dialog" aria-modal="true" aria-labelledby="fixT">
@@ -148,15 +153,24 @@
     <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-gold btn-sm" id="doFix" style="flex:1">פתיחה לתיקון</button></div>
   </div>
 </div>
-<script src="assets/db.js?v=12"></script>
-<script type="ep" src="assets/app.js?v=27"></script>
+<div class="modal" id="del" role="dialog" aria-modal="true" aria-labelledby="delT">
+  <div class="box panel gold">
+    <h2 id="delT" style="font-size:26px">למחוק את המתמודדת?</h2>
+    <p style="margin-top:10px;overflow-wrap:anywhere"><b id="delWho"></b></p>
+    <p class="muted small" style="margin-top:6px">ההרשמה, חשבון הכניסה, העבודות, התמונות והציונים שלה יימחקו לצמיתות. אי אפשר לשחזר אותם.</p>
+    <p class="small" id="delPaid" style="margin-top:10px;color:var(--warn)">המתמודדת הזו שילמה. המחיקה לא מחזירה לה את הכסף.</p>
+    <div class="row" style="margin-top:18px"><button class="btn btn-line btn-sm" data-close style="flex:1">ביטול</button><button class="btn btn-line btn-sm del" id="doDel" style="flex:1">מחיקה לצמיתות</button></div>
+  </div>
+</div>
+<script src="assets/db.js?v=13"></script>
+<script type="ep" src="assets/app.js?v=28"></script>
 <script type="ep" src="assets/scores.js?v=5"></script>
 <script type="ep">
 /* All numbers and rows come from the registrations themselves (assets/scores.js) */
 (function(){function $(i){return document.getElementById(i)}
 var CN=['ישראל','ארצות הברית','רוסיה','אוקראינה','אחר'],YR=['פחות משנה','1–3 שנים','3–5 שנים','מעל 5 שנים'],DS={full:'שם מלא',nick:'כינוי',anon:'אנונימי'},PM={card:'כרטיס אשראי',bit:'ביט',bank:'העברה בנקאית'};
 var ST={none:['idle','טרם הוגשה'],review:['gold','ממתינה לבדיקה'],fix:['warn','בתיקון'],approved:['ok','אושרה']};
-var R=[],FIX=null;
+var R=[],FIX=null,DEL=null;
 function load(){R=regs();R.forEach(function(m){m.w=worksOf(m)})}
 /* after a change the page shows what the database holds */
 function act(b,job,done){if(b)b.disabled=true;var pl=b&&b.closest('#rows,#queue');return job.then(DB.reload).then(function(){draw();toast(typeof done==='function'?done():done);if(pl){var n=pl.querySelector('.btn-gold')||document.querySelector('.tabs [aria-selected=true]');n.focus()}return true},function(){noNet();if(b)b.disabled=false})}
@@ -225,6 +239,10 @@ $('dw').addEventListener('opened',function(e){var m=by(e.detail.closest('[data-i
  $('dwWorks').innerHTML=m.cats.map(function(c){var s=ST[st(m,c)],i=okImg(m.w[c]),n=(m.wnote||{})[c];return '<div class="dw-work">'+(i?'<img src="'+i+'" alt="">':'<span class="empty"></span>')+'<div><b>'+CAT[c]+'</b>'+(n&&st(m,c)==='fix'?'<span class="small muted">'+esc(n)+'</span>':'')+(okImg(m.w['joint_'+c])?'<a class="small" target="_blank" rel="noopener" style="display:block;color:var(--gold-hi)" href="'+m.w['joint_'+c]+'">תמונה משותפת</a>':'')+'</div><span class="badge '+s[0]+'">'+s[1]+'</span>'+(m.w['row_'+c]?'<button class="btn btn-line btn-xs" data-see="'+c+'">צפייה בתמונות ובסרטון</button>':'')+(st(m,c)==='approved'?'<button class="btn btn-line btn-xs" style="grid-column:2/-1;justify-self:start" data-open="#fix" data-id="'+esc(m.ser)+'" data-c="'+c+'">החזרה לתיקון</button>':'')+'</div>'}).join('')+(m.pay.s==='paid'&&!Object.keys(m.wst).length?'<button class="btn btn-line btn-xs" style="margin-top:14px" data-unpay="'+esc(m.ser)+'">ביטול אישור התשלום</button>':'');mailTo(m)});
 function mailTo(m){$('dwMail').href='mailto:'+encodeURIComponent(m.em).replace('%40','@')+'?subject='+encodeURIComponent('Elite PMU 2027 · '+m.ser)+'&body='+encodeURIComponent($('msg').value)}
 $('dwWorks').addEventListener('click',function(e){var v=e.target.closest('[data-see]');if(v){openWork(by($('dwSer').textContent),v.dataset.see);return}var b=e.target.closest('[data-unpay]');if(!b)return;act(b,DB.rpc('set_payment',{reg:by(b.dataset.unpay).rid,paid:false}),'אישור התשלום בוטל').then(function(ok){if(ok)closeAll()})});
+/* deleting a contestant, after a second question */
+$('del').addEventListener('opened',function(){DEL=by($('dwSer').textContent);$('delWho').textContent=full(DEL)+' · '+DEL.ser;$('delPaid').hidden=DEL.pay.s!=='paid'});
+$('doDel').addEventListener('click',function(){if(DB.pub){toast('אי אפשר למחוק מתמודדת אחרי שהתוצאות פורסמו');return}
+ var b=this;b.disabled=true;act(null,DB.removeReg(DEL),'המתמודדת נמחקה').then(function(ok){b.disabled=false;if(ok)closeAll()})});
 $('msg').addEventListener('input',function(){var m=by($('dwSer').textContent);if(m)mailTo(m)});
 /* Excel opens this file directly; a leading apostrophe keeps typed text from running as a formula */
 $('csv').addEventListener('click',function(){if(!R.length){toast('עוד אין הרשמות לייצוא');return}
