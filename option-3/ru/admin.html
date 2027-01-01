@@ -63,6 +63,7 @@
 .dw-work img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .dw-work b{display:block}
 .dw-work .empty{width:84px;height:84px;border-radius:8px;border:1.5px dashed var(--line-dk)}
+.sys{display:flex;flex-wrap:wrap;gap:6px 26px;margin:-10px 0 24px;font-size:14px;color:var(--mute-dk)}.sys[hidden]{display:none}.sys .bad{color:var(--warn)}
 @media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.shots,.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{gap:18px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:100px minmax(0,1fr)}}
 .input.err{box-shadow:inset 0 0 0 1.5px #e7837a}
@@ -94,6 +95,8 @@
     <div class="stat"><span class="l">Ожидают одобрения</span><div class="v" style="color:var(--warn)" id="sRev"></div></div>
     <div class="stat"><span class="l">На исправлении</span><div class="v" id="sFix"></div></div>
   </div>
+
+  <p class="sys" id="sys" hidden></p>
 
   <div class="panel inc" id="inc" aria-label="Поступления по способам оплаты"></div>
 
@@ -200,6 +203,9 @@ function amount(m){return m.sum||[0,500,800,1100][m.cats.length]||0}
 function money(n){return '₪'+n.toLocaleString('he-IL')}
 function count(s){return R.reduce(function(a,m){return a+m.cats.filter(function(c){return s==='sent'?m.w[c]:st(m,c)===s}).length},0)}
 CATS.forEach(function(c){$('fc').add(new Option(CAT[c],c))});LVS.forEach(function(l){$('fl').add(new Option(LVL[l],l))});
+
+DB.rpc('system_state').then(function(s){var g=s.files/1073741824,p=Math.round(g*100),d=s.backup&&new Date(s.backup),z=function(n){return (n<10?'0':'')+n},old=!d||Date.now()-d>1728e5;
+ $('sys').innerHTML='<span'+(p>=70?' class="bad"':'')+'>Фото и видео: <b><bdi>'+p+'%</bdi></b> из 1 ГБ</span><span'+(old?' class="bad"':'')+'>Последняя копия: <b><bdi>'+(d?z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes()):'—')+'</bdi></b></span>';$('sys').hidden=false},function(){});
 function draw(){load();
  var paid=R.filter(function(m){return m.pay.s==='paid'}),wait=R.filter(function(m){return m.pay.s!=='paid'}),week=R.filter(function(m){return m.at&&Date.now()-new Date(m.at)<6048e5}).length;
  function total(l){return l.reduce(function(a,m){return a+amount(m)},0)}
