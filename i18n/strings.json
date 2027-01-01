@@ -3938,5 +3938,13 @@
  "העבודה נפתחה לתיקון, אבל המייל לא נשלח. כדאי לעדכן את המתמודדת בטלפון": [
   "The work was reopened for correction, but the email was not sent. Please let the contestant know by phone",
   "Работа открыта для исправления, но письмо не отправлено. Сообщите участнице по телефону"
+ ],
+ "ביט לא נפתחה?": [
+  "Bit did not open?",
+  "Bit не открылся?"
+ ],
+ "לפתיחה דרך App Store": [
+  "Open it from the App Store",
+  "Открыть через App Store"
  ]
 }
